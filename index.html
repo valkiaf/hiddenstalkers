@@ -261,6 +261,60 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #dfbd7018}
 }
 @media(prefers-reduced-motion:reduce){.menu-backdrop .scene-svg{animation:none}}
 
+
+/* ===== COMPLETE RPG FRONT-END / SAVE & OPTIONS ===== */
+.menu-screen{min-height:min(780px,calc(100svh - 155px));}
+.menu-actions{gap:7px}
+.menu-choice{min-height:58px}
+.menu-choice.primary{box-shadow:0 0 22px #dfbd7022,inset 0 0 18px #dfbd7010}
+.menu-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 26px 24px;color:#aaa58e;font:9px system-ui;letter-spacing:1px}
+.menu-choice .menu-choice-icon{font-size:18px}
+.subscreen{position:relative;border:1px solid #77623d;background:linear-gradient(145deg,#20291e,#101610);padding:clamp(16px,4vw,27px);box-shadow:0 20px 55px #0008}
+.subscreen:before{content:"";position:absolute;inset:8px;border:1px solid #dfbd7022;pointer-events:none}
+.subscreen>*{position:relative}
+.menu-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.menu-heading h2{margin:3px 0 0}
+.slot-list{display:grid;gap:10px}
+.slot-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:14px;border:1px solid #46523d;background:linear-gradient(100deg,#273124,#161e16);min-height:88px}
+.slot-card.empty{border-style:dashed;background:#141b14}
+.slot-title{font:16px Georgia;color:#efddb2}
+.slot-meta{font:10px/1.6 system-ui;color:#aaa993;margin-top:4px}
+.slot-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.slot-actions .btn{margin:0;min-height:36px}
+.option-group{padding:14px 0;border-bottom:1px solid #46503a}
+.option-group:last-child{border-bottom:0}
+.option-title{font:16px Georgia;color:#e8d6aa;margin:0 0 4px}
+.option-desc{font:10px/1.5 system-ui;color:#aaa993;margin:0 0 11px}
+.option-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
+.option-row label{font:12px system-ui;color:#e2ddca}
+.option-row input[type=range]{width:min(55%,210px);accent-color:#d6b66d}
+.option-row input[type=checkbox]{width:21px;height:21px;accent-color:#b99a59}
+.option-row select{background:#10160f;color:#eee3c4;border:1px solid #596346;border-radius:5px;padding:8px;min-width:110px}
+.option-value{min-width:40px;text-align:right;color:#d8bd7d;font:11px system-ui}
+.option-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.option-buttons .btn{width:auto;min-width:130px;margin:0}
+.goblin-portrait{width:100%;height:100%;max-height:160px;overflow:visible;shape-rendering:crispEdges;filter:drop-shadow(0 9px 7px #000a)}
+.hero-card-art{height:148px}
+.hero-card-icon{display:block;width:150px;height:145px;font-size:0;transform:none}
+.hero-card-icon svg{width:100%;height:100%;overflow:visible}
+.hero-card:nth-child(1) .hero-card-art{background:radial-gradient(ellipse at 50% 75%,#708b4c2c,transparent 68%)}
+.hero-card:nth-child(2) .hero-card-art{background:radial-gradient(ellipse at 50% 75%,#7c80b82c,transparent 68%)}
+.hero-card:nth-child(3) .hero-card-art{background:radial-gradient(ellipse at 50% 75%,#ad79522c,transparent 68%)}
+.hero-card.selected .hero-card-icon{animation:goblinIdle 3.2s ease-in-out infinite}
+@keyframes goblinIdle{0%,100%{transform:translateY(1px)}50%{transform:translateY(-4px)}}
+body.hs-large-text{font-size:18px}
+body.hs-large-text .story,body.hs-large-text .intro{font-size:1.18em}
+body.hs-high-contrast{--ink:#fff;--muted:#e1ddc9;--line:#8a936f}
+body.hs-high-contrast .panel,body.hs-high-contrast .subscreen{border-color:#c9b477}
+body.hs-reduced-motion *,body.hs-reduced-motion *:before,body.hs-reduced-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:430px){
+ .slot-card{grid-template-columns:1fr}
+ .slot-actions{justify-content:flex-start}
+ .option-row{gap:8px}
+ .hero-card-art{height:140px}
+ .hero-card-icon{width:135px;height:135px}
+}
+
 </style>
 </head>
 <body>
@@ -374,8 +428,70 @@ function upgradeSave(raw){
  upgraded.journal.push('Tu partida anterior ha sido adaptada al nuevo sistema de aventura.');
  return upgraded;
 }
-function loadState(){try{return upgradeSave(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast('No se pudo guardar. Revisa el espacio del navegador.');return false}}
+var SLOT_KEY='hiddenstalkers-save-slots-v1';
+var SETTINGS_KEY='hiddenstalkers-options-v1';
+var activeSlot=0;
+var settings={music:18,sfx:45,largeText:false,highContrast:false,reducedMotion:false};
+var audioContext=null,musicGain=null,musicOscillators=[];
+function loadSettings(){try{var saved=JSON.parse(localStorage.getItem(SETTINGS_KEY));if(saved&&typeof saved==='object')settings=Object.assign(settings,saved)}catch(e){}applySettings()}
+function applySettings(){
+ document.body.classList.toggle('hs-large-text',!!settings.largeText);
+ document.body.classList.toggle('hs-high-contrast',!!settings.highContrast);
+ document.body.classList.toggle('hs-reduced-motion',!!settings.reducedMotion);
+ if(musicGain&&audioContext)musicGain.gain.setTargetAtTime((settings.music/100)*.045,audioContext.currentTime,.15);
+}
+function storeSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));applySettings();return true}catch(e){toast('No se pudieron guardar las opciones.');return false}}
+function ensureAudio(){
+ var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ if(!audioContext){audioContext=new AC();musicGain=audioContext.createGain();musicGain.gain.value=0;musicGain.connect(audioContext.destination);
+  [55,82.41,110.0].forEach(function(freq,i){var osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=i===1?'triangle':'sine';osc.frequency.value=freq;gain.gain.value=[.45,.16,.08][i];osc.connect(gain);gain.connect(musicGain);osc.start();musicOscillators.push(osc)});
+ }
+ if(audioContext.state==='suspended')audioContext.resume();
+ musicGain.gain.setTargetAtTime((settings.music/100)*.045,audioContext.currentTime,.5);
+}
+function playUiSound(kind){
+ if(!settings.sfx)return;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ try{if(!audioContext)ensureAudio();if(audioContext.state==='suspended')audioContext.resume();
+ var osc=audioContext.createOscillator(),gain=audioContext.createGain(),now=audioContext.currentTime;
+ osc.type='sine';osc.frequency.setValueAtTime(kind==='confirm'?660:kind==='back'?260:420,now);osc.frequency.exponentialRampToValueAtTime(kind==='confirm'?880:kind==='back'?190:520,now+.075);
+ gain.gain.setValueAtTime(Math.max(.0001,settings.sfx/100*.035),now);gain.gain.exponentialRampToValueAtTime(.0001,now+.09);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.1);
+ }catch(e){}
+}
+function loadSlots(){
+ var slots=[];try{var parsed=JSON.parse(localStorage.getItem(SLOT_KEY));if(Array.isArray(parsed))slots=parsed}catch(e){}
+ while(slots.length<3)slots.push(null);
+ if(!slots.some(Boolean)){
+  var legacy=loadLegacyState();if(legacy){slots[0]=legacy;try{localStorage.setItem(SLOT_KEY,JSON.stringify(slots))}catch(e){}}
+ }
+ return slots.slice(0,3);
+}
+function loadLegacyState(){try{return upgradeSave(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}}
+function loadState(){var slots=loadSlots();return slots[activeSlot]||slots.find(Boolean)||null}
+function save(){
+ try{
+  state.updatedAt=Date.now();var slots=loadSlots();slots[activeSlot]=JSON.parse(JSON.stringify(state));
+  localStorage.setItem(SLOT_KEY,JSON.stringify(slots));localStorage.setItem(KEY,JSON.stringify(state));return true;
+ }catch(e){toast('No se pudo guardar. Revisa el espacio del navegador.');return false}
+}
+function slotDate(data){if(!data)return 'Sin datos';var d=new Date(data.updatedAt||data.createdAt||Date.now());return d.toLocaleDateString('es-CL',{day:'2-digit',month:'short',year:'numeric'})}
+function slotSummary(data){return data?esc(data.name)+' · Nivel '+data.level+' · '+(scenes[data.scene]?scenes[data.scene].label:'Aventura')+' · '+slotDate(data):'Espacio vacío';}
+function loadSlot(index){var slots=loadSlots(),candidate=slots[index];if(!candidate){toast('Este espacio está vacío.');return}activeSlot=index;state=upgradeSave(candidate);if(state.combat)state.combat=null;activeTab='historia';save();render();toast('Partida cargada.');}
+function deleteSlot(index){if(!confirm('¿Borrar definitivamente esta partida?'))return;var slots=loadSlots();slots[index]=null;localStorage.setItem(SLOT_KEY,JSON.stringify(slots));if(index===activeSlot){state=null;localStorage.removeItem(KEY)}loadMenuScreen();toast('Partida eliminada.');}
+function chooseNewSlot(index){
+ var slots=loadSlots();if(slots[index]&&!confirm('Este espacio contiene a '+slots[index].name+'. ¿Sobrescribirlo con una nueva aventura?'))return;
+ activeSlot=index;selectedClass='explorador';newCharacterScreen();
+}
+function classGoblin(role){
+ var palettes={explorador:{skin:'#8da75a',shadow:'#526d39',cloth:'#6c7745',accent:'#c2a35c',metal:'#9b9b75'},erudito:{skin:'#91a85f',shadow:'#536d3d',cloth:'#55547b',accent:'#b4a6d6',metal:'#b7b7a0'},guardian:{skin:'#829b52',shadow:'#4b6136',cloth:'#754a37',accent:'#c49a58',metal:'#9a9a83'}};
+ var p=palettes[role]||palettes.explorador;
+ var gear=role==='explorador'
+ ?'<path d="M53 76L145 76 164 90 143 99 54 99 35 89Z" fill="#54402b" stroke="#241e17" stroke-width="4"/><path d="M56 76L101 61 149 78 133 87 63 87Z" fill="#6b5834"/><path d="M135 82L174 55 181 61 146 94Z" fill="#a88c53"/><path d="M170 52L182 45 190 54 181 63Z" fill="#d6bd80"/><path d="M46 112L18 142 29 150 61 128" fill="'+p.skin+'" stroke="#26321f" stroke-width="5"/><path d="M24 142L11 134 7 141 22 154Z" fill="#8c7547"/>'
+ :role==='erudito'
+ ?'<path d="M50 82L151 82 171 151 32 151Z" fill="#4a496e" stroke="#25243b" stroke-width="5"/><path d="M53 89L100 112 149 88 133 151H67Z" fill="#69668f"/><path d="M100 110L100 157" stroke="#c7b9e5" stroke-width="5"/><path d="M152 70L170 35 178 27 185 40 169 80Z" fill="#786b9b" stroke="#28243a" stroke-width="4"/><path d="M180 29L187 14 194 29 189 43Z" fill="#d9d3e6"/><circle cx="185" cy="16" r="8" fill="#b9c9e2"/><path d="M55 115L28 143 38 151 68 128" fill="'+p.skin+'" stroke="#26321f" stroke-width="5"/>'
+ :'<path d="M45 78L150 78 164 148 30 148Z" fill="#744b37" stroke="#2b211a" stroke-width="5"/><path d="M57 89L100 111 145 88 137 148H61Z" fill="#9a6845"/><path d="M48 80L42 57 63 49 81 78M148 80L157 55 175 66 165 89" fill="#a4a18a" stroke="#34372c" stroke-width="5"/><path d="M148 111L180 125 173 139 140 127" fill="'+p.skin+'" stroke="#26321f" stroke-width="5"/><path d="M173 118L183 103 192 109 186 128Z" fill="#b6b5a0"/><path d="M181 102L198 89 201 98 188 116Z" fill="#aaa98f"/><path d="M43 111L18 134 29 146 59 128" fill="'+p.skin+'" stroke="#26321f" stroke-width="5"/>';
+ return '<svg class="goblin-portrait" viewBox="0 0 210 190" role="img" aria-label="Goblin '+(role==='explorador'?'explorador':role==='erudito'?'erudito':'guardián')+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gskin'+role+'" x2="0" y2="1"><stop stop-color="'+p.skin+'"/><stop offset="1" stop-color="'+p.shadow+'"/></linearGradient></defs><ellipse cx="105" cy="177" rx="62" ry="8" fill="#0008"/><path d="M72 122L53 165 85 172 101 139 123 172 155 165 135 119Z" fill="#4b3c2c" stroke="#25251b" stroke-width="6"/><path d="M76 117Q100 103 130 117L151 164 106 177 57 160Z" fill="'+p.cloth+'" stroke="#28261d" stroke-width="6"/>'+gear+'<path d="M70 67L23 31Q13 24 17 47L55 91Z" fill="url(#gskin'+role+')" stroke="#29351f" stroke-width="6"/><path d="M139 67L187 31Q198 24 193 49L154 92Z" fill="url(#gskin'+role+')" stroke="#29351f" stroke-width="6"/><path d="M18 36L46 55 28 50Z" fill="#bd9b83"/><path d="M191 36L164 55 181 49Z" fill="#bd9b83"/><path d="M61 51Q67 20 105 22Q146 19 151 58L145 103Q137 131 104 133Q70 128 62 101Z" fill="url(#gskin'+role+')" stroke="#29351f" stroke-width="6"/><path d="M67 58Q101 37 146 57L140 76Q103 63 66 80Z" fill="'+p.cloth+'" stroke="#2d3323" stroke-width="4"/><path d="M74 83Q86 72 99 83L96 99 77 98Z" fill="#eee1a9" stroke="#313522" stroke-width="3"/><path d="M112 82Q126 72 139 83L136 99 116 98Z" fill="#eee1a9" stroke="#313522" stroke-width="3"/><ellipse cx="87" cy="89" rx="4" ry="7" fill="#24271b"/><ellipse cx="125" cy="89" rx="4" ry="7" fill="#24271b"/><path d="M96 106L108 105 103 116Z" fill="#4d5e35"/><path d="M86 119Q104 128 123 117L117 129Q102 137 91 128Z" fill="#3b2921" stroke="#29351f" stroke-width="3"/><path d="M91 121L99 122 96 128M106 122L114 120 112 128" stroke="#e6d9ad" stroke-width="3"/><path d="M82 105L94 103M113 103L129 105" stroke="#364329" stroke-width="4"/><path d="M74 146L99 156 125 145" fill="none" stroke="'+p.accent+'" stroke-width="5"/><circle cx="103" cy="153" r="7" fill="'+p.metal+'" stroke="#3a3425" stroke-width="3"/><path d="M71 165L66 184M139 165L145 184" stroke="#a68b62" stroke-width="7" stroke-linecap="square"/></svg>';
+}
+
 function addJournal(text){state.journal.push(text);if(state.journal.length>80)state.journal=state.journal.slice(-80)}
 function addItem(id){if(items[id]&&!state.items.includes(id)){state.items.push(id);addJournal('Objeto obtenido: '+items[id].name+'.')}}
 function hasItem(id){return state.items.indexOf(id)!==-1}
@@ -409,18 +525,59 @@ function beginGame(){
  state=freshState(name,selectedClass);activeTab='historia';save();render();
 }
 function startScreen(){menuScreen();}
-function menuScreen(){
- var old=loadState();
- var html='<section class="menu-screen"><div class="menu-backdrop">'+sceneArtwork('road')+'</div><div class="menu-topline"><span>✦ Crónicas del umbral</span><span class="menu-version">Edición de aventurero · 01</span></div><div class="menu-copy"><div class="menu-overline">Una historia de oscuridad y destino</div><h2 class="menu-title">La tercera<br>campanada</h2><p class="menu-description">Cuando la última campana suene, alguien desaparecerá. Esta noche, el bosque ha pronunciado tu nombre.</p></div><div class="menu-actions">';
- if(old)html+='<button class="menu-choice primary" id="continueBtn"><span class="menu-choice-icon">▶</span><span class="menu-choice-copy"><strong>Continuar partida</strong><small>'+esc(old.name)+' · Nivel '+old.level+' · '+(scenes[old.scene]?scenes[old.scene].label:'Aventura')+'</small></span><span class="menu-choice-arrow">›</span></button>';
- html+='<button class="menu-choice '+(!old?'primary':'')+'" id="newGameBtn"><span class="menu-choice-icon">✦</span><span class="menu-choice-copy"><strong>Nueva aventura</strong><small>Forja tu personaje y escribe tu destino</small></span><span class="menu-choice-arrow">›</span></button></div><div class="menu-tools"><button class="menu-link" id="importBtn">Cargar partida</button><input id="importFile" type="file" accept="application/json,.json" hidden><span class="menu-save">'+(old?'● Partida guardada':'● Sin partida guardada')+'</span></div></section>';
- app.innerHTML=html;document.body.classList.remove('in-game');
- var cb=document.getElementById('continueBtn');if(cb)cb.addEventListener('click',function(){state=old;activeTab='historia';save();render()});
- document.getElementById('newGameBtn').addEventListener('click',function(){if(old&&!confirm('¿Comenzar otra aventura? La partida guardada actual será reemplazada.'))return;selectedClass='explorador';newCharacterScreen()});
- var importBtn=document.getElementById('importBtn'),importFile=document.getElementById('importFile');
- importBtn.addEventListener('click',function(){importFile.click()});
- importFile.addEventListener('change',function(){var file=importFile.files&&importFile.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var parsed=JSON.parse(reader.result);var candidate=upgradeSave(parsed);if(!candidate||!classes[candidate.role]||!scenes[candidate.scene]||!candidate.stats)throw new Error('invalid');['fue','des','int','car'].forEach(function(k){if(typeof candidate.stats[k]!=='number')throw new Error('stats')});if(!Array.isArray(candidate.items)||!Array.isArray(candidate.journal))throw new Error('data');candidate.combat=null;candidate.dead=false;state=candidate;activeTab='historia';save();render();toast('Partida importada correctamente.')}catch(e){toast('El archivo no parece ser una partida válida de Hidden Stalkers.')}};reader.readAsText(file);});
+function menuScreen(){loadMenuScreen();}
+function loadMenuScreen(){
+ var slots=loadSlots(),latest=slots.map(function(v,i){return v?{v:v,i:i}:null}).filter(Boolean).sort(function(a,b){return (b.v.updatedAt||b.v.createdAt||0)-(a.v.updatedAt||a.v.createdAt||0)})[0];
+ var html='<section class="menu-screen"><div class="menu-backdrop">'+sceneArtwork('road')+'</div><div class="menu-topline"><span>✦ Crónicas del umbral</span><span class="menu-version">Edición de aventurero · 02</span></div><div class="menu-copy"><div class="menu-overline">Una historia de oscuridad y destino</div><h2 class="menu-title">La tercera<br>campanada</h2><p class="menu-description">Cuando la última campana suene, alguien desaparecerá. Esta noche, el bosque ha pronunciado tu nombre.</p></div><div class="menu-actions">';
+ if(latest)html+='<button class="menu-choice primary" id="continueBtn"><span class="menu-choice-icon">▶</span><span class="menu-choice-copy"><strong>Continuar</strong><small>'+esc(latest.v.name)+' · Nivel '+latest.v.level+' · '+(scenes[latest.v.scene]?scenes[latest.v.scene].label:'Aventura')+'</small></span><span class="menu-choice-arrow">›</span></button>';
+ html+='<button class="menu-choice '+(!latest?'primary':'')+'" id="newGameBtn"><span class="menu-choice-icon">✦</span><span class="menu-choice-copy"><strong>Nueva partida</strong><small>Comienza una historia desde el principio</small></span><span class="menu-choice-arrow">›</span></button><button class="menu-choice" id="loadGameBtn"><span class="menu-choice-icon">▤</span><span class="menu-choice-copy"><strong>Cargar partida</strong><small>Administrar tus tres espacios de guardado</small></span><span class="menu-choice-arrow">›</span></button><button class="menu-choice" id="optionsBtn"><span class="menu-choice-icon">⚙</span><span class="menu-choice-copy"><strong>Opciones</strong><small>Audio, pantalla y accesibilidad</small></span><span class="menu-choice-arrow">›</span></button></div><div class="menu-footer"><span>HIDDEN STALKERS · CRÓNICAS DEL UMBRAL</span><span>PROGRESO LOCAL · '+slots.filter(Boolean).length+'/3 PARTIDAS</span></div></section>';
+ app.innerHTML=html;document.body.classList.remove('in-game');applySettings();
+ var cb=document.getElementById('continueBtn');if(cb)cb.addEventListener('click',function(){var latestNow=loadSlots().map(function(v,i){return v?{v:v,i:i}:null}).filter(Boolean).sort(function(a,b){return (b.v.updatedAt||b.v.createdAt||0)-(a.v.updatedAt||a.v.createdAt||0)})[0];if(latestNow)loadSlot(latestNow.i);playUiSound('confirm')});
+ document.getElementById('newGameBtn').addEventListener('click',function(){newGameScreen();playUiSound('confirm')});
+ document.getElementById('loadGameBtn').addEventListener('click',function(){loadGameScreen();playUiSound('confirm')});
+ document.getElementById('optionsBtn').addEventListener('click',function(){optionsScreen();playUiSound('confirm')});
 }
+function newGameScreen(){
+ var slots=loadSlots(),html='<section class="subscreen"><div class="menu-heading"><div><div class="eyebrow">Nueva aventura · Elige un destino</div><h2>Espacio de partida</h2></div><button class="back-link" id="menuBack">← Menú</button></div><p class="muted">Cada espacio conserva una aventura independiente. Si eliges uno ocupado, te pediremos confirmación antes de reemplazarlo.</p><div class="slot-list">';
+ slots.forEach(function(slot,i){html+='<div class="slot-card '+(!slot?'empty':'')+'"><div><div class="slot-title">Partida '+(i+1)+' · '+(slot?esc(slot.name):'Espacio vacío')+'</div><div class="slot-meta">'+slotSummary(slot)+'</div></div><div class="slot-actions"><button class="btn small '+(slot?'secondary':'')+'" data-new-slot="'+i+'">'+(slot?'Reemplazar':'Elegir espacio')+'</button></div></div>'});
+ html+='</div></section>';app.innerHTML=html;
+ document.getElementById('menuBack').addEventListener('click',menuScreen);
+ app.querySelectorAll('[data-new-slot]').forEach(function(btn){btn.addEventListener('click',function(){chooseNewSlot(Number(btn.getAttribute('data-new-slot')));playUiSound('confirm')})});
+}
+function loadGameScreen(){
+ var slots=loadSlots(),html='<section class="subscreen"><div class="menu-heading"><div><div class="eyebrow">Archivo de aventureros</div><h2>Cargar partida</h2></div><button class="back-link" id="menuBack">← Menú</button></div><div class="slot-list">';
+ slots.forEach(function(slot,i){html+='<div class="slot-card '+(!slot?'empty':'')+'"><div><div class="slot-title">Partida '+(i+1)+' · '+(slot?esc(slot.name):'Espacio vacío')+'</div><div class="slot-meta">'+slotSummary(slot)+'</div></div><div class="slot-actions">'+(slot?'<button class="btn small" data-load-slot="'+i+'">Cargar</button><button class="btn small danger" data-delete-slot="'+i+'">Borrar</button>':'<span class="micro">Sin datos</span>')+'</div></div>'});
+ html+='</div><div class="rule"></div><button class="btn secondary" id="importBtn">Importar archivo de partida</button><input id="importFile" type="file" accept="application/json,.json" hidden></section>';
+ app.innerHTML=html;document.getElementById('menuBack').addEventListener('click',menuScreen);
+ app.querySelectorAll('[data-load-slot]').forEach(function(btn){btn.addEventListener('click',function(){loadSlot(Number(btn.getAttribute('data-load-slot')));playUiSound('confirm')})});
+ app.querySelectorAll('[data-delete-slot]').forEach(function(btn){btn.addEventListener('click',function(){deleteSlot(Number(btn.getAttribute('data-delete-slot')));playUiSound('back')})});
+ document.getElementById('importBtn').addEventListener('click',function(){document.getElementById('importFile').click()});
+ document.getElementById('importFile').addEventListener('change',function(){var file=this.files&&this.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var candidate=upgradeSave(JSON.parse(reader.result));if(!candidate||!classes[candidate.role]||!scenes[candidate.scene]||!candidate.stats||!Array.isArray(candidate.items)||!Array.isArray(candidate.journal))throw new Error('invalid');var slots=loadSlots(),free=slots.findIndex(function(v){return !v});if(free<0)free=0;if(slots[free]&&!confirm('Los tres espacios están ocupados. ¿Reemplazar la partida 1?'))return;activeSlot=free;state=candidate;state.combat=null;state.dead=false;save();loadMenuScreen();toast('Partida importada en el espacio '+(free+1)+'.')}catch(e){toast('El archivo no es una partida válida de Hidden Stalkers.')}};reader.readAsText(file)});
+}
+function optionsScreen(){
+ var html='<section class="subscreen"><div class="menu-heading"><div><div class="eyebrow">Configuración del juego</div><h2>Opciones</h2></div><button class="back-link" id="menuBack">← Menú</button></div><div class="option-group"><div class="option-title">Sonido</div><p class="option-desc">Ajusta la atmósfera y las respuestas de la interfaz. El audio comienza después de tu primera interacción.</p><div class="option-row"><label for="musicVolume">Música ambiental</label><input id="musicVolume" type="range" min="0" max="100" step="5" value="'+settings.music+'"><span class="option-value" id="musicValue">'+settings.music+'%</span></div><div class="option-row"><label for="sfxVolume">Efectos de interfaz</label><input id="sfxVolume" type="range" min="0" max="100" step="5" value="'+settings.sfx+'"><span class="option-value" id="sfxValue">'+settings.sfx+'%</span></div></div><div class="option-group"><div class="option-title">Presentación</div><p class="option-desc">Adapta la lectura y el movimiento a tu preferencia.</p><div class="option-row"><label for="largeText">Texto grande</label><input id="largeText" type="checkbox" '+(settings.largeText?'checked':'')+'></div><div class="option-row"><label for="highContrast">Alto contraste</label><input id="highContrast" type="checkbox" '+(settings.highContrast?'checked':'')+'></div><div class="option-row"><label for="reducedMotion">Reducir animaciones</label><input id="reducedMotion" type="checkbox" '+(settings.reducedMotion?'checked':'')+'></div></div><div class="option-buttons"><button class="btn" id="saveOptions">Guardar opciones</button><button class="btn secondary" id="resetOptions">Restaurar valores</button></div><p class="micro" id="optionsStatus" aria-live="polite">Los cambios se guardan en este dispositivo.</p></section>';
+ app.innerHTML=html;document.getElementById('menuBack').addEventListener('click',menuScreen);
+ function bindRange(id,key,valueId){var input=document.getElementById(id),label=document.getElementById(valueId);input.addEventListener('input',function(){settings[key]=Number(input.value);label.textContent=input.value+'%';if(key==='music'){ensureAudio();applySettings()} });}
+ bindRange('musicVolume','music','musicValue');bindRange('sfxVolume','sfx','sfxValue');
+ ['largeText','highContrast','reducedMotion'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){settings[id]=this.checked;applySettings()})});
+ document.getElementById('saveOptions').addEventListener('click',function(){storeSettings();document.getElementById('optionsStatus').textContent='Preferencias guardadas correctamente.';playUiSound('confirm')});
+ document.getElementById('resetOptions').addEventListener('click',function(){settings={music:18,sfx:45,largeText:false,highContrast:false,reducedMotion:false};storeSettings();optionsScreen();toast('Opciones restauradas.')});
+}
+function newCharacterScreen(){
+ var html='<section class="character-screen"><div class="screen-heading"><div><div class="eyebrow">Creación de personaje · Paso 01</div><h2>Elige tu camino</h2></div><button class="back-link" id="menuBack">← Volver</button></div><p class="character-intro">No eliges solo un oficio. Eliges cómo sobrevivirás a lo que acecha en la oscuridad.</p><div class="hero-select-grid">';
+ Object.keys(classes).forEach(function(key){var cl=classes[key];html+='<button class="hero-card '+(selectedClass===key?'selected':'')+'" data-class="'+key+'"><span class="hero-card-select">✓</span><span class="hero-card-art"><span class="hero-card-aura"></span><span class="hero-card-icon">'+classGoblin(key)+'</span></span><span class="hero-card-title">'+cl.label+'</span><span class="hero-card-desc">'+cl.desc+'</span><span class="hero-card-stats">FUE '+cl.stats.fue+'　DES '+cl.stats.des+'　INT '+cl.stats.int+'　CAR '+cl.stats.car+'</span></button>'});
+ html+='</div><div class="hero-config"><div class="name-plaque"><label for="heroName">Nombre del aventurero</label><input id="heroName" maxlength="18" autocomplete="off" placeholder="Escribe tu nombre..." value=""></div><div class="character-start"><button class="btn" id="beginBtn">Comenzar aventura　›</button><span class="character-footnote">'+classes[selectedClass].hp+' puntos de vida · '+classes[selectedClass].skill+'</span></div></div></section>';
+ app.innerHTML=html;
+ app.querySelectorAll('[data-class]').forEach(function(btn){btn.addEventListener('click',function(){var input=document.getElementById('heroName');var name=input?input.value:'';selectedClass=btn.getAttribute('data-class');newCharacterScreen();var next=document.getElementById('heroName');if(next)next.value=name;playUiSound('confirm')})});
+ document.getElementById('menuBack').addEventListener('click',newGameScreen);
+ document.getElementById('beginBtn').addEventListener('click',beginGame);
+ document.body.classList.remove('in-game');
+}
+function beginGame(){
+ var name=(document.getElementById('heroName').value||'').trim().slice(0,18)||'Viajero';
+ state=freshState(name,selectedClass);state.updatedAt=Date.now();activeTab='historia';save();render();playUiSound('confirm');
+}
+function startScreen(){loadSettings();menuScreen();}
 function newCharacterScreen(){
  var html='<section class="character-screen"><div class="screen-heading"><div><div class="eyebrow">Creación de personaje · Paso 01</div><h2>Elige tu camino</h2></div><button class="back-link" id="menuBack">← Volver</button></div><p class="character-intro">No eliges solo un oficio. Eliges cómo sobrevivirás a lo que acecha en la oscuridad.</p><div class="hero-select-grid">';
  Object.keys(classes).forEach(function(key){var cl=classes[key];html+='<button class="hero-card '+(selectedClass===key?'selected':'')+'" data-class="'+key+'"><span class="hero-card-select">✓</span><span class="hero-card-art"><span class="hero-card-aura"></span><span class="hero-card-icon">'+cl.icon+'</span></span><span class="hero-card-title">'+cl.label+'</span><span class="hero-card-desc">'+cl.desc+'</span><span class="hero-card-stats">FUE '+cl.stats.fue+'　DES '+cl.stats.des+'　INT '+cl.stats.int+'　CAR '+cl.stats.car+'</span></button>'});
@@ -441,6 +598,7 @@ function navButton(id,icon,label){return '<button data-tab="'+id+'" class="'+(ac
 function render(){
  if(!state){startScreen();return}
  document.body.classList.add('in-game');
+ document.body.classList.add('in-game');
  if(state.dead){renderDeath();return}
  if(state.combat){activeTab='historia';}
  var html=header();
@@ -455,9 +613,10 @@ function render(){
  bindCurrent();
 }
 function bindHeader(){
- var n=document.getElementById('newBtn');if(n)n.addEventListener('click',function(){menuScreen()});
+ var n=document.getElementById('newBtn');if(n)n.addEventListener('click',function(){pauseToMenu()});
  var ex=document.getElementById('exportBtn');if(ex)ex.addEventListener('click',exportSave);
 }
+function pauseToMenu(){if(state)save();loadMenuScreen();}
 function renderStory(){
  var scene=scenes[state.scene];
  if(!scene)return '<section class="panel"><h2>El camino se ha perdido</h2><button class="btn" id="returnRoad">Volver al sendero</button></section>';
