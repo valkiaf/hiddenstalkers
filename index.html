@@ -521,11 +521,6 @@ function goScene(id){
  if(state.visited.indexOf(id)===-1)state.visited.push(id);
  activeTab='historia';save();render();
 }
-function beginGame(){
- var name=(document.getElementById('heroName').value||'').trim().slice(0,18)||'Viajero';
- state=freshState(name,selectedClass);activeTab='historia';save();render();
-}
-function startScreen(){menuScreen();}
 function menuScreen(){loadMenuScreen();}
 function loadMenuScreen(){
  var slots=loadSlots(),latest=slots.map(function(v,i){return v?{v:v,i:i}:null}).filter(Boolean).sort(function(a,b){return (b.v.updatedAt||b.v.createdAt||0)-(a.v.updatedAt||a.v.createdAt||0)})[0];
@@ -579,16 +574,6 @@ function beginGame(){
  state=freshState(name,selectedClass);state.updatedAt=Date.now();activeTab='historia';save();render();playUiSound('confirm');
 }
 function startScreen(){loadSettings();menuScreen();}
-function newCharacterScreen(){
- var html='<section class="character-screen"><div class="screen-heading"><div><div class="eyebrow">Creación de personaje · Paso 01</div><h2>Elige tu camino</h2></div><button class="back-link" id="menuBack">← Volver</button></div><p class="character-intro">No eliges solo un oficio. Eliges cómo sobrevivirás a lo que acecha en la oscuridad.</p><div class="hero-select-grid">';
- Object.keys(classes).forEach(function(key){var cl=classes[key];html+='<button class="hero-card '+(selectedClass===key?'selected':'')+'" data-class="'+key+'"><span class="hero-card-select">✓</span><span class="hero-card-art"><span class="hero-card-aura"></span><span class="hero-card-icon">'+cl.icon+'</span></span><span class="hero-card-title">'+cl.label+'</span><span class="hero-card-desc">'+cl.desc+'</span><span class="hero-card-stats">FUE '+cl.stats.fue+'　DES '+cl.stats.des+'　INT '+cl.stats.int+'　CAR '+cl.stats.car+'</span></button>'});
- html+='</div><div class="hero-config"><div class="name-plaque"><label for="heroName">Nombre del aventurero</label><input id="heroName" maxlength="18" autocomplete="off" placeholder="Escribe tu nombre..." value=""></div><div class="character-start"><button class="btn" id="beginBtn">Comenzar aventura　›</button><span class="character-footnote">'+classes[selectedClass].hp+' puntos de vida · '+classes[selectedClass].skill+'</span></div></div></section>';
- app.innerHTML=html;
- app.querySelectorAll('[data-class]').forEach(function(btn){btn.addEventListener('click',function(){var input=document.getElementById('heroName');var name=input?input.value:'';selectedClass=btn.getAttribute('data-class');newCharacterScreen();var next=document.getElementById('heroName');if(next)next.value=name})});
- document.getElementById('menuBack').addEventListener('click',menuScreen);
- document.getElementById('beginBtn').addEventListener('click',beginGame);
- document.body.classList.remove('in-game');
-}
 function header(){
  var cls=classes[state.role],percent=Math.max(0,state.hp/state.maxHp*100),xpPercent=Math.max(0,state.xp/xpNeeded()*100);
  return '<div class="topline"><div><div class="hero-name">'+esc(state.name)+'</div><div class="hero-meta">'+cls.label+' · Nivel '+state.level+' · '+(state.gold)+' monedas</div></div><div class="hud-actions"><span class="save-state">Guardado</span><button class="btn small ghost" id="exportBtn" title="Exportar partida">⇩ Guardar</button><button class="btn small ghost" id="newBtn" title="Menú principal">☰</button></div></div>'+
