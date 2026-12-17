@@ -250,7 +250,8 @@ function upgradeSave(raw){
  var upgraded=freshState(String(raw.name||'Viajero').slice(0,18),role);
  upgraded.hp=Math.max(1,Math.min(upgraded.maxHp,Number(raw.hp)||upgraded.maxHp));
  upgraded.xp=Math.max(0,Number(raw.xp)||0);
- if(Array.isArray(raw.items))raw.items.forEach(function(it){if(typeof it==='string'&&items[it]&&!upgraded.items.includes(it))upgraded.items.push(it)});
+ var legacyItems={'Llave del ojo':'copper_sig','Hilo rojo':'red_thread','Moneda negra':'black_coin'};
+ if(Array.isArray(raw.items))raw.items.forEach(function(it){var mapped=legacyItems[it]||it;if(typeof mapped==='string'&&items[mapped]&&!upgraded.items.includes(mapped))upgraded.items.push(mapped)});
  if(scenes[raw.scene])upgraded.scene=raw.scene;
  upgraded.visited=[upgraded.scene];
  upgraded.journal.push('Tu partida anterior ha sido adaptada al nuevo sistema de aventura.');
@@ -343,7 +344,9 @@ function renderStory(){
    var allowed=true;if(choice.requiresFlag&&!hasFlag(choice.requiresFlag))allowed=false;
    if(choice.requiresAnyFlag&& !choice.requiresAnyFlag.some(hasFlag))allowed=false;
    if(choice.requiresItem&&!hasItem(choice.requiresItem))allowed=false;
-   html+='<button class="choice '+(!allowed?'locked':'')+'" data-choice="'+i+'" '+(!allowed?'disabled':'')+'><span class="choice-title"><span class="choice-index">'+(i+1)+'</span><span>'+esc(choice.title)+'</span></span><em>'+esc(choice.hint)+'</em></button>';
+   var alreadyDefeated=choice.kind==='combat'&&hasFlag('defeated_'+choice.enemy);if(alreadyDefeated)allowed=false;
+   var hint=alreadyDefeated?'Enemigo derrotado · el camino está despejado':choice.hint;
+   html+='<button class="choice '+(!allowed?'locked':'')+'" data-choice="'+i+'" '+(!allowed?'disabled':'')+'><span class="choice-title"><span class="choice-index">'+(i+1)+'</span><span>'+esc(choice.title)+'</span></span><em>'+esc(hint)+'</em></button>';
   });
   html+='</div>';
  }else{
@@ -386,7 +389,7 @@ function renderRollResult(text,success,die,total,dc){
  document.getElementById('rollContinue').addEventListener('click',render);
 }
 function startCombat(enemyId){
- var enemy=enemies[enemyId];if(!enemy)return;
+ var enemy=enemies[enemyId];if(!enemy)return;if(hasFlag('defeated_'+enemyId)){toast('Ya has derrotado a esta criatura.');return}
  var weakened=enemyId==='raven'&&hasFlag('boss_weak');
  state.combat={enemyId:enemyId,enemyHp:Math.max(1,enemy.hp-(weakened?9:0)),enemyMax:enemy.hp,guard:false,skillUsed:false,stunned:false,log:['¡'+enemy.name+' bloquea tu camino!'],round:1};
  addJournal('Comienza el combate contra '+enemy.name+'.');save();activeTab='historia';render();
@@ -441,7 +444,7 @@ function enemyTurn(){
  combatLog(e.name+' ataca: '+die+' + '+e.attack+' = '+incoming+'. Tu defensa reduce el golpe a '+damage+' de daño.');
 }
 function victory(){
- var c=state.combat,e=enemies[c.enemyId];state.combat=null;
+ var c=state.combat,e=enemies[c.enemyId];state.flags['defeated_'+c.enemyId]=true;state.combat=null;
  gainXp(e.xp);state.gold+=e.gold;addJournal('Victoria contra '+e.name+'. Recompensa: '+e.xp+' XP y '+e.gold+' monedas.');
  if(e.drop)addItem(e.drop);
  var next=e.win||'ending';if(state.visited.indexOf(next)===-1)state.visited.push(next);
