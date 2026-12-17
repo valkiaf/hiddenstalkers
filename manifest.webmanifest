@@ -1,0 +1,20 @@
+{
+  "name": "Hidden Stalkers: La tercera campanada",
+  "short_name": "Hidden Stalkers",
+  "description": "Un RPG narrativo de fantasía oscura donde cada decisión deja huella.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#10130f",
+  "theme_color": "#10130f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
