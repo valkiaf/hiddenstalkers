@@ -1,87 +1,510 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11130f"><title>Hidden Stalkers</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10130f">
+<meta name="description" content="Hidden Stalkers: un RPG de fantasía oscura donde cada decisión deja huella.">
+<title>Hidden Stalkers | La tercera campanada</title>
 <style>
-:root{color-scheme:dark;--bg:#11130f;--panel:#1b2119;--line:#414b38;--ink:#e9e3d0;--muted:#aaa68f;--gold:#d8b96e;--green:#a7b982}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#35432d,#171c15 48%,var(--bg) 80%);color:var(--ink);font:16px/1.6 Georgia,serif;min-height:100vh}.wrap{width:min(100% - 28px,680px);margin:auto;padding:22px 0 45px}.brand{text-align:center;margin:8px 0 24px}.sigil{color:var(--gold);letter-spacing:9px;font-size:24px}.brand h1{font-size:clamp(28px,8vw,42px);letter-spacing:5px;font-weight:normal;color:#f0dfb2;margin:0}.subtitle,.eyebrow{font:10px system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}.subtitle{letter-spacing:3px}.panel{background:linear-gradient(145deg,#22291f,#171c16);border:1px solid var(--line);border-radius:9px;padding:20px;margin:14px 0;box-shadow:0 12px 32px #0005}h2{font-size:25px;font-weight:normal;color:#ead9ad;margin:5px 0 12px}.intro{font-size:18px;color:#d8d2bd}.muted{color:var(--muted)}.field{display:block;margin:14px 0 6px;font:12px system-ui;color:var(--muted)}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;background:#10140f;color:var(--ink);font:inherit}.classes,.choices{display:grid;gap:9px}.class-option,.choice{width:100%;text-align:left;background:#20271e;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:13px;font:inherit}.class-option.selected{border-color:var(--gold);background:#302d20}.class-option strong{display:block;color:#e7d4a3}.class-option small,.choice em{color:var(--muted);font:12px system-ui}.btn{width:100%;padding:12px 16px;margin-top:14px;border:1px solid #8c794d;border-radius:6px;background:#76613a;color:#fff0c9;font:inherit;cursor:pointer}.btn.secondary{background:#20271e;border-color:var(--line);color:var(--ink)}button{cursor:pointer}.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.statbox{background:#121710;border:1px solid var(--line);padding:10px;border-radius:6px;text-align:center}.statbox b{display:block;color:var(--gold);font-size:19px}.statbox span{font:10px system-ui;letter-spacing:1px;color:var(--muted);text-transform:uppercase}.bar{height:6px;background:#0d100c;border-radius:9px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:var(--green)}.scene-art{height:125px;border:1px solid #4a4d37;border-radius:6px;margin-bottom:18px;background:linear-gradient(180deg,#293326,#111711);display:grid;place-items:center;position:relative;overflow:hidden}.scene-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 7px,#fff1 8px)}.pixel{font:58px monospace;filter:drop-shadow(0 5px 0 #080b08);z-index:1}.story{white-space:pre-line;font-size:17px;line-height:1.75;color:#ddd7c5}.choice em{display:block;margin-top:3px}.choice:active{border-color:var(--gold);background:#343b2b}.log{font:12px/1.6 system-ui;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}.roll{text-align:center;font-size:38px;color:var(--gold)}.topline{display:flex;justify-content:space-between;align-items:center}.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font:12px system-ui}.footer{text-align:center;font:10px system-ui;letter-spacing:2px;color:#777b68;margin:28px 0}@media(min-width:560px){.classes{grid-template-columns:repeat(3,1fr)}.choices{grid-template-columns:1fr 1fr}}
-
-/* --- Atmosfera y movimiento --- */
-html{scroll-behavior:smooth}
-body{overflow-x:hidden;background-size:180% 180%;animation:ambient 24s ease-in-out infinite alternate}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;background-image:radial-gradient(1px 1px at 12% 18%,#f5e4b7 99%,transparent),radial-gradient(1px 1px at 78% 26%,#f5e4b7 99%,transparent),radial-gradient(1.5px 1.5px at 43% 72%,#f5e4b7 99%,transparent),radial-gradient(1px 1px at 91% 83%,#f5e4b7 99%,transparent);background-size:260px 260px}
-#app>*{animation:screenIn .55s cubic-bezier(.2,.8,.2,1) both}
-.panel{transition:border-color .3s,box-shadow .3s,transform .3s;backdrop-filter:blur(5px)}
-.panel:hover{border-color:#596648;box-shadow:0 16px 42px #0006,0 0 24px #d8b96e0b}
-button{ -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .18s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease,filter .22s ease}
-button:hover{filter:brightness(1.12);transform:translateY(-2px)}
-button:active{transform:translateY(1px) scale(.985);filter:brightness(1.2)}
+:root{color-scheme:dark;--bg:#10130f;--panel:#1a2119;--panel2:#222a20;--line:#46513d;--ink:#eee8d7;--muted:#aaa993;--gold:#dfbd70;--gold2:#a88b4e;--green:#a9c18a;--red:#c77968;--blue:#8daeb0;--shadow:#0009}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);font:15px/1.65 Georgia,serif;background:radial-gradient(ellipse at 50% -15%,#39462e 0,#1a2118 42%,var(--bg) 78%);background-size:160% 160%;animation:worldBreath 28s ease-in-out infinite alternate}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+body:before{opacity:.22;background-image:radial-gradient(1px 1px at 12% 18%,#fff2 99%,transparent),radial-gradient(1px 1px at 78% 26%,#f1dca0 99%,transparent),radial-gradient(1.5px 1.5px at 43% 72%,#fff2 99%,transparent),radial-gradient(1px 1px at 91% 83%,#f1dca0 99%,transparent);background-size:260px 260px}
+body:after{opacity:.07;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px)}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.btn{position:relative;overflow:hidden;box-shadow:0 4px 0 #493a22,0 8px 20px #0003;letter-spacing:.4px}
-.btn:hover{box-shadow:0 5px 0 #493a22,0 12px 26px #0006,0 0 18px #d8b96e25}
-.btn:active{box-shadow:0 1px 0 #493a22;transform:translateY(3px)}
-.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#fff2 48%,transparent 72%);transform:translateX(-120%);transition:transform .65s ease}
-.btn:hover:after{transform:translateX(120%)}
-.class-option,.choice{position:relative;overflow:hidden;box-shadow:0 4px 12px #0002}
-.class-option:hover,.choice:hover{border-color:#a18b55;background:#2b3326;box-shadow:0 8px 22px #0004,0 0 15px #d8b96e12}
-.class-option.selected{box-shadow:inset 0 0 0 1px #d8b96e55,0 0 20px #d8b96e15}
-.class-option strong{font-size:16px}
-.choice{animation:choiceIn .45s both}
-.choice:nth-child(2){animation-delay:.07s}.choice:nth-child(3){animation-delay:.14s}
-.choice em{transition:color .2s}.choice:hover em{color:#d9c58f}
-.scene-art{isolation:isolate;background:radial-gradient(ellipse at 50% 110%,#8d7840aa,transparent 48%),linear-gradient(180deg,#344332,#151b14);box-shadow:inset 0 0 35px #0008,0 8px 20px #0003}
-.scene-art:before{content:"";position:absolute;inset:-30%;z-index:0;background:radial-gradient(ellipse at 50% 50%,#d8b96e22,transparent 48%);animation:glow 7s ease-in-out infinite alternate}
-.scene-art:after{background:repeating-linear-gradient(0deg,transparent 0 6px,#fff1 7px);opacity:.42;z-index:2}
-.pixel{animation:float 4s ease-in-out infinite;filter:drop-shadow(0 7px 0 #080b08) drop-shadow(0 0 15px #d8b96e55);font-size:clamp(54px,14vw,68px)}
-.story{animation:textIn .7s .08s both}
-.eyebrow{color:#c9b477}
-.hud .statbox{transition:border-color .3s,background .3s}
-.hud .statbox:hover{border-color:#9a8653;background:#1b2319}
-.bar i{transition:width .65s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px #a7b98277}
-.roll{display:grid;place-items:center;width:88px;height:88px;margin:18px auto;border:1px solid #a58b4d;border-radius:22px;background:linear-gradient(145deg,#35301f,#171a13);box-shadow:0 8px 28px #0006,inset 0 0 18px #d8b96e1c;animation:diceRoll .9s cubic-bezier(.2,.8,.2,1) both;text-shadow:0 0 22px #d8b96e88}
-.log{animation:textIn .5s both}
-input{transition:border-color .2s,box-shadow .2s}
-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b96e18}
-@keyframes screenIn{from{opacity:0;transform:translateY(14px) scale(.99);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-@keyframes choiceIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes textIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
+a{color:var(--gold)}
+.wrap{width:min(100% - 26px,850px);margin:auto;padding:20px 0 38px}
+.brand{text-align:center;margin:4px 0 18px}
+.sigil{color:var(--gold);letter-spacing:9px;font-size:21px;text-shadow:0 0 20px #dfbd7044}
+.brand h1{font:normal clamp(27px,7vw,43px)/1.15 Georgia,serif;letter-spacing:clamp(3px,1vw,7px);color:#f2dfb4;margin:0;text-shadow:0 3px 22px #dfbd7022}
+.subtitle,.eyebrow,.micro{font:10px/1.5 system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.subtitle{letter-spacing:3px;margin-top:5px}
+#app{animation:fadeUp .45s ease both}
+.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#242d21ed,#151b15f2);border:1px solid var(--line);border-radius:11px;padding:clamp(15px,3.5vw,23px);margin:13px 0;box-shadow:0 15px 38px #0005,inset 0 1px #ffffff08;backdrop-filter:blur(7px)}
+.panel:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:linear-gradient(135deg,#fff2,transparent 35% 70%,#dfbd700d)}
+.panel>*{position:relative}
+h2{font:normal clamp(23px,5vw,30px)/1.25 Georgia,serif;color:#f0ddb0;margin:4px 0 12px}
+h3{font:normal 19px Georgia,serif;color:#e7d5a9;margin:8px 0}
+p{margin:9px 0}
+.muted{color:var(--muted)}
+.intro{font-size:clamp(17px,3vw,20px);line-height:1.55;color:#e1dac5}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:17px 0}
+.field{display:block;margin:15px 0 6px;font:12px system-ui;color:#c4b994}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:7px;background:#10150f;color:var(--ink);font:16px system-ui;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #dfbd7018}
+.btn{position:relative;display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:47px;padding:11px 15px;margin-top:12px;border:1px solid #a48a53;border-radius:7px;background:linear-gradient(180deg,#927748,#6d5935);color:#fff0c8;font:600 13px system-ui;letter-spacing:.4px;box-shadow:0 4px 0 #43351f,0 9px 20px #0004;overflow:hidden;transition:transform .18s,filter .2s,box-shadow .2s,border-color .2s}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#fff2 48%,transparent 72%);transform:translateX(-130%);transition:transform .65s}
+.btn:hover:after{transform:translateX(130%)}
+.btn:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 6px 0 #43351f,0 13px 25px #0005}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #43351f}
+.btn.secondary{background:linear-gradient(180deg,#303a2c,#20281f);border-color:#526048;color:#e9e4d4;box-shadow:0 3px 0 #10150f}
+.btn.ghost{background:#10160f88;border-color:var(--line);box-shadow:none;color:#d5cfbd}
+.btn.small{width:auto;min-height:35px;margin:4px 3px 4px 0;padding:7px 11px;font-size:11px}
+.btn.danger{background:linear-gradient(180deg,#77463e,#512d29);border-color:#a56b5e;box-shadow:0 3px 0 #301b19}
+.classes{display:grid;grid-template-columns:1fr;gap:9px}
+.class-option,.choice,.item-card,.map-stop{width:100%;text-align:left;background:linear-gradient(145deg,#283126,#1b221a);color:var(--ink);border:1px solid #48533f;border-radius:8px;padding:13px;transition:transform .18s,border-color .2s,background .2s,box-shadow .2s}
+.class-option:hover,.choice:hover,.item-card:hover{transform:translateY(-2px);border-color:#b49a5b;background:#303a2b;box-shadow:0 8px 18px #0004}
+.class-option.selected{border-color:var(--gold);background:linear-gradient(145deg,#403a27,#25291e);box-shadow:inset 0 0 0 1px #dfbd7055,0 0 20px #dfbd7014}
+.class-top{display:flex;align-items:center;gap:12px}
+.class-icon{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border:1px solid #827044;border-radius:9px;background:#161b13;font-size:24px}
+.class-option strong{display:block;color:#f0ddb0;font-size:16px}
+.class-option small,.choice em{display:block;color:#b9b39f;font:12px/1.5 system-ui;margin-top:3px}
+.class-stats{font:10px system-ui;color:#d4c18e;margin-top:8px;letter-spacing:.5px}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.statbox{min-width:0;background:#10160f;border:1px solid #394431;padding:9px 6px;border-radius:7px;text-align:center}
+.statbox b{display:block;color:var(--gold);font:600 18px system-ui;white-space:nowrap}
+.statbox span{font:9px system-ui;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.bar{height:6px;background:#080c08;border-radius:20px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#78905d,#bbcf8c);box-shadow:0 0 10px #a9c18a77;transition:width .5s}
+.bar.xp i{background:linear-gradient(90deg,#8a7442,#e5c77d)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:7px 2px}
+.save-state{font:10px system-ui;color:var(--green);letter-spacing:.4px}
+.save-state:before{content:"●";margin-right:6px}
+.hero-hud{display:grid;grid-template-columns:1fr auto;gap:13px;align-items:center}
+.hero-name{font:normal 19px Georgia;color:#f1dfb4}
+.hero-meta{font:10px system-ui;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.hud-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hud-actions .btn{margin:0}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:13px 0}
+.nav button{min-width:0;padding:9px 3px;border:1px solid #3e4938;border-radius:7px;background:#171e17;color:#aaa993;font:10px system-ui;letter-spacing:.2px;transition:all .2s}
+.nav button span{display:block;font-size:17px;margin-bottom:2px}
+.nav button.active{color:#f1dca9;border-color:#a48a53;background:linear-gradient(180deg,#393522,#25271c);box-shadow:inset 0 -2px var(--gold)}
+.scene-art{height:clamp(142px,30vw,205px);border:1px solid #596046;border-radius:8px;margin-bottom:18px;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#a58b4a88,transparent 45%),linear-gradient(180deg,#35432f,#131a14)}
+.scene-art:before{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 50% 50%,#e0bd6928,transparent 50%);animation:glow 8s ease-in-out infinite alternate}
+.scene-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#fff1 6px);opacity:.45}
+.art-symbol{position:relative;z-index:1;font:clamp(58px,15vw,84px)/1 monospace;filter:drop-shadow(0 7px 0 #080b08) drop-shadow(0 0 18px #dfbd7055);animation:float 4s ease-in-out infinite}
+.scene-kicker{font:10px system-ui;letter-spacing:2px;color:#c8b477;text-transform:uppercase}
+.story{white-space:pre-line;font-size:clamp(16px,2.5vw,18px);line-height:1.85;color:#e1dccd}
+.story:first-letter{color:#e3c77f}
+.choices{display:grid;grid-template-columns:1fr;gap:9px;margin-top:18px}
+.choice{position:relative;overflow:hidden;padding:14px 15px}
+.choice .choice-title{display:flex;gap:10px;align-items:flex-start;font:15px Georgia;color:#f0e2c0}
+.choice .choice-index{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid #7f7047;border-radius:50%;color:var(--gold);font:11px system-ui}
+.choice em{margin-left:35px;font-style:normal}
+.choice:active{transform:scale(.99);border-color:var(--gold)}
+.choice.locked{opacity:.38;cursor:not-allowed}
+.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 0 12px}
+.section-title h2{margin:0}
+.tag{display:inline-block;padding:3px 7px;border:1px solid #665a3d;border-radius:20px;color:#dac58d;font:9px system-ui;letter-spacing:.8px;text-transform:uppercase}
+.roll{display:grid;place-items:center;width:92px;height:92px;margin:17px auto;border:1px solid #b59b5d;border-radius:20px;background:linear-gradient(145deg,#413925,#181d15);box-shadow:0 9px 28px #0007,inset 0 0 18px #dfbd7022;color:#f4d68d;font:48px Georgia;text-shadow:0 0 22px #dfbd7088;animation:dice .85s cubic-bezier(.2,.8,.2,1) both}
+.roll-caption{text-align:center;color:var(--gold);font:12px system-ui;letter-spacing:1px}
+.result{border-left:3px solid var(--green);padding:10px 13px;background:#a9c18a0c;border-radius:0 6px 6px 0;margin:13px 0}
+.result.fail{border-color:var(--red);background:#c779680c}
+.result strong{font:11px system-ui;letter-spacing:1px;text-transform:uppercase}
+.enemy-card{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;background:linear-gradient(130deg,#302520,#1b1b17);border:1px solid #795648;border-radius:9px;padding:13px;margin:10px 0 16px}
+.enemy-art{height:82px;display:grid;place-items:center;border:1px solid #6f5140;border-radius:7px;background:radial-gradient(circle,#8d493b66,transparent 70%),#151512;font:49px monospace;filter:drop-shadow(0 5px 0 #090909)}
+.enemy-name{font:normal 18px Georgia;color:#f0c7a3}
+.enemy-desc{font:11px/1.5 system-ui;color:#b6a69b}
+.enemy-hp{font:10px system-ui;color:#d9a18e;display:flex;justify-content:space-between;margin-top:8px}
+.combat-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.combat-actions .btn{margin:0}
+.combat-log{max-height:170px;overflow:auto;background:#0e120e;border:1px solid #313b2c;border-radius:7px;padding:10px;font:11px/1.6 system-ui;color:#b8b29e}
+.combat-log p{margin:3px 0}
+.combat-log p:first-child{color:#e1c989}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.info-tile{background:#111710;border:1px solid #3b4734;border-radius:7px;padding:12px}
+.info-tile b{display:block;color:#e4d3a9;font:normal 18px Georgia}
+.info-tile small{font:10px system-ui;color:var(--muted)}
+.stat-list{display:grid;gap:8px}
+.stat-row{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid #394431;background:#111710;border-radius:7px}
+.stat-code{color:var(--gold);font:12px system-ui;letter-spacing:1px}
+.stat-name{font:13px system-ui}
+.stat-value{display:flex;align-items:center;gap:9px;font:600 17px system-ui;color:#f0dfb7}
+.item-list{display:grid;gap:8px}
+.item-card{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item-main{display:flex;gap:11px;align-items:center;min-width:0}
+.item-icon{font-size:25px;flex:0 0 34px;text-align:center}
+.item-name{font:14px Georgia;color:#eee0bd}
+.item-desc{font:10px/1.4 system-ui;color:#aaa993}
+.item-actions{text-align:right;flex:0 0 auto}
+.empty{padding:22px 13px;text-align:center;color:var(--muted);border:1px dashed #59634d;border-radius:8px;font:12px system-ui}
+.timeline{position:relative;margin:5px 0 0 8px;padding-left:20px;border-left:1px solid #596246}
+.timeline-entry{position:relative;padding:0 0 15px 8px;color:#c9c4b3;font:12px/1.6 system-ui}
+.timeline-entry:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);left:-24px;top:6px;box-shadow:0 0 10px #dfbd7088}
+.quest{padding:12px;border:1px solid #46513d;background:#111710;border-radius:7px;margin:8px 0}
+.quest strong{display:block;color:#e8d6a9;font:14px Georgia}
+.quest small{display:block;color:var(--muted);font:11px/1.5 system-ui;margin-top:4px}
+.map-path{display:grid;gap:0;margin:16px 0}
+.map-stop{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border-radius:0;background:#151c15;padding:10px}
+.map-stop:first-child{border-radius:8px 8px 0 0}
+.map-stop:last-child{border-radius:0 0 8px 8px}
+.map-stop+.map-stop{border-top:0}
+.map-dot{width:28px;height:28px;display:grid;place-items:center;border:1px solid #556147;border-radius:50%;color:#9eaa8a;font:11px system-ui}
+.map-stop.visited .map-dot{border-color:var(--gold);background:#dfbd7018;color:var(--gold)}
+.map-stop.current{background:#2c3021;border-color:#a48a53}
+.map-stop strong{font:13px Georgia;color:#e1d5b7}
+.map-stop small{display:block;font:10px system-ui;color:var(--muted)}
+.map-stop .tag{font-size:8px}
+.footer{text-align:center;font:9px system-ui;letter-spacing:2px;color:#737b68;margin:26px 0 0}
+.toast{position:fixed;z-index:10;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:10px 15px;border:1px solid #8c7749;border-radius:8px;background:#20251b;color:#f1dfb4;font:12px system-ui;box-shadow:0 10px 30px #0008;transition:all .25s;max-width:calc(100% - 30px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;z-index:8;background:#050705cc;display:grid;place-items:center;padding:20px}
+.modal{width:min(100%,460px);background:#20271e;border:1px solid #756440;border-radius:10px;padding:22px;box-shadow:0 20px 60px #000b}
+.death{text-align:center;padding:20px 8px}
+.death .symbol{font-size:55px;filter:drop-shadow(0 0 18px #c7796888)}
+.death h2{color:#d49a88}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);filter:blur(2px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-7px)}}
 @keyframes glow{from{transform:translateX(-8%) scale(.9);opacity:.5}to{transform:translateX(8%) scale(1.15);opacity:1}}
-@keyframes ambient{from{background-position:0% 20%}to{background-position:100% 80%}}
-@keyframes diceRoll{0%{opacity:0;transform:rotate(-150deg) scale(.25)}65%{opacity:1;transform:rotate(18deg) scale(1.12)}100%{transform:rotate(0) scale(1)}}
-@media(hover:none){button:hover{transform:none;filter:none}.panel:hover{transform:none}}
+@keyframes worldBreath{from{background-position:0 20%}to{background-position:100% 80%}}
+@keyframes dice{0%{opacity:0;transform:rotate(-160deg) scale(.2)}65%{opacity:1;transform:rotate(16deg) scale(1.12)}100%{transform:rotate(0) scale(1)}}
+@media(min-width:560px){.classes{grid-template-columns:repeat(3,1fr)}.choices{grid-template-columns:1fr 1fr}.combat-actions{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:390px){.wrap{width:calc(100% - 18px);padding-top:13px}.panel{padding:14px}.nav button{font-size:9px}.nav button span{font-size:15px}.hero-name{font-size:16px}.hud-actions .btn{padding:6px 8px;font-size:10px}}
+@media(hover:none){.btn:hover,.choice:hover,.class-option:hover,.item-card:hover{transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-</style></head><body><main class="wrap"><header class="brand"><div class="sigil">✦ ◈ ✦</div><h1>HIDDEN STALKERS</h1><div class="subtitle">Una aventura escrita por tus decisiones</div></header><div id="app"></div><div class="footer">LAS SOMBRAS TAMBIÉN CUENTAN HISTORIAS</div></main>
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="brand"><div class="sigil">✦ ◈ ✦</div><h1>HIDDEN STALKERS</h1><div class="subtitle">La tercera campanada · Crónicas del umbral</div></header>
+<div id="app" aria-live="polite"></div>
+<div class="footer">TODA DECISIÓN DEJA UNA HUELLA EN LA OSCURIDAD</div>
+</main>
+<div id="toast" class="toast" role="status"></div>
 <script>
-(()=>{
-const KEY='hiddenstalkers-save-v1',classes={
-explorador:{label:'Explorador',desc:'Astuto y ágil. Encuentra caminos donde otros ven muros.',stats:{fue:1,des:3,int:1,car:0}},
-erudito:{label:'Erudito',desc:'Conoce símbolos, lenguas y secretos olvidados.',stats:{fue:0,des:1,int:3,car:1}},
-guardian:{label:'Guardián',desc:'Resiste el peligro y protege lo que importa.',stats:{fue:3,des:0,int:1,car:1}}};
-const scenes={
-road:{art:'🌲',title:'El camino de los cuervos',text:'La lluvia lleva horas cayendo sobre el sendero. El bosque se cierra a ambos lados y, entre los árboles, distingues una luz cálida: una posada llamada El Ciervo Tuerto.\n\nUn cuervo observa desde un poste. Tiene un hilo rojo atado a una pata. Cuando te acercas, deja caer algo en el barro.',choices:[
-{label:'Examinar el objeto en el barro',hint:'Prueba de inteligencia · Dificultad 11',stat:'int',dc:11,success:'Entre el barro encuentras una llave de hierro marcada con un ojo. La guardas. Desde la posada llega una campanada.',fail:'El objeto se hunde en el barro y algo afilado te corta. Pierdes 1 punto de vida.',item:'Llave del ojo',next:'inn'},
-{label:'Acercarte al cuervo',hint:'Prueba de destreza · Dificultad 10',stat:'des',dc:10,success:'Te mueves sin hacer ruido. El cuervo no huye; deja que tomes el hilo rojo. Tiene un nudo extraño.',fail:'El cuervo grazna y alza el vuelo. Algo se mueve entre los árboles.',item:'Hilo rojo',next:'inn'},
-{label:'Ignorarlo y entrar en la posada',hint:'Avanzar sin tirar los dados',next:'inn'}]},
-inn:{art:'🏚️',title:'El Ciervo Tuerto',text:'El interior huele a leña húmeda y cerveza especiada. Apenas hay tres personas: la posadera, un viajero encapuchado y una niña que dibuja sobre la mesa.\n\nCuando cruzas la puerta, el viajero deja de hablar. La posadera te mira y susurra: «Llegas tarde. La campana ya sonó dos veces».',choices:[
-{label:'Preguntar por la campana',hint:'Prueba de carisma · Dificultad 11',stat:'car',dc:11,success:'La posadera baja la voz. «La tercera llamada anuncia que alguien ha desaparecido. Y esta noche... falta un nombre en el libro».',fail:'La mujer se encoge de hombros y te pide que no hagas preguntas.',next:'cellar'},
-{label:'Hablar con el viajero',hint:'Prueba de carisma · Dificultad 12',stat:'car',dc:12,success:'El viajero desliza una moneda negra por la mesa. «Si buscas respuestas, baja a la bodega. Pero no sigas las voces».',fail:'El viajero se levanta y desaparece por la puerta trasera.',item:'Moneda negra',next:'cellar'},
-{label:'Buscar una entrada a la bodega',hint:'Prueba de inteligencia · Dificultad 10',stat:'int',dc:10,success:'Encuentras una puerta oculta tras los barriles. La madera está marcada con el símbolo del cuervo.',fail:'Un tablón cede bajo tu pie. El ruido despierta algo bajo el suelo.',next:'cellar'}]},
-cellar:{art:'🕯️',title:'Bajo la posada',text:'La escalera desciende hacia una oscuridad espesa. Al fondo, una puerta entreabierta deja escapar una luz azul. Desde el otro lado escuchas tu nombre, pronunciado con una voz que reconoces... aunque sabes que no debería estar aquí.\n\nLa campana comienza a sonar por tercera vez.',choices:[
-{label:'Abrir la puerta',hint:'Prueba de fuerza · Dificultad 12',stat:'fue',dc:12,success:'La puerta se abre de golpe. Detrás hay una cámara antigua y un libro abierto por una página en blanco. Tu nombre aparece lentamente, escrito por una mano invisible.',fail:'La puerta se resiste y te golpea. Caes contra los escalones, pero consigues abrirla.',next:'ending'},
-{label:'Responder a la voz',hint:'Prueba de carisma · Dificultad 13',stat:'car',dc:13,success:'La voz guarda silencio. Luego responde: «Entonces todavía recuerdas». La luz azul se vuelve dorada.',fail:'La voz repite tu nombre. Sientes un frío profundo y das un paso atrás.',next:'ending'},
-{label:'Buscar otra salida',hint:'Prueba de destreza · Dificultad 11',stat:'des',dc:11,success:'Descubres un pasadizo estrecho que conduce a la cámara, detrás de la figura que espera allí.',fail:'El pasadizo termina en una pared. No queda más remedio que avanzar.',next:'ending'}]},
-ending:{art:'📖',title:'El nombre escrito',text:'La cámara queda en silencio. El libro se cierra por sí solo y la luz azul desaparece. En la cubierta lees una frase grabada: «Toda historia comienza cuando alguien decide mirar atrás».\n\nNo sabes quién escribió tu nombre. Tampoco sabes qué espera al otro lado de esta noche. Pero ahora tienes una pista, y el camino continúa.',choices:[]}};
-let state=null,selected='explorador';const app=document.getElementById('app');
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
-function start(){const old=load();app.innerHTML='<section class="panel"><div class="eyebrow">Prólogo · Capítulo I</div><h2>La tercera campanada</h2><p class="intro">En una tierra donde los caminos olvidan a quienes los recorren, alguien ha pronunciado tu nombre.</p><p class="muted">Crea tu personaje. Cada decisión y cada tirada cambiarán tu historia.</p>'+(old?'<button class="btn" id="continue">Continuar aventura</button>':'')+'<label class="field" for="hero">Nombre de tu personaje</label><input id="hero" maxlength="18" placeholder="Ej. Elian"><label class="field">Elige tu pasado</label><div class="classes">'+Object.entries(classes).map(([k,c])=>'<button class="class-option '+(k===selected?'selected':'')+'" data-class="'+k+'"><strong>'+c.label+'</strong><small>'+c.desc+'</small></button>').join('')+'</div><button class="btn" id="begin">Comenzar aventura</button></section>';
-app.querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{selected=b.dataset.class;start()});const cont=document.getElementById('continue');if(cont)cont.onclick=()=>{state=old;game()};document.getElementById('begin').onclick=()=>{state={name:document.getElementById('hero').value.trim()||'Viajero',role:selected,hp:10,maxHp:10,xp:0,items:[],scene:'road',history:[]};save();game()}}
-function game(){const s=state,c=classes[s.role],scene=scenes[s.scene];app.innerHTML='<div class="topline"><span class="eyebrow">'+c.label+' · Nivel 1</span><button class="linkbtn" id="reset">Nueva partida</button></div><section class="panel"><div class="hud"><div class="statbox"><span>Vida</span><b>'+s.hp+'/'+s.maxHp+'</b><div class="bar"><i style="width:'+Math.max(0,s.hp/s.maxHp*100)+'%"></i></div></div><div class="statbox"><span>Experiencia</span><b>'+s.xp+' XP</b></div><div class="statbox"><span>Inventario</span><b>'+s.items.length+'</b></div></div><p class="muted" style="font-size:12px;margin-bottom:0">FUE '+fmt(c.stats.fue)+' · DES '+fmt(c.stats.des)+' · INT '+fmt(c.stats.int)+' · CAR '+fmt(c.stats.car)+'</p></section><section class="panel"><div class="scene-art"><div class="pixel">'+scene.art+'</div></div><div class="eyebrow">'+s.name+' · Tu historia</div><h2>'+scene.title+'</h2><div class="story">'+scene.text+'</div>'+(scene.choices.length?'<div class="choices" id="choices"></div>':'<button class="btn" id="again">Volver al comienzo</button>')+(s.history.length?'<div class="log"><b>Últimos acontecimientos</b><br>'+s.history.slice(-4).join('<br>')+'</div>':'')+'</section>';
-document.getElementById('reset').onclick=()=>{if(confirm('¿Borrar esta partida y crear otra?')){localStorage.removeItem(KEY);state=null;start()}};if(scene.choices.length){const box=document.getElementById('choices');scene.choices.forEach(ch=>{const b=document.createElement('button');b.className='choice';b.innerHTML=ch.label+'<em>'+ch.hint+'</em>';b.onclick=()=>choose(ch);box.appendChild(b)})}else document.getElementById('again').onclick=()=>{state={name:s.name,role:s.role,hp:10,maxHp:10,xp:0,items:[],scene:'road',history:[]};save();game()}}
-function fmt(n){return(n>=0?'+':'')+n}
-function choose(ch){if(!ch.stat){state.scene=ch.next;state.history.push('Decidiste avanzar sin tirar los dados.');save();game();return}const die=1+Math.floor(Math.random()*20),bonus=classes[state.role].stats[ch.stat],total=die+bonus,ok=total>=ch.dc,result=ok?ch.success:ch.fail;state.history.push('D20: '+die+' '+fmt(bonus)+' = '+total+' contra dificultad '+ch.dc+'. '+(ok?'Éxito':'Fallo'));if(ch.item&&ok&&!state.items.includes(ch.item))state.items.push(ch.item);if(!ok)state.hp=Math.max(1,state.hp-1);state.xp+=ok?10:4;state.history.push(result);state.scene=ch.next;save();app.innerHTML='<section class="panel"><div class="eyebrow">Prueba de destino</div><h2 style="text-align:center">El dado ha hablado</h2><div class="roll">'+die+'</div><p style="text-align:center;color:var(--gold)">D20 '+fmt(bonus)+' = '+total+' · Dificultad '+ch.dc+'</p><h3 style="text-align:center;color:'+(ok?'var(--green)':'#c87969')+'">'+(ok?'Éxito':'Fallo')+'</h3><p class="story">'+result+'</p><button class="btn" id="next">Continuar</button></section>';document.getElementById('next').onclick=game}
-start();
+(function(){
+'use strict';
+var KEY='hiddenstalkers-save-v1';
+var app=document.getElementById('app');
+var toastTimer=null;
+var activeTab='historia';
+var selectedClass='explorador';
+var classes={
+  explorador:{label:'Explorador',icon:'🏹',desc:'Lee huellas, encuentra rutas y golpea antes de ser visto.',stats:{fue:1,des:3,int:1,car:1},hp:24,skill:'Disparo preciso',skillDesc:'Un ataque certero con bonificación de daño. Una vez por combate.',weapon:'Arco de fresno',weaponStat:'des',weaponBonus:1,armor:'Cuero remendado',defense:1},
+  erudito:{label:'Erudito',icon:'📜',desc:'Conoce lenguas muertas y secretos que deberían seguir enterrados.',stats:{fue:1,des:1,int:3,car:2},hp:22,skill:'Lectura del vacío',skillDesc:'Descifra el punto débil del enemigo y lo aturde. Una vez por combate.',weapon:'Bastón grabado',weaponStat:'int',weaponBonus:1,armor:'Manto de viaje',defense:0},
+  guardian:{label:'Guardián',icon:'🛡️',desc:'Permanece en pie cuando todo lo demás cae.',stats:{fue:3,des:1,int:1,car:1},hp:28,skill:'Muro de hierro',skillDesc:'Reduce el próximo golpe y recupera un poco de vida. Una vez por combate.',weapon:'Espada de guardia',weaponStat:'fue',weaponBonus:1,armor:'Cota de anillas',defense:2}
+};
+var statNames={fue:'Fuerza',des:'Destreza',int:'Intelecto',car:'Carisma'};
+var statShort={fue:'FUE',des:'DES',int:'INT',car:'CAR'};
+var items={
+  copper_sig:'Sello de cobre','Una pieza antigua con el ojo de un cuervo grabado. Vibra cerca de la piedra vieja.':null,
+  red_thread:{name:'Hilo rojo',icon:'🧵',desc:'Un hilo atado a la pata del cuervo. Huele a humo y lluvia.',type:'clue'},
+  black_feather:{name:'Pluma negra',icon:'🪶',desc:'Una pluma fría incluso junto al fuego.',type:'clue'},
+  ledger_page:{name:'Página del registro',icon:'📜',desc:'Una página arrancada. Hay nombres tachados y uno escrito dos veces.',type:'clue'},
+  black_coin:{name:'Moneda oscura',icon:'🪙',desc:'Una moneda sin reino ni rostro. El metal está helado.',type:'quest'},
+  seal_key:{name:'Llave del sello',icon:'🗝️',desc:'Abre los cierres de la capilla enterrada.',type:'quest'},
+  old_blade:{name:'Hoja del centinela',icon:'⚔️',desc:'Una espada corta y mellada. Aún conserva un filo peligroso.',type:'weapon',weaponBonus:2,weaponStat:'fue'},
+  raven_cloak:{name:'Capa del cuervo',icon:'🧥',desc:'Plumas oscuras cosidas a una tela que apenas pesa.',type:'armor',defense:2},
+  heather:{name:'Brezo curativo',icon:'🌿',desc:'Una hierba amarga que recupera 7 puntos de vida.',type:'consumable',heal:7}
+};
+var enemies={
+  hound:{name:'Sabueso desollado',icon:'🐺',desc:'Una criatura demasiado larga para ser un lobo. Sus costillas brillan bajo la piel.',hp:18,ac:11,attack:3,min:2,max:5,xp:18,gold:6,drop:'black_feather',win:'chapel',escape:'roots'},
+  sentinel:{name:'Centinela sin rostro',icon:'🪦',desc:'Su armadura lleva el sello de una orden que desapareció hace siglos.',hp:25,ac:12,attack:4,min:3,max:6,xp:27,gold:9,drop:'old_blade',win:'crypt',escape:'chapel'},
+  raven:{name:'El Caballero del Umbral',icon:'🦅',desc:'Una armadura vacía sostiene una espada de luz negra. Bajo el yelmo no hay rostro.',hp:36,ac:14,attack:5,min:3,max:7,xp:48,gold:18,drop:'raven_cloak',win:'ending',escape:null,boss:true}
+};
+var scenes={
+  road:{label:'Camino de los cuervos',art:'🌲',chapter:'I · La llamada',checkpoint:true,text:'La lluvia lleva horas cayendo sobre el sendero. El bosque se cierra a ambos lados y, entre los árboles, distingues una luz cálida: una posada llamada El Ciervo Tuerto.\\n\\nUn cuervo observa desde un poste. Tiene un hilo rojo atado a una pata. Cuando te acercas, deja caer algo en el barro. Por un instante, el ave parece reconocer tu rostro.',choices:[
+    {title:'Examinar el objeto en el barro',hint:'Prueba de INTELECTO · Dificultad 11',test:'int',dc:11,success:'Encuentras un sello de cobre marcado con un ojo. Al tocarlo, escuchas una campana bajo tierra.',fail:'El objeto se hunde en el barro. Algo afilado te corta la mano antes de desaparecer.',next:'inn',onSuccess:{item:'copper_sig',flag:'sello',xp:8},onFail:{hp:-2}},
+    {title:'Acercarte al cuervo',hint:'Prueba de DESTREZA · Dificultad 10',test:'des',dc:10,success:'Te mueves sin hacer ruido. El cuervo deja que tomes el hilo rojo. En el nudo reconoces un símbolo de protección.',fail:'El cuervo grazna y alza el vuelo. Entre los árboles algo responde con el mismo sonido.',next:'inn',onSuccess:{item:'red_thread',flag:'raven_seen',xp:8}},
+    {title:'Ignorarlo y entrar en la posada',hint:'Avanzar sin tirar los dados',next:'inn'}
+  ]},
+  inn:{label:'El Ciervo Tuerto',art:'🏚️',chapter:'I · La llamada',text:'El interior huele a leña húmeda y cerveza especiada. Apenas hay tres personas: la posadera, un viajero encapuchado y una niña que dibuja sobre la mesa.\\n\\nCuando cruzas la puerta, el viajero deja de hablar. La posadera te mira y susurra: «Llegas tarde. La campana ya sonó dos veces».',choices:[
+    {title:'Preguntar por la campana',hint:'Prueba de CARISMA · Dificultad 11',test:'car',dc:11,success:'La posadera baja la voz. «La tercera llamada anuncia que alguien ha desaparecido. Y esta noche falta un nombre en el libro».',fail:'La mujer se encoge de hombros, pero al girarse deja ver una marca negra en su muñeca.',next:'cellar',onSuccess:{flag:'bell_truth',xp:10}},
+    {title:'Jugar una mano con el viajero',hint:'Prueba de CARISMA · Dificultad 12 · Apuesta de 3 monedas',test:'car',dc:12,success:'El viajero sonríe sin mostrar los dientes. Ganas la partida y él te entrega una moneda negra: «No la gastes. Recuerda».',fail:'Pierdes tres monedas. El viajero se guarda las cartas y murmura tu nombre.',next:'cellar',onSuccess:{item:'black_coin',gold:5,flag:'traveler_debt',xp:8},onFail:{gold:-3,flag:'traveler_debt'}},
+    {title:'Revisar el libro de huéspedes',hint:'Prueba de INTELECTO · Dificultad 11',test:'int',dc:11,success:'Bajo una página encuentras una hoja arrancada. Hay nombres tachados y todos desaparecieron después de la tercera campanada.',fail:'La tinta se corre bajo tus dedos. Solo alcanzas a leer tu inicial.',next:'cellar',onSuccess:{item:'ledger_page',flag:'ledger',xp:10}}
+  ]},
+  cellar:{label:'La bodega',art:'🕯️',chapter:'II · Bajo la madera',checkpoint:true,text:'La escalera desciende hacia una oscuridad espesa. Al fondo, una puerta entreabierta deja escapar una luz azul. Desde el otro lado escuchas tu nombre, pronunciado con una voz que reconoces, aunque sabes que no debería estar aquí.\\n\\nLa tercera campanada comienza a sonar. El polvo cae del techo como ceniza.',choices:[
+    {title:'Estudiar el sello de la puerta',hint:'Prueba de INTELECTO · Dificultad 12',test:'int',dc:12,success:'El sello reconoce el cobre que encontraste. Una cerradura se abre dentro del muro y una llave cae a tus pies.',fail:'El símbolo se enciende. Una descarga recorre tus brazos y la puerta se abre de golpe.',nextSuccess:'chapel',nextFail:'roots',onSuccess:{item:'seal_key',flag:'seal_open',xp:14},onFail:{hp:-3}},
+    {title:'Seguir el pasadizo entre las raíces',hint:'Explorar una ruta secundaria',next:'roots'},
+    {title:'Enfrentar lo que se mueve entre los barriles',hint:'Combate · Sabueso desollado',kind:'combat',enemy:'hound'}
+  ]},
+  roots:{label:'El sendero hundido',art:'🌘',chapter:'II · Bajo la madera',text:'El pasadizo desemboca en un bosque subterráneo. Las raíces atraviesan las paredes como venas y el aire tiene olor a tierra recién removida.\\n\\nA lo lejos, una luz dorada parpadea detrás de una capilla derruida. Algo te sigue desde la oscuridad, pero sus pasos no hacen ruido.',choices:[
+    {title:'Seguir las huellas húmedas',hint:'Prueba de DESTREZA · Dificultad 11',test:'des',dc:11,success:'Las huellas te conducen a un altar cubierto de plumas. Entre ellas encuentras una pluma negra que parece absorber la luz.',fail:'Las huellas terminan alrededor de tus pies. El suelo cede y caes contra las raíces.',next:'chapel',onSuccess:{item:'black_feather',flag:'raven_trail',xp:12},onFail:{hp:-2}},
+    {title:'Buscar hierbas entre las raíces',hint:'Prueba de INTELECTO · Dificultad 10',test:'int',dc:10,success:'Reconoces brezo curativo. Preparas un manojo que podría salvarte más adelante.',fail:'La planta que recoges se deshace en polvo negro.',next:'chapel',onSuccess:{item:'heather',xp:8}},
+    {title:'Dar la cara al perseguidor',hint:'Combate · Sabueso desollado',kind:'combat',enemy:'hound'}
+  ]},
+  chapel:{label:'La capilla enterrada',art:'⛪',chapter:'III · Los que esperan',checkpoint:true,text:'La capilla está inclinada, atrapada entre raíces gigantes. Los bancos están cubiertos de polvo y todas las estatuas tienen el rostro borrado. En el altar hay un libro cerrado con una cadena.\\n\\nUna figura armada se incorpora al fondo. No tiene rostro, pero su armadura lleva el mismo símbolo que el sello de cobre.',choices:[
+    {title:'Leer la inscripción del altar',hint:'Prueba de INTELECTO · Dificultad 12',test:'int',dc:12,success:'Descifras la frase: «El guardián no protege la puerta. Protege lo que hay detrás». El libro se abre y revela un nombre: Aster.',fail:'Las letras cambian mientras las lees. Una voz te ordena que no pronuncies ese nombre.',next:'crypt',onSuccess:{flag:'name_aster',xp:14,item:'ledger_page'}},
+    {title:'Hablar con el centinela',hint:'Prueba de CARISMA · Dificultad 13',test:'car',dc:13,success:'La figura inclina la cabeza. «Todavía recuerdas», dice. Durante un instante, su espada deja de apuntarte.',fail:'El centinela golpea el suelo. La capilla entera tiembla.',next:'crypt',onSuccess:{flag:'centinel_spared',xp:12}},
+    {title:'Atacar antes de que se mueva',hint:'Combate · Centinela sin rostro',kind:'combat',enemy:'sentinel'}
+  ]},
+  crypt:{label:'La cripta del umbral',art:'🪬',chapter:'III · Los que esperan',text:'Tras el altar encuentras una escalera que no aparece en ningún plano. Desciende hasta una cripta circular. En el centro hay un espejo negro y frente a él descansa una armadura vacía.\\n\\nLa voz que escuchaste al comienzo vuelve a pronunciar tu nombre. Esta vez sale del espejo. La armadura se levanta.',choices:[
+    {title:'Descifrar las runas del espejo',hint:'Prueba de INTELECTO · Dificultad 13',test:'int',dc:13,success:'Descubres que las runas no invocan al caballero: lo mantienen atado. Una de ellas se rompe y la armadura pierde parte de su fuerza.',fail:'El espejo muestra tu reflejo envejecido. La armadura avanza.',next:'boss',onSuccess:{flag:'boss_weak',xp:16},onFail:{hp:-2}},
+    {title:'Pronunciar el nombre Aster',hint:'Disponible si encontraste el nombre',requiresFlag:'name_aster',test:'car',dc:12,success:'La armadura se detiene. «Hacía siglos que nadie me llamaba así». El espejo se agrieta y una luz tibia atraviesa la cripta.',fail:'El nombre rebota en las paredes y regresa convertido en un susurro hostil.',next:'boss',onSuccess:{flag:'aster_known',xp:18},onFail:{hp:-1}},
+    {title:'Desenvainar y prepararte',hint:'Combate · El Caballero del Umbral',kind:'combat',enemy:'raven'}
+  ]},
+  boss:{label:'El último guardián',art:'🦅',chapter:'IV · El nombre perdido',checkpoint:true,text:'El Caballero del Umbral se incorpora por completo. La espada negra en su mano parece cortar la luz.\\n\\n«Una vida por un nombre», dice. «Eso fue lo que prometieron. ¿Qué estás dispuesto a recordar?»',choices:[
+    {title:'Enfrentarlo y romper el vínculo',hint:'Combate final · El Caballero del Umbral',kind:'combat',enemy:'raven'},
+    {title:'Ofrecerle una verdad a cambio de libertad',hint:'Prueba de CARISMA · Dificultad 14',requiresAnyFlag:['bell_truth','name_aster','ledger'],test:'car',dc:14,success:'Le cuentas lo que descubriste. La armadura se arrodilla. «Entonces el recuerdo aún vive». El espejo se abre y una figura humana sale de la luz.',fail:'El caballero rechaza tu oferta. La espada negra cae con todo su peso.',nextSuccess:'ending',nextFail:'boss',onSuccess:{flag:'peace',xp:35,gold:12},onFail:{hp:-3}},
+    {title:'Usar el sello de cobre',hint:'Disponible si encontraste el sello',requiresFlag:'sello',test:'int',dc:12,success:'El sello absorbe la oscuridad. El caballero cae de rodillas, y por primera vez escuchas una voz humana.',fail:'El cobre se parte en tu mano. La fuerza del espejo te arroja contra el suelo.',next:'ending',onSuccess:{flag:'seal_ending',xp:24},onFail:{hp:-3}}
+  ]},
+  ending:{label:'El nombre escrito',art:'📖',chapter:'Epílogo · La historia continúa',text:'La cámara queda en silencio. El espejo se cierra y la luz azul desaparece. En la cubierta del libro aparece una frase grabada: «Toda historia comienza cuando alguien decide mirar atrás».\\n\\nNo sabes quién escribió tu nombre. Tampoco sabes por qué el cuervo te eligió. Pero ahora tienes una pista, algunas cicatrices y una historia que todavía no termina.',choices:[]}
+};
+var mapOrder=['road','inn','cellar','roots','chapel','crypt','boss','ending'];
+var mapIcons={road:'🌲',inn:'🏚️',cellar:'🕯️',roots:'🌘',chapel:'⛪',crypt:'🪬',boss:'⚔️',ending:'📖'};
+var state=null;
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function toast(message){var el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show')},2300)}
+function freshState(name,role){var cls=classes[role];return {version:2,name:name,role:role,stats:clone(cls.stats),hp:cls.hp,maxHp:cls.hp,xp:0,level:1,statPoints:0,gold:8,potions:2,items:[],weapon:cls.weapon,weaponStat:cls.weaponStat,weaponBonus:cls.weaponBonus,armor:cls.armor,defense:cls.defense,scene:'road',checkpoint:'road',visited:['road'],flags:{},journal:['La aventura comienza bajo la lluvia.'],combat:null,dead:false,ending:false,createdAt:Date.now()}}
+function upgradeSave(raw){
+ if(!raw||typeof raw!=='object')return null;
+ if(raw.version===2)return raw;
+ var role=classes[raw.role]?raw.role:'explorador';
+ var upgraded=freshState(String(raw.name||'Viajero').slice(0,18),role);
+ upgraded.hp=Math.max(1,Math.min(upgraded.maxHp,Number(raw.hp)||upgraded.maxHp));
+ upgraded.xp=Math.max(0,Number(raw.xp)||0);
+ if(Array.isArray(raw.items))raw.items.forEach(function(it){if(typeof it==='string'&&items[it]&&!upgraded.items.includes(it))upgraded.items.push(it)});
+ if(scenes[raw.scene])upgraded.scene=raw.scene;
+ upgraded.visited=[upgraded.scene];
+ upgraded.journal.push('Tu partida anterior ha sido adaptada al nuevo sistema de aventura.');
+ return upgraded;
+}
+function loadState(){try{return upgradeSave(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast('No se pudo guardar. Revisa el espacio del navegador.');return false}}
+function addJournal(text){state.journal.push(text);if(state.journal.length>80)state.journal=state.journal.slice(-80)}
+function addItem(id){if(items[id]&&!state.items.includes(id)){state.items.push(id);addJournal('Objeto obtenido: '+items[id].name+'.')}}
+function hasItem(id){return state.items.indexOf(id)!==-1}
+function hasFlag(id){return !!state.flags[id]}
+function applyEffect(effect){
+ if(!effect)return;
+ if(effect.item)addItem(effect.item);
+ if(effect.flag){state.flags[effect.flag]=true;addJournal('Descubrimiento: '+effect.flag.replace(/_/g,' ')+'.')}
+ if(effect.gold){state.gold=Math.max(0,state.gold+effect.gold);if(effect.gold>0)addJournal('Monedas obtenidas: '+effect.gold+'.')}
+ if(effect.xp)gainXp(effect.xp);
+ if(effect.hp){state.hp=Math.max(1,Math.min(state.maxHp,state.hp+effect.hp));if(effect.hp<0)addJournal('Has perdido '+Math.abs(effect.hp)+' puntos de vida.')}
+}
+function xpNeeded(){return state.level*30}
+function gainXp(amount){
+ state.xp+=amount;addJournal('Experiencia obtenida: '+amount+' XP.');
+ while(state.xp>=xpNeeded()){
+  state.xp-=xpNeeded();state.level++;state.statPoints++;state.maxHp+=2;state.hp=Math.min(state.maxHp,state.hp+2);
+  addJournal('¡Nivel '+state.level+'! Has ganado 1 punto de atributo y 2 puntos de vida máxima.');
+  toast('¡Nivel '+state.level+' alcanzado!');
+ }
+}
+function goScene(id){
+ if(!scenes[id])id='road';
+ state.scene=id;state.combat=null;state.dead=false;
+ if(scenes[id].checkpoint)state.checkpoint=id;
+ if(state.visited.indexOf(id)===-1)state.visited.push(id);
+ activeTab='historia';save();render();
+}
+function beginGame(){
+ var name=(document.getElementById('heroName').value||'').trim().slice(0,18)||'Viajero';
+ state=freshState(name,selectedClass);activeTab='historia';save();render();
+}
+function startScreen(){
+ var old=loadState();
+ var html='<section class="panel"><div class="eyebrow">Prólogo · Capítulo I</div><h2>La tercera campanada</h2><p class="intro">En una tierra donde los caminos olvidan a quienes los recorren, alguien ha pronunciado tu nombre.</p><p class="muted">Crea tu personaje. Tus atributos afectan las tiradas, tus hallazgos abren caminos y tus errores también forman parte de la historia.</p>';
+ if(old)html+='<div class="result"><strong>Partida encontrada</strong><p> '+esc(old.name)+' · Nivel '+old.level+' · '+(scenes[old.scene]?scenes[old.scene].label:'Aventura')+'</p><button class="btn" id="continueBtn">Continuar aventura</button></div>';
+ html+='<label class="field" for="heroName">Nombre de tu personaje</label><input id="heroName" maxlength="18" autocomplete="off" placeholder="Ej. Elian"><label class="field">Elige tu pasado</label><div class="classes">';
+ Object.keys(classes).forEach(function(key){var c=classes[key];html+='<button class="class-option '+(selectedClass===key?'selected':'')+'" data-class="'+key+'"><div class="class-top"><span class="class-icon">'+c.icon+'</span><span><strong>'+c.label+'</strong><small>'+c.desc+'</small></span></div><div class="class-stats">FUE '+c.stats.fue+' · DES '+c.stats.des+' · INT '+c.stats.int+' · CAR '+c.stats.car+' · '+c.hp+' PV</div></button>'});
+ html+='</div><button class="btn" id="beginBtn">Comenzar aventura <span>✦</span></button><p class="muted" style="font:10px system-ui;text-align:center;margin-top:12px">El progreso se guarda en este navegador y dispositivo.</p></section>';
+ app.innerHTML=html;
+ app.querySelectorAll('[data-class]').forEach(function(btn){btn.addEventListener('click',function(){selectedClass=btn.getAttribute('data-class');startScreen()})});
+ var cb=document.getElementById('continueBtn');if(cb)cb.addEventListener('click',function(){state=old;activeTab='historia';save();render()});
+ document.getElementById('beginBtn').addEventListener('click',beginGame);
+}
+function header(){
+ var cls=classes[state.role],percent=Math.max(0,state.hp/state.maxHp*100),xpPercent=Math.max(0,state.xp/xpNeeded()*100);
+ return '<div class="topline"><div><div class="hero-name">'+esc(state.name)+'</div><div class="hero-meta">'+cls.label+' · Nivel '+state.level+' · '+(state.gold)+' monedas</div></div><div class="hud-actions"><span class="save-state">Guardado</span><button class="btn small ghost" id="exportBtn" title="Exportar partida">⇩ Guardar</button><button class="btn small ghost" id="newBtn" title="Nueva partida">↻</button></div></div>'+
+ '<section class="panel"><div class="hero-hud"><div><div class="eyebrow">Vitalidad</div><div class="bar" style="height:8px;margin-top:6px"><i style="width:'+percent+'%;background:linear-gradient(90deg,#8e493e,#d58b70)"></i></div><div class="micro" style="margin-top:4px">'+state.hp+' / '+state.maxHp+' PV</div></div><div class="statbox"><span>Experiencia</span><b>'+state.xp+' / '+xpNeeded()+'</b></div></div><div class="bar xp" style="margin-top:11px"><i style="width:'+xpPercent+'%"></i></div></section>'+
+ '<nav class="nav" aria-label="Menú de aventura">'+navButton('historia','📜','Historia')+navButton('personaje','🧙','Héroe')+navButton('bolsa','🎒','Bolsa')+navButton('diario','📖','Diario')+navButton('mapa','🗺️','Mapa')+'</nav>';
+}
+function navButton(id,icon,label){return '<button data-tab="'+id+'" class="'+(activeTab===id?'active':'')+'"><span>'+icon+'</span>'+label+'</button>'}
+function render(){
+ if(!state){startScreen();return}
+ if(state.dead){renderDeath();return}
+ if(state.combat){activeTab='historia';}
+ var html=header();
+ if(activeTab==='historia')html+=state.combat?renderCombat():renderStory();
+ if(activeTab==='personaje')html+=renderCharacter();
+ if(activeTab==='bolsa')html+=renderBag();
+ if(activeTab==='diario')html+=renderJournal();
+ if(activeTab==='mapa')html+=renderMap();
+ app.innerHTML=html;
+ app.querySelectorAll('[data-tab]').forEach(function(btn){btn.addEventListener('click',function(){if(state.combat&&btn.getAttribute('data-tab')!=='historia'){toast('Termina el combate para consultar tus otras páginas.');return}activeTab=btn.getAttribute('data-tab');render()})});
+ bindHeader();
+ bindCurrent();
+}
+function bindHeader(){
+ var n=document.getElementById('newBtn');if(n)n.addEventListener('click',function(){if(confirm('¿Empezar una aventura nueva? La partida actual será reemplazada.')){localStorage.removeItem(KEY);state=null;startScreen()}});
+ var ex=document.getElementById('exportBtn');if(ex)ex.addEventListener('click',exportSave);
+}
+function renderStory(){
+ var scene=scenes[state.scene];
+ if(!scene)return '<section class="panel"><h2>El camino se ha perdido</h2><button class="btn" id="returnRoad">Volver al sendero</button></section>';
+ var html='<section class="panel"><div class="scene-art"><div class="art-symbol">'+scene.art+'</div></div><div class="section-title"><div><div class="scene-kicker">'+scene.chapter+'</div><h2>'+scene.label+'</h2></div><span class="tag">Exploración</span></div><div class="story">'+esc(scene.text)+'</div>';
+ if(state.combat)return html;
+ if(scene.choices.length){
+  html+='<div class="rule"></div><div class="eyebrow">¿Qué harás?</div><div class="choices">';
+  scene.choices.forEach(function(choice,i){
+   var allowed=true;if(choice.requiresFlag&&!hasFlag(choice.requiresFlag))allowed=false;
+   if(choice.requiresAnyFlag&& !choice.requiresAnyFlag.some(hasFlag))allowed=false;
+   if(choice.requiresItem&&!hasItem(choice.requiresItem))allowed=false;
+   html+='<button class="choice '+(!allowed?'locked':'')+'" data-choice="'+i+'" '+(!allowed?'disabled':'')+'><span class="choice-title"><span class="choice-index">'+(i+1)+'</span><span>'+esc(choice.title)+'</span></span><em>'+esc(choice.hint)+'</em></button>';
+  });
+  html+='</div>';
+ }else{
+  var peace=hasFlag('peace')||hasFlag('seal_ending')||hasFlag('centinel_spared');
+  html+='<div class="result"><strong>Capítulo completado</strong><p>'+(peace?'Esta vez la historia terminó sin destruir todo lo que encontró.':'Has sobrevivido a la primera historia de Hidden Stalkers.')+'</p><p class="muted">Nivel '+state.level+' · '+state.xp+' XP · '+state.items.length+' hallazgos</p></div><button class="btn" id="againBtn">Comenzar una nueva crónica</button>';
+ }
+ html+='</section>';return html;
+}
+function bindCurrent(){
+ var choices=app.querySelectorAll('[data-choice]');choices.forEach(function(btn){btn.addEventListener('click',function(){var scene=scenes[state.scene],choice=scene.choices[Number(btn.getAttribute('data-choice'))];if(choice)choose(choice)})});
+ var again=document.getElementById('againBtn');if(again)again.addEventListener('click',function(){if(confirm('¿Comenzar una nueva crónica desde el principio?')){state=null;localStorage.removeItem(KEY);startScreen()}});
+ var go=document.getElementById('returnRoad');if(go)go.addEventListener('click',function(){goScene('road')});
+ var alloc=app.querySelectorAll('[data-allocate]');alloc.forEach(function(btn){btn.addEventListener('click',function(){allocate(btn.getAttribute('data-allocate'))})});
+ var use=app.querySelectorAll('[data-use]');use.forEach(function(btn){btn.addEventListener('click',function(){useItem(btn.getAttribute('data-use'))})});
+ var equip=app.querySelectorAll('[data-equip]');equip.forEach(function(btn){btn.addEventListener('click',function(){equipItem(btn.getAttribute('data-equip'))})});
+ var actions=app.querySelectorAll('[data-action]');actions.forEach(function(btn){btn.addEventListener('click',function(){combatAction(btn.getAttribute('data-action'))})});
+}
+function choose(choice){
+ if(choice.kind==='combat'){startCombat(choice.enemy);return}
+ var bonus=state.stats[choice.test]||0,die=0,total=0,success=true;
+ if(choice.test){die=1+Math.floor(Math.random()*20);total=die+bonus;success=die===20|| (die!==1&&total>=choice.dc);var crit=die===20||die===1;var resultText=success?choice.success:choice.fail;var effect=success?choice.onSuccess:choice.onFail;
+  if(effect)applyEffect(effect);else if(!success&&choice.onFail)applyEffect(choice.onFail);
+  var outcome='D20 '+die+' + '+bonus+' = '+total+' · Dificultad '+choice.dc;
+  if(crit)outcome+=die===20?' · ÉXITO CRÍTICO':' · PIFIA';
+  addJournal(outcome+'. '+(success?'Éxito. ':'Fallo. ')+resultText);
+  state.lastRoll={die:die,total:total,dc:choice.dc,success:success,text:resultText,outcome:outcome};
+ }else{
+  resultText='Avanzas sin poner a prueba tu suerte.';
+  if(choice.onSuccess)applyEffect(choice.onSuccess);
+  addJournal('Decisión: '+choice.title+'.');
+ }
+ var next=success&&choice.nextSuccess?choice.nextSuccess:(!success&&choice.nextFail?choice.nextFail:choice.next);
+ if(next&&scenes[next])state.scene=next;
+ if(scenes[state.scene].checkpoint)state.checkpoint=state.scene;
+ if(state.visited.indexOf(state.scene)===-1)state.visited.push(state.scene);
+ save();if(choice.test)renderRollResult(resultText,success,die,total,choice.dc);else render();
+}
+function renderRollResult(text,success,die,total,dc){
+ app.innerHTML='<section class="panel"><div class="eyebrow">Prueba de destino</div><h2 style="text-align:center">El dado ha hablado</h2><div class="roll">'+die+'</div><div class="roll-caption">D20 + atributo = '+total+' · Dificultad '+dc+'</div><div class="result '+(success?'':'fail')+'"><strong>'+(success?'Éxito':'Fallo')+'</strong><p>'+esc(text)+'</p></div><button class="btn" id="rollContinue">Continuar</button></section>';
+ document.getElementById('rollContinue').addEventListener('click',render);
+}
+function startCombat(enemyId){
+ var enemy=enemies[enemyId];if(!enemy)return;
+ var weakened=enemyId==='raven'&&hasFlag('boss_weak');
+ state.combat={enemyId:enemyId,enemyHp:Math.max(1,enemy.hp-(weakened?9:0)),enemyMax:enemy.hp,guard:false,skillUsed:false,stunned:false,log:['¡'+enemy.name+' bloquea tu camino!'],round:1};
+ addJournal('Comienza el combate contra '+enemy.name+'.');save();activeTab='historia';render();
+}
+function combatLog(message){state.combat.log.unshift(message);if(state.combat.log.length>12)state.combat.log.pop();addJournal(message)}
+function renderCombat(){
+ var c=state.combat,e=enemies[c.enemyId],hpPct=Math.max(0,c.enemyHp/(c.enemyMax-(c.enemyId==='raven'&&hasFlag('boss_weak')?9:0))*100);
+ var playerPct=state.hp/state.maxHp*100;
+ var html='<section class="panel"><div class="eyebrow">Combate · Ronda '+c.round+'</div><h2>Tu turno</h2><div class="enemy-card"><div class="enemy-art">'+e.icon+'</div><div><div class="enemy-name">'+e.name+'</div><div class="enemy-desc">'+e.desc+'</div><div class="enemy-hp"><span>Vitalidad enemiga</span><b>'+c.enemyHp+' PV</b></div><div class="bar"><i style="width:'+hpPct+'%;background:linear-gradient(90deg,#8a473d,#cf8068)"></i></div></div></div><div class="two-col"><div class="info-tile"><small>TU VIDA</small><b>'+state.hp+' / '+state.maxHp+'</b><div class="bar"><i style="width:'+playerPct+'%;background:linear-gradient(90deg,#8a473d,#cf8068)"></i></div></div><div class="info-tile"><small>DEFENSA</small><b>'+(state.defense+(c.guard?4:0))+'</b><small>'+(c.guard?'Guardia elevada':'Armadura equipada')+'</small></div></div><div class="rule"></div><div class="eyebrow">Elige una acción</div><div class="combat-actions"><button class="btn" data-action="attack">⚔ Atacar</button><button class="btn secondary" data-action="skill" '+(c.skillUsed?'disabled':'')+'>✦ Habilidad</button><button class="btn secondary" data-action="defend">🛡 Defender</button><button class="btn secondary" data-action="potion" '+(state.potions<=0||state.hp>=state.maxHp?'disabled':'')+'>♥ Poción ('+state.potions+')</button><button class="btn ghost" data-action="flee" '+(e.boss?'disabled':'')+'>↩ Huir</button></div><p class="muted" style="font:10px system-ui;margin-top:10px">'+esc(classes[state.role].skill)+': '+esc(classes[state.role].skillDesc)+'</p><div class="rule"></div><div class="eyebrow">Registro del combate</div><div class="combat-log">'+c.log.map(function(line){return '<p>› '+esc(line)+'</p>'}).join('')+'</div></section>';
+ return html;
+}
+function combatAction(action){
+ if(!state.combat)return;
+ var c=state.combat,e=enemies[c.enemyId],cls=classes[state.role],stat=state.weaponStat||'fue',roll,bonus,damage,message;
+ if(action==='attack'){
+  roll=1+Math.floor(Math.random()*20);bonus=state.stats[stat]+(state.weaponBonus||0);var total=roll+bonus;
+  if(roll===20|| (roll!==1&&total>=e.ac)){
+   damage=2+Math.max(0,Math.floor((total-e.ac)/4))+(roll===20?4:0);c.enemyHp-=damage;combatLog((roll===20?'¡Golpe crítico! ':'Impacto. ')+'D20 '+roll+' + '+bonus+' = '+total+'. Causas '+damage+' de daño.');
+  }else{combatLog((roll===1?'Pifia. ':'El golpe falla. ')+'D20 '+roll+' + '+bonus+' = '+total+'.')}
+ }else if(action==='skill'){
+  if(c.skillUsed){toast('Ya usaste esa habilidad en este combate.');return}
+  c.skillUsed=true;
+  if(state.role==='explorador'){
+   roll=1+Math.floor(Math.random()*20);bonus=state.stats.des+4;var total2=roll+bonus;
+   if(roll===20||(roll!==1&&total2>=e.ac)){damage=5+state.weaponBonus+(roll===20?4:0);c.enemyHp-=damage;combatLog('Disparo preciso: D20 '+roll+' + '+bonus+' = '+total2+'. Daño: '+damage+'.')}else combatLog('Disparo preciso: la flecha golpea la piedra. D20 '+roll+' + '+bonus+' = '+total2+'.');
+  }else if(state.role==='erudito'){
+   roll=1+Math.floor(Math.random()*20);bonus=state.stats.int+3;var total3=roll+bonus;
+   if(roll===20||(roll!==1&&total3>=e.ac)){damage=4+state.stats.int;c.enemyHp-=damage;c.stunned=true;combatLog('Lectura del vacío: descubres una grieta y aturdes al enemigo. Daño: '+damage+'.')}else combatLog('Lectura del vacío: no logras descifrar su patrón.');
+  }else{
+   var healed=Math.min(4,state.maxHp-state.hp);state.hp+=healed;c.guard=true;combatLog('Muro de hierro: recuperas '+healed+' PV y reduces el próximo golpe.');
+  }
+ }else if(action==='defend'){c.guard=true;combatLog('Adoptas una postura defensiva. Preparas el cuerpo para el impacto.')}
+ else if(action==='potion'){
+  if(state.potions<=0||state.hp>=state.maxHp)return;
+  state.potions--;var heal=Math.min(8,state.maxHp-state.hp);state.hp+=heal;combatLog('Bebes una poción y recuperas '+heal+' PV.');
+ }else if(action==='flee'){
+  if(e.boss)return;
+  roll=1+Math.floor(Math.random()*20);bonus=state.stats.des;var escapeTotal=roll+bonus;
+  if(roll===20|| (roll!==1&&escapeTotal>=12)){combatLog('Consigues escapar. D20 '+roll+' + '+bonus+' = '+escapeTotal+'.');var dest=e.escape||state.checkpoint;state.combat=null;goScene(dest);toast('Has escapado del combate.');return}
+  combatLog('No encuentras una salida. D20 '+roll+' + '+bonus+' = '+escapeTotal+'.');
+ }else return;
+ if(c.enemyHp<=0){victory();return}
+ enemyTurn();
+ if(state.hp<=0){state.hp=0;state.dead=true;save();renderDeath();return}
+ c.round++;save();render();
+}
+function enemyTurn(){
+ var c=state.combat,e=enemies[c.enemyId];if(!c||!e)return;
+ if(c.stunned){c.stunned=false;combatLog(e.name+' pierde su turno, aturdido por tu habilidad.');return}
+ var die=1+Math.floor(Math.random()*6),incoming=die+e.attack,protection=state.defense+(c.guard?4:0),damage=Math.max(0,incoming-protection);
+ c.guard=false;state.hp=Math.max(0,state.hp-damage);
+ combatLog(e.name+' ataca: '+die+' + '+e.attack+' = '+incoming+'. Tu defensa reduce el golpe a '+damage+' de daño.');
+}
+function victory(){
+ var c=state.combat,e=enemies[c.enemyId];state.combat=null;
+ gainXp(e.xp);state.gold+=e.gold;addJournal('Victoria contra '+e.name+'. Recompensa: '+e.xp+' XP y '+e.gold+' monedas.');
+ if(e.drop)addItem(e.drop);
+ var next=e.win||'ending';if(state.visited.indexOf(next)===-1)state.visited.push(next);
+ state.scene=next;if(scenes[next].checkpoint)state.checkpoint=next;
+ save();renderVictory(e);
+}
+function renderVictory(enemy){
+ app.innerHTML='<section class="panel"><div class="eyebrow">Combate finalizado</div><h2 style="text-align:center">Victoria</h2><div class="roll" style="font-size:40px">✦</div><div class="result"><strong>'+esc(enemy.name)+' derrotado</strong><p>Has conseguido '+enemy.xp+' XP y '+enemy.gold+' monedas.</p>'+(enemy.drop?'<p>Hallazgo: '+esc(items[enemy.drop].name)+'.</p>':'')+'</div><button class="btn" id="victoryContinue">Continuar</button></section>';
+ document.getElementById('victoryContinue').addEventListener('click',render);
+}
+function renderDeath(){
+ app.innerHTML='<section class="panel death"><div class="symbol">☠</div><div class="eyebrow">La oscuridad te alcanza</div><h2>Has caído en combate</h2><p class="muted">La historia no termina aquí. El último refugio que encontraste todavía conserva una chispa de vida.</p><p>Volverás al último punto de descanso, con la mitad de tu vitalidad y algunas monedas menos.</p><button class="btn" id="reviveBtn">Regresar al último refugio</button><button class="btn ghost" id="titleBtn">Volver al título</button></section>';
+ document.getElementById('reviveBtn').addEventListener('click',function(){state.dead=false;state.combat=null;state.hp=Math.max(1,Math.ceil(state.maxHp*.55));state.gold=Math.max(0,state.gold-5);state.scene=state.checkpoint||'road';addJournal('Regresaste al refugio. Perdiste 5 monedas y recuperaste parte de tu vitalidad.');save();activeTab='historia';render()});
+ document.getElementById('titleBtn').addEventListener('click',function(){state.dead=false;state.combat=null;save();startScreen()});
+}
+function renderCharacter(){
+ var c=classes[state.role];
+ var html='<section class="panel"><div class="eyebrow">Hoja de personaje</div><h2>'+esc(state.name)+'</h2><p class="intro">'+c.icon+' '+c.label+' · Nivel '+state.level+'</p><div class="two-col"><div class="info-tile"><small>VIDA MÁXIMA</small><b>'+state.maxHp+' PV</b></div><div class="info-tile"><small>PUNTOS SIN ASIGNAR</small><b>'+state.statPoints+'</b></div></div><div class="rule"></div><div class="section-title"><h3>Atributos</h3><span class="tag">'+(state.statPoints?'Puedes mejorar':'Sin puntos libres')+'</span></div><div class="stat-list">';
+ Object.keys(statNames).forEach(function(key){html+='<div class="stat-row"><span class="stat-code">'+statShort[key]+'</span><span class="stat-name">'+statNames[key]+'</span><span class="stat-value">'+state.stats[key]+' '+(state.statPoints?'<button class="btn small" data-allocate="'+key+'">+</button>':'')+'</span></div>'});
+ html+='</div><div class="rule"></div><h3>Talento de clase</h3><div class="info-tile"><b>'+c.skill+'</b><small>'+c.skillDesc+'</small></div><div class="rule"></div><h3>Equipo</h3><div class="two-col"><div class="info-tile"><small>ARMA</small><b>'+esc(state.weapon)+'</b><small>+ '+state.weaponBonus+' · '+statNames[state.weaponStat]+'</small></div><div class="info-tile"><small>ARMADURA</small><b>'+esc(state.armor)+'</b><small>Defensa '+state.defense+'</small></div></div></section>';
+ return html;
+}
+function allocate(stat){
+ if(!state.statPoints||!state.stats.hasOwnProperty(stat))return;
+ state.stats[stat]++;state.statPoints--;addJournal('Mejoraste '+statNames[stat]+' a '+state.stats[stat]+'.');save();render();toast(statNames[stat]+' mejorado.');
+}
+function renderBag(){
+ var html='<section class="panel"><div class="section-title"><div><div class="eyebrow">Tus pertenencias</div><h2>Inventario</h2></div><span class="tag">'+state.items.length+' objetos</span></div><div class="two-col"><div class="info-tile"><small>MONEDAS</small><b>🪙 '+state.gold+'</b></div><div class="info-tile"><small>POCIONES</small><b>♥ '+state.potions+'</b><button class="btn small secondary" data-use="potion" '+(state.potions<=0||state.hp>=state.maxHp?'disabled':'')+'>Usar una</button></div></div><div class="rule"></div>';
+ if(!state.items.length)html+='<div class="empty">Tu bolsa está vacía. Los caminos esconden más de lo que parece.</div>';
+ else{html+='<div class="item-list">';state.items.forEach(function(id){var it=items[id];if(!it)return;var action='';if(it.type==='weapon')action='<button class="btn small secondary" data-equip="'+id+'">Equipar</button>';else if(it.type==='armor')action='<button class="btn small secondary" data-equip="'+id+'">Equipar</button>';else if(it.type==='consumable')action='<button class="btn small secondary" data-use="'+id+'">Usar</button>';html+='<div class="item-card"><div class="item-main"><span class="item-icon">'+it.icon+'</span><span><span class="item-name">'+it.name+'</span><span class="item-desc">'+it.desc+'</span></span></div><div class="item-actions">'+action+'</div></div>'});html+='</div>'}
+ html+='<p class="muted" style="font:10px system-ui;margin-top:15px">Los objetos importantes se conservan durante toda la aventura.</p></section>';return html;
+}
+function useItem(id){
+ if(id==='potion'){if(state.potions<=0||state.hp>=state.maxHp)return;state.potions--;var h=Math.min(8,state.maxHp-state.hp);state.hp+=h;addJournal('Usaste una poción y recuperaste '+h+' PV.');}
+ else{var it=items[id];if(!it||it.type!=='consumable'||!hasItem(id))return;var heal=Math.min(it.heal,state.maxHp-state.hp);if(heal<=0){toast('Tu vitalidad ya está al máximo.');return}state.hp+=heal;state.items.splice(state.items.indexOf(id),1);addJournal('Usaste '+it.name+' y recuperaste '+heal+' PV.')}
+ save();render();toast('Vitalidad recuperada.');
+}
+function equipItem(id){
+ var it=items[id];if(!it||!hasItem(id))return;
+ if(it.type==='weapon'){state.weapon=it.name;state.weaponBonus=it.weaponBonus;state.weaponStat=it.weaponStat}
+ else if(it.type==='armor'){state.armor=it.name;state.defense=it.defense}
+ addJournal('Equipaste '+it.name+'.');save();render();toast(it.name+' equipado.');
+}
+function renderJournal(){
+ var quests=[
+  {title:'La tercera campanada',desc:'Descubre qué anuncia la campana y por qué tu nombre aparece en la historia.',done:hasFlag('bell_truth')||hasFlag('name_aster')||hasFlag('peace')||state.scene==='ending'},
+  {title:'El rastro del cuervo',desc:'Sigue las señales del ave y averigua quién dejó el hilo rojo.',done:hasFlag('raven_seen')||hasFlag('raven_trail')||hasFlag('sello')},
+  {title:'El nombre olvidado',desc:'Descubre la identidad del guardián de la cripta.',done:hasFlag('name_aster')||hasFlag('aster_known')||hasFlag('peace')},
+  {title:'Romper el vínculo',desc:'Decide qué hacer con el Caballero del Umbral.',done:state.scene==='ending'}
+ ];
+ var html='<section class="panel"><div class="eyebrow">Notas de viaje</div><h2>Diario de aventura</h2><h3>Misiones</h3>';
+ quests.forEach(function(q){html+='<div class="quest"><strong>'+(q.done?'✓ ':'◇ ')+q.title+'</strong><small>'+q.desc+'</small><span class="tag">'+(q.done?'Completada':'En curso')+'</span></div>'});
+ html+='<div class="rule"></div><h3>Memorias</h3>';
+ if(!state.journal.length)html+='<div class="empty">Todavía no hay anotaciones.</div>';
+ else html+='<div class="timeline">'+state.journal.slice().reverse().map(function(entry){return '<div class="timeline-entry">'+esc(entry)+'</div>'}).join('')+'</div>';
+ html+='</section>';return html;
+}
+function renderMap(){
+ var html='<section class="panel"><div class="eyebrow">Cartografía del umbral</div><h2>El camino recorrido</h2><p class="muted">Los lugares que has descubierto quedan marcados en el mapa. Algunas rutas solo aparecen cuando encuentras las pistas adecuadas.</p><div class="map-path">';
+ mapOrder.forEach(function(id,index){var unlocked=state.visited.indexOf(id)!==-1||id===state.scene;var current=id===state.scene;var seen=state.visited.indexOf(id)!==-1;html+='<div class="map-stop '+(seen?'visited ':'')+(current?'current':'')+'"><span class="map-dot">'+(seen?mapIcons[id]:'?')+'</span><span><strong>'+ (unlocked?scenes[id].label:'Lugar desconocido')+'</strong><small>'+(unlocked?scenes[id].chapter:'Aún no descubierto')+'</small></span><span class="tag">'+(current?'Aquí':seen?'Visitado':'Oculto')+'</span></div>'});
+ html+='</div><div class="info-tile"><small>PROGRESO DE LA CRÓNICA</small><b>'+state.visited.length+' / '+mapOrder.length+' lugares</b><div class="bar xp"><i style="width:'+(state.visited.length/mapOrder.length*100)+'%"></i></div></div></section>';return html;
+}
+function exportSave(){
+ try{var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hidden-stalkers-partida.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Partida exportada. Guarda el archivo en un lugar seguro.')}catch(e){toast('No se pudo exportar la partida en este navegador.')}
+}
+startScreen();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
