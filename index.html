@@ -183,7 +183,7 @@ var classes={
 var statNames={fue:'Fuerza',des:'Destreza',int:'Intelecto',car:'Carisma'};
 var statShort={fue:'FUE',des:'DES',int:'INT',car:'CAR'};
 var items={
-  copper_sig:'Sello de cobre','Una pieza antigua con el ojo de un cuervo grabado. Vibra cerca de la piedra vieja.':null,
+  copper_sig:{name:'Sello de cobre',icon:'🪙',desc:'Una pieza antigua con el ojo de un cuervo grabado. Vibra cerca de la piedra vieja.',type:'quest'},
   red_thread:{name:'Hilo rojo',icon:'🧵',desc:'Un hilo atado a la pata del cuervo. Huele a humo y lluvia.',type:'clue'},
   black_feather:{name:'Pluma negra',icon:'🪶',desc:'Una pluma fría incluso junto al fuego.',type:'clue'},
   ledger_page:{name:'Página del registro',icon:'📜',desc:'Una página arrancada. Hay nombres tachados y uno escrito dos veces.',type:'clue'},
@@ -294,12 +294,16 @@ function startScreen(){
  var old=loadState();
  var html='<section class="panel"><div class="eyebrow">Prólogo · Capítulo I</div><h2>La tercera campanada</h2><p class="intro">En una tierra donde los caminos olvidan a quienes los recorren, alguien ha pronunciado tu nombre.</p><p class="muted">Crea tu personaje. Tus atributos afectan las tiradas, tus hallazgos abren caminos y tus errores también forman parte de la historia.</p>';
  if(old)html+='<div class="result"><strong>Partida encontrada</strong><p> '+esc(old.name)+' · Nivel '+old.level+' · '+(scenes[old.scene]?scenes[old.scene].label:'Aventura')+'</p><button class="btn" id="continueBtn">Continuar aventura</button></div>';
+ html+='<button class="btn ghost" id="importBtn">↑ Importar partida guardada</button><input id="importFile" type="file" accept="application/json,.json" hidden>';
  html+='<label class="field" for="heroName">Nombre de tu personaje</label><input id="heroName" maxlength="18" autocomplete="off" placeholder="Ej. Elian"><label class="field">Elige tu pasado</label><div class="classes">';
  Object.keys(classes).forEach(function(key){var c=classes[key];html+='<button class="class-option '+(selectedClass===key?'selected':'')+'" data-class="'+key+'"><div class="class-top"><span class="class-icon">'+c.icon+'</span><span><strong>'+c.label+'</strong><small>'+c.desc+'</small></span></div><div class="class-stats">FUE '+c.stats.fue+' · DES '+c.stats.des+' · INT '+c.stats.int+' · CAR '+c.stats.car+' · '+c.hp+' PV</div></button>'});
  html+='</div><button class="btn" id="beginBtn">Comenzar aventura <span>✦</span></button><p class="muted" style="font:10px system-ui;text-align:center;margin-top:12px">El progreso se guarda en este navegador y dispositivo.</p></section>';
  app.innerHTML=html;
  app.querySelectorAll('[data-class]').forEach(function(btn){btn.addEventListener('click',function(){selectedClass=btn.getAttribute('data-class');startScreen()})});
  var cb=document.getElementById('continueBtn');if(cb)cb.addEventListener('click',function(){state=old;activeTab='historia';save();render()});
+ var importBtn=document.getElementById('importBtn'),importFile=document.getElementById('importFile');
+ importBtn.addEventListener('click',function(){importFile.click()});
+ importFile.addEventListener('change',function(){var file=importFile.files&&importFile.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var parsed=JSON.parse(reader.result);var candidate=upgradeSave(parsed);if(!candidate||!classes[candidate.role]||!scenes[candidate.scene]||!candidate.stats)throw new Error('invalid');['fue','des','int','car'].forEach(function(k){if(typeof candidate.stats[k]!=='number')throw new Error('stats')});if(!Array.isArray(candidate.items)||!Array.isArray(candidate.journal))throw new Error('data');candidate.combat=null;candidate.dead=false;state=candidate;activeTab='historia';save();render();toast('Partida importada correctamente.')}catch(e){toast('El archivo no parece ser una partida válida de Hidden Stalkers.')}};reader.readAsText(file);});
  document.getElementById('beginBtn').addEventListener('click',beginGame);
 }
 function header(){
