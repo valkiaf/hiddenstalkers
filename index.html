@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10130f">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hidden Stalkers">
 <meta name="description" content="Hidden Stalkers: un RPG de fantasía oscura donde cada decisión deja huella.">
 <title>Hidden Stalkers | La tercera campanada</title>
 <style>
@@ -511,6 +516,7 @@ function exportSave(){
  try{var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hidden-stalkers-partida.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Partida exportada. Guarda el archivo en un lugar seguro.')}catch(e){toast('No se pudo exportar la partida en este navegador.')}
 }
 startScreen();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 })();
 </script>
 </body>
