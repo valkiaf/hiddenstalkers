@@ -166,6 +166,101 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #dfbd7018}
 @media(max-width:390px){.wrap{width:calc(100% - 18px);padding-top:13px}.panel{padding:14px}.nav button{font-size:9px}.nav button span{font-size:15px}.hero-name{font-size:16px}.hud-actions .btn{padding:6px 8px;font-size:10px}}
 @media(hover:none){.btn:hover,.choice:hover,.class-option:hover,.item-card:hover{transform:none;filter:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* ===== GAME MENU REWORK ===== */
+.brand{margin:8px 0 22px;position:relative}
+.brand .sigil{font-size:17px;letter-spacing:12px;text-shadow:0 0 26px #dfbd7077}
+.brand h1{font-size:clamp(31px,8vw,52px);letter-spacing:clamp(4px,1.4vw,9px);text-shadow:0 4px 35px #dfbd7040}
+.brand .subtitle{font-size:9px;letter-spacing:4px;color:#c5b17e}
+.menu-screen{position:relative;isolation:isolate;min-height:clamp(560px,76vh,760px);margin:0 0 18px;border:1px solid #77623d;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:#111812;box-shadow:0 25px 70px #0009,inset 0 0 70px #0008}
+.menu-backdrop{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#121a14}
+.menu-backdrop .scene-svg{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:menuDrift 25s ease-in-out infinite alternate}
+.menu-screen:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#09100a22 0%,#0b100a22 32%,#0b100aab 65%,#0a0e0a 100%),linear-gradient(90deg,#10181044,#10181000 70%)}
+.menu-screen:after{content:"";position:absolute;inset:12px;border:1px solid #dfbd7030;pointer-events:none}
+.menu-topline{position:absolute;top:25px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:center;color:#e3d2a7;font:9px system-ui;letter-spacing:2px;text-transform:uppercase}
+.menu-version{color:#aaa58e}
+.menu-copy{padding:0 clamp(22px,6vw,52px) 16px;max-width:640px}
+.menu-overline{font:10px system-ui;letter-spacing:4px;text-transform:uppercase;color:#d7bd7d;margin-bottom:12px}
+.menu-title{font:normal clamp(32px,8vw,62px)/.98 Georgia,serif;letter-spacing:1px;text-transform:uppercase;color:#f0dfb7;text-shadow:0 3px 28px #000;max-width:540px;margin:0}
+.menu-description{max-width:430px;color:#d1c9b2;font:14px/1.7 Georgia,serif;margin:17px 0 23px;text-shadow:0 2px 12px #000}
+.menu-actions{display:grid;gap:8px;max-width:390px;padding:0 clamp(22px,6vw,52px) 35px}
+.menu-choice{display:grid;grid-template-columns:34px 1fr 20px;align-items:center;gap:12px;text-align:left;padding:11px 14px;border:1px solid #b39a624a;background:#111810d9;color:#eee3c4;min-height:62px;transition:background .2s,border .2s,transform .2s;backdrop-filter:blur(8px)}
+.menu-choice:hover{background:#3a3928e8;border-color:#e0c27d;transform:translateX(4px)}
+.menu-choice.primary{background:linear-gradient(105deg,#8c7444ed,#51472be8);border-color:#e0c27d}
+.menu-choice-icon{display:grid;place-items:center;width:32px;height:32px;border:1px solid #d7bd7b66;color:#e9d397;font-size:15px}
+.menu-choice-copy strong{display:block;font:15px Georgia;color:#f4e5bf}
+.menu-choice-copy small{display:block;font:10px system-ui;color:#c5bda7;margin-top:2px}
+.menu-choice-arrow{font:24px Georgia;color:#d6bb78;text-align:center}
+.menu-tools{display:flex;gap:18px;align-items:center;padding:0 clamp(22px,6vw,52px) 25px;color:#c4b999;font:10px system-ui}
+.menu-link{padding:0;border:0;background:transparent;color:#c4b999;text-decoration:underline;text-underline-offset:4px;font:inherit}
+.menu-link:hover{color:#f1dba4}
+.menu-save{color:#c7d19c;font:10px system-ui;letter-spacing:.5px}
+.screen-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
+.screen-heading h2{margin:3px 0 0;font-size:clamp(23px,5vw,34px)}
+.back-link{border:0;background:transparent;color:#cbbb91;font:11px system-ui;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+.character-screen{position:relative;border:1px solid #71603e;background:linear-gradient(145deg,#222b20,#101610);padding:clamp(16px,4vw,28px);box-shadow:0 20px 55px #0008}
+.character-screen:before{content:"";position:absolute;inset:8px;border:1px solid #dfbd7022;pointer-events:none}
+.character-intro{color:#c5beaa;font:13px/1.6 Georgia;margin:0 0 18px}
+.hero-select-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(76%,1fr);gap:10px;overflow-x:auto;padding:3px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#796744 #171e16}
+.hero-card{position:relative;min-height:255px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:15px;border:1px solid #4b5640;background:linear-gradient(155deg,#2c3929,#131a14 75%);color:#eee3c4;scroll-snap-align:center;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.hero-card:before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;top:-68px;right:-65px;background:radial-gradient(circle,#b99b5c35,transparent 70%)}
+.hero-card:after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(0deg,#090d09a8,transparent);pointer-events:none}
+.hero-card.selected{border-color:#e0c27d;background:linear-gradient(155deg,#4c442d,#1c2319 75%);box-shadow:inset 0 0 0 1px #dfbd7066,0 0 24px #dfbd7020;transform:translateY(-3px)}
+.hero-card-art{height:130px;display:grid;place-items:center;position:relative;z-index:1}
+.hero-card-aura{position:absolute;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,#d8bd7650 0%,#d8bd7611 46%,transparent 70%);filter:blur(3px)}
+.hero-card-icon{position:relative;font-size:78px;line-height:1;filter:drop-shadow(0 10px 7px #000b);transform:translateY(5px)}
+.hero-card:nth-child(2) .hero-card-icon{filter:drop-shadow(0 10px 7px #000b) hue-rotate(20deg)}
+.hero-card:nth-child(3) .hero-card-icon{filter:drop-shadow(0 10px 7px #000b) saturate(.7)}
+.hero-card-title{position:relative;z-index:2;font:normal 21px Georgia;color:#f0ddb0;letter-spacing:.6px}
+.hero-card-desc{position:relative;z-index:2;min-height:38px;color:#bcb7a5;font:10px/1.5 system-ui;margin:5px 0 9px}
+.hero-card-stats{position:relative;z-index:2;display:flex;gap:8px;flex-wrap:wrap;color:#d8c28d;font:9px system-ui;letter-spacing:.4px}
+.hero-card-select{position:absolute;right:12px;top:12px;z-index:3;width:21px;height:21px;border:1px solid #a38c58;border-radius:50%;display:grid;place-items:center;color:transparent;font:12px system-ui}
+.hero-card.selected .hero-card-select{background:#dfbd70;color:#1a1c13;border-color:#f1d99e}
+.hero-config{display:grid;grid-template-columns:1fr;gap:14px;align-items:end;margin-top:10px;padding-top:16px;border-top:1px solid #4a503c}
+.name-plaque{position:relative}
+.name-plaque label{display:block;color:#cfbd8c;font:9px system-ui;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+.name-plaque input{border:0;border-bottom:1px solid #89764c;border-radius:0;background:#0e150f88;padding:11px 12px;color:#f0dfb7;font:18px Georgia;box-shadow:none}
+.name-plaque input:focus{border-color:#efd38d}
+.character-start{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.character-start .btn{margin:0;max-width:280px}
+.character-footnote{color:#908e7b;font:9px system-ui;letter-spacing:.4px}
+.in-game .brand{margin:3px 0 10px}
+.in-game .brand .sigil{font-size:12px}
+.in-game .brand h1{font-size:clamp(21px,5vw,29px);letter-spacing:4px}
+.in-game .brand .subtitle{font-size:8px;margin-top:2px}
+.nav{position:sticky;top:8px;z-index:5;padding:5px;background:#0e140edb;border:1px solid #4b533e;border-radius:9px;backdrop-filter:blur(12px);box-shadow:0 9px 22px #0006}
+.nav button{border:0;background:transparent;padding:7px 2px;color:#938f7d}
+.nav button.active{background:linear-gradient(180deg,#51462d,#28271d);border:1px solid #9d854e;box-shadow:inset 0 -2px #dfbd70;color:#efdda9}
+.topline{padding:0 3px}
+.topline .hero-name{font-size:21px}
+.hud-actions .btn{min-width:38px}
+.panel{border-radius:7px}
+.scene-art{height:clamp(175px,38vw,260px);border-radius:4px;margin:-4px -4px 19px}
+.story{font-size:17px;line-height:1.9}
+.choices{gap:7px}
+.choice{background:linear-gradient(90deg,#222b20,#171e17);border-radius:4px;border-left:2px solid #8d7546;padding:13px 14px}
+.choice .choice-title{font-size:16px}
+.choice .choice-index{border-radius:2px;width:23px;height:23px;flex-basis:23px}
+.footer{font-size:8px;letter-spacing:2.5px}
+@keyframes menuDrift{from{transform:scale(1.04) translateX(-.4%)}to{transform:scale(1.1) translateX(.6%)}}
+@media(min-width:650px){
+ .menu-screen{min-height:690px}
+ .hero-select-grid{grid-auto-flow:unset;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+ .hero-card{min-height:295px}
+ .hero-card-art{height:155px}
+ .hero-config{grid-template-columns:minmax(0,1fr) minmax(240px,auto)}
+}
+@media(max-width:420px){
+ .menu-screen{min-height:calc(100svh - 175px);min-height:600px}
+ .menu-topline{left:20px;right:20px;top:20px;font-size:8px}
+ .menu-description{font-size:13px;max-width:310px}
+ .menu-actions{padding-bottom:25px}
+ .menu-tools{padding-bottom:19px}
+ .hero-select-grid{grid-auto-columns:82%}
+ .hero-card{min-height:260px}
+}
+@media(prefers-reduced-motion:reduce){.menu-backdrop .scene-svg{animation:none}}
+
 </style>
 </head>
 <body>
@@ -313,31 +408,39 @@ function beginGame(){
  var name=(document.getElementById('heroName').value||'').trim().slice(0,18)||'Viajero';
  state=freshState(name,selectedClass);activeTab='historia';save();render();
 }
-function startScreen(){
+function startScreen(){menuScreen();}
+function menuScreen(){
  var old=loadState();
- var html='<section class="panel"><div class="eyebrow">Prólogo · Capítulo I</div><h2>La tercera campanada</h2><p class="intro">En una tierra donde los caminos olvidan a quienes los recorren, alguien ha pronunciado tu nombre.</p><p class="muted">Crea tu personaje. Tus atributos afectan las tiradas, tus hallazgos abren caminos y tus errores también forman parte de la historia.</p>';
- if(old)html+='<div class="result"><strong>Partida encontrada</strong><p> '+esc(old.name)+' · Nivel '+old.level+' · '+(scenes[old.scene]?scenes[old.scene].label:'Aventura')+'</p><button class="btn" id="continueBtn">Continuar aventura</button></div>';
- html+='<button class="btn ghost" id="importBtn">↑ Importar partida guardada</button><input id="importFile" type="file" accept="application/json,.json" hidden>';
- html+='<label class="field" for="heroName">Nombre de tu personaje</label><input id="heroName" maxlength="18" autocomplete="off" placeholder="Ej. Elian"><label class="field">Elige tu pasado</label><div class="classes">';
- Object.keys(classes).forEach(function(key){var c=classes[key];html+='<button class="class-option '+(selectedClass===key?'selected':'')+'" data-class="'+key+'"><div class="class-top"><span class="class-icon">'+c.icon+'</span><span><strong>'+c.label+'</strong><small>'+c.desc+'</small></span></div><div class="class-stats">FUE '+c.stats.fue+' · DES '+c.stats.des+' · INT '+c.stats.int+' · CAR '+c.stats.car+' · '+c.hp+' PV</div></button>'});
- html+='</div><button class="btn" id="beginBtn">Comenzar aventura <span>✦</span></button><p class="muted" style="font:10px system-ui;text-align:center;margin-top:12px">El progreso se guarda en este navegador y dispositivo.</p></section>';
- app.innerHTML=html;
- app.querySelectorAll('[data-class]').forEach(function(btn){btn.addEventListener('click',function(){selectedClass=btn.getAttribute('data-class');startScreen()})});
+ var html='<section class="menu-screen"><div class="menu-backdrop">'+sceneArtwork('road')+'</div><div class="menu-topline"><span>✦ Crónicas del umbral</span><span class="menu-version">Edición de aventurero · 01</span></div><div class="menu-copy"><div class="menu-overline">Una historia de oscuridad y destino</div><h2 class="menu-title">La tercera<br>campanada</h2><p class="menu-description">Cuando la última campana suene, alguien desaparecerá. Esta noche, el bosque ha pronunciado tu nombre.</p></div><div class="menu-actions">';
+ if(old)html+='<button class="menu-choice primary" id="continueBtn"><span class="menu-choice-icon">▶</span><span class="menu-choice-copy"><strong>Continuar partida</strong><small>'+esc(old.name)+' · Nivel '+old.level+' · '+(scenes[old.scene]?scenes[old.scene].label:'Aventura')+'</small></span><span class="menu-choice-arrow">›</span></button>';
+ html+='<button class="menu-choice '+(!old?'primary':'')+'" id="newGameBtn"><span class="menu-choice-icon">✦</span><span class="menu-choice-copy"><strong>Nueva aventura</strong><small>Forja tu personaje y escribe tu destino</small></span><span class="menu-choice-arrow">›</span></button></div><div class="menu-tools"><button class="menu-link" id="importBtn">Cargar partida</button><input id="importFile" type="file" accept="application/json,.json" hidden><span class="menu-save">'+(old?'● Partida guardada':'● Sin partida guardada')+'</span></div></section>';
+ app.innerHTML=html;document.body.classList.remove('in-game');
  var cb=document.getElementById('continueBtn');if(cb)cb.addEventListener('click',function(){state=old;activeTab='historia';save();render()});
+ document.getElementById('newGameBtn').addEventListener('click',function(){if(old&&!confirm('¿Comenzar otra aventura? La partida guardada actual será reemplazada.'))return;selectedClass='explorador';newCharacterScreen()});
  var importBtn=document.getElementById('importBtn'),importFile=document.getElementById('importFile');
  importBtn.addEventListener('click',function(){importFile.click()});
  importFile.addEventListener('change',function(){var file=importFile.files&&importFile.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var parsed=JSON.parse(reader.result);var candidate=upgradeSave(parsed);if(!candidate||!classes[candidate.role]||!scenes[candidate.scene]||!candidate.stats)throw new Error('invalid');['fue','des','int','car'].forEach(function(k){if(typeof candidate.stats[k]!=='number')throw new Error('stats')});if(!Array.isArray(candidate.items)||!Array.isArray(candidate.journal))throw new Error('data');candidate.combat=null;candidate.dead=false;state=candidate;activeTab='historia';save();render();toast('Partida importada correctamente.')}catch(e){toast('El archivo no parece ser una partida válida de Hidden Stalkers.')}};reader.readAsText(file);});
+}
+function newCharacterScreen(){
+ var html='<section class="character-screen"><div class="screen-heading"><div><div class="eyebrow">Creación de personaje · Paso 01</div><h2>Elige tu camino</h2></div><button class="back-link" id="menuBack">← Volver</button></div><p class="character-intro">No eliges solo un oficio. Eliges cómo sobrevivirás a lo que acecha en la oscuridad.</p><div class="hero-select-grid">';
+ Object.keys(classes).forEach(function(key){var cl=classes[key];html+='<button class="hero-card '+(selectedClass===key?'selected':'')+'" data-class="'+key+'"><span class="hero-card-select">✓</span><span class="hero-card-art"><span class="hero-card-aura"></span><span class="hero-card-icon">'+cl.icon+'</span></span><span class="hero-card-title">'+cl.label+'</span><span class="hero-card-desc">'+cl.desc+'</span><span class="hero-card-stats">FUE '+cl.stats.fue+'　DES '+cl.stats.des+'　INT '+cl.stats.int+'　CAR '+cl.stats.car+'</span></button>'});
+ html+='</div><div class="hero-config"><div class="name-plaque"><label for="heroName">Nombre del aventurero</label><input id="heroName" maxlength="18" autocomplete="off" placeholder="Escribe tu nombre..." value=""></div><div class="character-start"><button class="btn" id="beginBtn">Comenzar aventura　›</button><span class="character-footnote">'+classes[selectedClass].hp+' puntos de vida · '+classes[selectedClass].skill+'</span></div></div></section>';
+ app.innerHTML=html;
+ app.querySelectorAll('[data-class]').forEach(function(btn){btn.addEventListener('click',function(){var input=document.getElementById('heroName');var name=input?input.value:'';selectedClass=btn.getAttribute('data-class');newCharacterScreen();var next=document.getElementById('heroName');if(next)next.value=name})});
+ document.getElementById('menuBack').addEventListener('click',menuScreen);
  document.getElementById('beginBtn').addEventListener('click',beginGame);
+ document.body.classList.remove('in-game');
 }
 function header(){
  var cls=classes[state.role],percent=Math.max(0,state.hp/state.maxHp*100),xpPercent=Math.max(0,state.xp/xpNeeded()*100);
- return '<div class="topline"><div><div class="hero-name">'+esc(state.name)+'</div><div class="hero-meta">'+cls.label+' · Nivel '+state.level+' · '+(state.gold)+' monedas</div></div><div class="hud-actions"><span class="save-state">Guardado</span><button class="btn small ghost" id="exportBtn" title="Exportar partida">⇩ Guardar</button><button class="btn small ghost" id="newBtn" title="Nueva partida">↻</button></div></div>'+
+ return '<div class="topline"><div><div class="hero-name">'+esc(state.name)+'</div><div class="hero-meta">'+cls.label+' · Nivel '+state.level+' · '+(state.gold)+' monedas</div></div><div class="hud-actions"><span class="save-state">Guardado</span><button class="btn small ghost" id="exportBtn" title="Exportar partida">⇩ Guardar</button><button class="btn small ghost" id="newBtn" title="Menú principal">☰</button></div></div>'+
  '<section class="panel"><div class="hero-hud"><div><div class="eyebrow">Vitalidad</div><div class="bar" style="height:8px;margin-top:6px"><i style="width:'+percent+'%;background:linear-gradient(90deg,#8e493e,#d58b70)"></i></div><div class="micro" style="margin-top:4px">'+state.hp+' / '+state.maxHp+' PV</div></div><div class="statbox"><span>Experiencia</span><b>'+state.xp+' / '+xpNeeded()+'</b></div></div><div class="bar xp" style="margin-top:11px"><i style="width:'+xpPercent+'%"></i></div></section>'+
  '<nav class="nav" aria-label="Menú de aventura">'+navButton('historia','📜','Historia')+navButton('personaje','🧙','Héroe')+navButton('bolsa','🎒','Bolsa')+navButton('diario','📖','Diario')+navButton('mapa','🗺️','Mapa')+'</nav>';
 }
 function navButton(id,icon,label){return '<button data-tab="'+id+'" class="'+(activeTab===id?'active':'')+'"><span>'+icon+'</span>'+label+'</button>'}
 function render(){
  if(!state){startScreen();return}
+ document.body.classList.add('in-game');
  if(state.dead){renderDeath();return}
  if(state.combat){activeTab='historia';}
  var html=header();
@@ -352,7 +455,7 @@ function render(){
  bindCurrent();
 }
 function bindHeader(){
- var n=document.getElementById('newBtn');if(n)n.addEventListener('click',function(){if(confirm('¿Empezar una aventura nueva? La partida actual será reemplazada.')){localStorage.removeItem(KEY);state=null;startScreen()}});
+ var n=document.getElementById('newBtn');if(n)n.addEventListener('click',function(){menuScreen()});
  var ex=document.getElementById('exportBtn');if(ex)ex.addEventListener('click',exportSave);
 }
 function renderStory(){
