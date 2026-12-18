@@ -3,444 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#101a2b">
+<meta name="theme-color" content="#0b1019">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hidden Stalkers">
-<meta name="description" content="Hidden Stalkers: dungeon pinball roguelike. Cinco cámaras, guardianes, reliquias y física arcade.">
-<title>Hidden Stalkers | Dungeon Pinball</title>
+<meta name="apple-mobile-web-app-title" content="The Unremembered">
+<meta name="description" content="Una aventura roguelike narrativa donde cada decisión se juega con un D20.">
+<title>The Unremembered | A D20 Story</title>
 <style>
-:root{color-scheme:dark;--bg:#090d16;--panel:#131c2b;--panel2:#1c2a3d;--line:#40516b;--gold:#f6c86a;--cyan:#73e3e5;--red:#ff687b;--ink:#f2f2e9;--muted:#aab6c8}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}body{min-height:100dvh;background:radial-gradient(ellipse at 50% 0,#1c3150 0,#0a101d 48%,#070a11 100%);overflow-x:hidden;touch-action:pan-y}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.shell{width:min(100%,720px);margin:auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}.brand{text-align:center;padding:13px 0 15px}.brand-mark{font-size:11px;letter-spacing:8px;color:var(--cyan);text-transform:uppercase}.brand h1{font:900 clamp(32px,9vw,55px)/.95 system-ui;letter-spacing:1px;margin:7px 0;color:#fff0c8;text-shadow:0 3px 0 #77542a,0 0 30px #f6c86a55}.brand p{margin:9px 0 0;color:#aab6c8;font-size:11px;letter-spacing:3px;text-transform:uppercase}.screen{display:none}.screen.active{display:block;animation:appear .25s ease}.panel{background:linear-gradient(150deg,#1b2a40ed,#0e1725f2);border:1px solid #415570;border-radius:15px;padding:17px;box-shadow:0 14px 40px #0006;margin:12px 0}.panel h2{font-size:23px;margin:0 0 8px;color:#ffe2a0}.muted{color:var(--muted)}.menu-art{position:relative;overflow:hidden;height:220px;border:1px solid #64758b;border-radius:13px;background:radial-gradient(ellipse at 50% 100%,#db9c4c55,transparent 48%),linear-gradient(#172c42,#101727 65%,#090e18);display:grid;place-items:center;margin:13px 0}.menu-art:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #f6c86a66;border-radius:50%;box-shadow:0 0 0 18px #f6c86a0b,0 0 0 38px #73e3e508}.sigil{font-size:90px;filter:drop-shadow(0 0 22px #f6c86a88);animation:float 3s ease-in-out infinite}.menu-actions{display:grid;gap:9px}.btn{border:1px solid #bd9852;border-radius:10px;padding:14px 16px;min-height:50px;background:linear-gradient(180deg,#a77937,#65451f);box-shadow:0 4px 0 #392613;color:#fff0cb;font-weight:800;letter-spacing:.4px}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #392613}.btn.secondary{background:linear-gradient(180deg,#293e58,#18283b);border-color:#5d7795;box-shadow:0 4px 0 #0b1522}.btn.ghost{background:#0b1420;border-color:#40516b;box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed}.menu-note{text-align:center;font-size:11px;color:#93a2b8;margin:14px 0}.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.hud-cell{background:#0d1725;border:1px solid #354a64;border-radius:9px;padding:8px 4px;text-align:center;min-width:0}.hud-cell b{display:block;font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}.hud-cell small{display:block;font-size:9px;color:#9caec3;letter-spacing:1px;text-transform:uppercase}.table-wrap{position:relative;border:2px solid #b18a4b;border-radius:19px;padding:5px;background:linear-gradient(135deg,#684d2b,#17253a 35%,#0a101d 75%,#826139);box-shadow:0 12px 34px #0009,inset 0 0 20px #000}.table-inner{position:relative;overflow:hidden;border-radius:13px;background:#0b1724;line-height:0}.table-inner:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #e8d29a44;border-radius:12px;box-shadow:inset 0 0 30px #020711aa}canvas{display:block;width:100%;height:auto;aspect-ratio:420/740;touch-action:none}.table-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.control{min-height:56px;border:1px solid #627c9a;border-radius:11px;background:linear-gradient(180deg,#29445f,#14273b);font-size:12px;font-weight:900;letter-spacing:1px;box-shadow:0 4px 0 #08111d;user-select:none;-webkit-user-select:none}.control:active,.control.down{background:linear-gradient(180deg,#c18a3f,#77501e);border-color:#f7d17c;transform:translateY(2px);box-shadow:0 1px 0 #08111d}.control.launch{background:linear-gradient(180deg,#9b733c,#62431e);border-color:#d9b568}.hint{text-align:center;color:#9babc0;font-size:10px;line-height:1.5;margin:10px 4px}.progress{height:9px;background:#07101a;border-radius:20px;overflow:hidden;border:1px solid #35465a;margin:7px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#53bfc6,#f6c86a);transition:width .2s}.questline{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:#dce7ed}.questline b{color:var(--gold)}.upgrade-grid{display:grid;gap:9px}.upgrade{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#0e1928;border:1px solid #405570;border-radius:10px;padding:12px}.upgrade strong{display:block;color:#ffe1a0}.upgrade small{display:block;color:#aab6c8;font-size:11px;margin-top:3px}.upgrade em{font-style:normal;color:var(--cyan);font-weight:900;white-space:nowrap}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.setting{padding:13px 0;border-bottom:1px solid #34465d}.setting:last-child{border:0}.setting label{font-weight:700}.setting small{display:block;color:#aab6c8;font-size:11px}.setting input{width:100%;accent-color:#f6c86a;margin-top:10px}.modal{position:fixed;inset:0;background:#030710dd;display:none;place-items:center;padding:22px;z-index:5}.modal.show{display:grid}.modal-card{width:min(100%,420px);padding:22px;background:#17253a;border:1px solid #d1a85e;border-radius:15px;text-align:center;box-shadow:0 20px 60px #000b}.modal-card h2{color:#ffe1a0}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#17253a;border:1px solid #d1a85e;border-radius:9px;padding:10px 15px;z-index:9;font-size:12px;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}.footer{text-align:center;color:#667991;font-size:9px;letter-spacing:2px;margin:20px 0 0}@keyframes float{50%{transform:translateY(-8px) rotate(4deg)}}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(min-width:560px){.menu-actions{grid-template-columns:1fr 1fr}.menu-actions .btn:first-child{grid-column:span 2}.upgrade-grid{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-
-/* GAME FEEL PASS: arcade cabinet, not a web form */
-:root{--bg:#050711;--panel:#10182a;--panel2:#17243a;--line:#66533b;--gold:#ffd47a;--cyan:#72f0e0;--red:#ff637b;--ink:#f7f0df;--muted:#9caac0}
-html,body{background:#050711}
-body{background:radial-gradient(ellipse at 50% 8%,#283a5c 0,#10182a 34%,#070a13 72%,#03040a 100%);font-family:ui-sans-serif,system-ui,sans-serif}
-.shell{width:min(100%,620px);padding:10px 12px calc(18px + env(safe-area-inset-bottom))}
-.brand{padding:18px 0 12px;position:relative}
-.brand-mark{font-size:9px;letter-spacing:5px;color:#77e7dc;text-shadow:0 0 14px #42c6bd66}
-.brand h1{font-family:Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;font-size:clamp(42px,12vw,68px);letter-spacing:3px;line-height:.82;color:#fff0c7;background:linear-gradient(#fff8d9 8%,#f3c56e 48%,#a96a35 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #392519) drop-shadow(0 0 18px #e7a84a66);margin:10px 0}
-.brand p{font-size:9px;letter-spacing:5px;color:#c3c9d1}
-.screen.active{animation:screenIn .32s cubic-bezier(.2,.8,.2,1)}
-@keyframes screenIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
-.panel{background:linear-gradient(145deg,#17243beF,#0b1120f5 72%);border:1px solid #796244;border-radius:12px;box-shadow:0 18px 45px #0009,inset 0 1px #ffffff12,0 0 25px #d29b3b0c;position:relative}
-.panel:before{content:"";position:absolute;inset:4px;border:1px solid #ffffff0a;border-radius:8px;pointer-events:none}
-.panel h2{font-family:Georgia,serif;font-size:25px;letter-spacing:.3px;text-shadow:0 2px 12px #f5bd5a33}
-.menu-art{height:clamp(225px,58vw,315px);margin:8px 0 15px;border:1px solid #a47b49;border-radius:13px;background:radial-gradient(ellipse at 50% 80%,#ffb34a35,transparent 34%),radial-gradient(ellipse at 50% 40%,#334b77 0,transparent 55%),linear-gradient(160deg,#182b49,#090e1c 70%);box-shadow:inset 0 0 55px #02040b,0 16px 40px #0008}
-.menu-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 4px);pointer-events:none}
-.menu-art:before{content:"";position:absolute;width:160px;height:160px;border:1px solid #f4ca7a99;border-radius:50%;box-shadow:0 0 0 12px #f4ca7a0b,0 0 0 27px #f4ca7a09,0 0 65px #e5a34b55,inset 0 0 45px #e5a34b22;transform:rotateX(65deg) rotateZ(-18deg)}
-.sigil{font-size:clamp(95px,26vw,145px);color:#ffe2a0;filter:drop-shadow(0 0 10px #ffd36e) drop-shadow(0 0 38px #f18c45);text-shadow:0 4px #8d4f28;animation:relicFloat 3.4s ease-in-out infinite;z-index:1}
-@keyframes relicFloat{0%,100%{transform:translateY(0) rotate(-5deg) scale(.98)}50%{transform:translateY(-10px) rotate(5deg) scale(1.04)}}
-.menu-actions{gap:10px}
-.btn{position:relative;overflow:hidden;border-radius:8px;border:1px solid #f1c978;background:linear-gradient(180deg,#d89b4b,#86502c 58%,#56301f);box-shadow:0 5px 0 #321b16,0 9px 22px #0005,inset 0 1px #fff5;color:#fff3d6;text-transform:uppercase;font-size:12px;letter-spacing:1.4px;font-weight:900;text-shadow:0 1px #542f1c;transition:transform .12s,filter .12s}
-.btn:after{content:"";position:absolute;inset:1px;border:1px solid #fff2;border-radius:6px;pointer-events:none}
-.btn:active{transform:translateY(4px) scale(.99);box-shadow:0 1px 0 #321b16}
-.btn.secondary{background:linear-gradient(180deg,#46617a,#20334e 58%,#142238);border-color:#8ba8bd;box-shadow:0 5px 0 #091321,0 9px 22px #0005,inset 0 1px #fff4}
-.btn.ghost{background:linear-gradient(180deg,#202b40,#101827);border-color:#53657c;box-shadow:0 3px 0 #060b13}
-.menu-note{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#8192aa}
-.hud{gap:5px;margin:8px 0}
-.hud-cell{background:linear-gradient(180deg,#18243a,#0a1120);border:1px solid #6d5b42;border-radius:7px;padding:7px 3px;box-shadow:inset 0 1px #ffffff10,0 3px 10px #0005}
-.hud-cell b{font-family:Georgia,serif;font-size:clamp(17px,5vw,23px);color:#ffdc8b;text-shadow:0 0 12px #ffc86c44}
-.hud-cell small{font-size:8px;letter-spacing:1.5px;color:#91a8bf}
-.questline{font-size:10px;letter-spacing:.6px;text-transform:uppercase}
-.progress{height:7px;border-color:#63553f}
-.progress i{background:linear-gradient(90deg,#4fe4cf,#eac06a,#ff8d56);box-shadow:0 0 12px #e7b65c88}
-.table-wrap{border:2px solid #c49a58;border-radius:15px;padding:5px;background:linear-gradient(135deg,#f0cb7b,#634326 25%,#17243b 45%,#8e683d 78%,#f2cf86);box-shadow:0 16px 36px #000b,0 0 28px #e5a74a22,inset 0 0 0 1px #fff5}
-.table-inner{border-radius:9px;background:#080f1b;box-shadow:inset 0 0 40px #000}
-canvas{width:100%;aspect-ratio:420/740;touch-action:none}
-.table-controls{gap:8px;margin-top:12px}
-.control{min-height:62px;border-radius:8px;border:1px solid #8fa7b8;background:linear-gradient(180deg,#415c78,#1c3049 60%,#101e32);box-shadow:0 5px 0 #080f19,0 8px 18px #0007,inset 0 1px #fff4;font-size:10px;letter-spacing:1.4px;text-shadow:0 1px #07101a}
-.control.launch{background:linear-gradient(180deg,#f0bd61,#a96734 60%,#693b24);border-color:#ffdf93;color:#fff4d5;box-shadow:0 5px 0 #321c16,0 8px 18px #0007,inset 0 1px #fff6}
-.control:active,.control.down{transform:translateY(4px);box-shadow:0 1px 0 #080f19;filter:brightness(1.25)}
-.hint{font-size:9px;letter-spacing:.4px;color:#a3b1c2}
-.modal{backdrop-filter:blur(8px);background:#02040bdc}
-.modal-card{background:radial-gradient(ellipse at 50% 0,#293e5c,#10192a 70%);border:1px solid #d8ad62;border-radius:12px;box-shadow:0 25px 70px #000d,inset 0 1px #ffffff18}
-.modal-card h2{font-family:Georgia,serif;font-size:26px}
-.toast{border-color:#d6ad67;background:linear-gradient(135deg,#273b54,#111a2b);box-shadow:0 8px 28px #0009;color:#ffedc2;font-weight:800;letter-spacing:.4px}
-.footer{font-size:8px;letter-spacing:3px;color:#52647c}
-@media(min-width:560px){.menu-actions{grid-template-columns:1fr 1fr}.menu-actions .btn:first-child{grid-column:span 2}}
-
-/* STABLE 1.0 ARCADE PRESENTATION */:root{--bg:#070b14;--gold:#f4c879;--cyan:#7de8dc;--muted:#aab8ca}body{background:radial-gradient(ellipse at 50% -8%,#304768 0,#121d30 37%,#080d18 76%,#04060d 100%);overscroll-behavior-y:none}.shell{width:min(100%,650px);padding:10px 12px calc(20px + env(safe-area-inset-bottom))}.brand h1{font:1000 clamp(38px,11vw,66px)/.82 Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;letter-spacing:3px;background:linear-gradient(#fff9e7 0,#f8d38d 40%,#c17b3e 85%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #39251b) drop-shadow(0 0 22px #f6c86a55)}.panel{background:linear-gradient(145deg,#1b2a41f2,#0b1422f7 72%);border-color:#796244;box-shadow:0 18px 42px #0009,inset 0 1px #ffffff12}.panel h2{font:700 25px Georgia,serif;text-shadow:0 2px 14px #f5bd5a30}.menu-art{height:clamp(225px,62vw,330px);border-color:#b58c52;background:radial-gradient(ellipse at 50% 83%,#ffb34a44,transparent 34%),radial-gradient(ellipse at 50% 43%,#344e78 0,transparent 55%),linear-gradient(155deg,#1c304f,#0b1120 72%);box-shadow:inset 0 0 65px #02040c,0 18px 42px #0009}.menu-art:before{width:175px;height:175px;border-color:#f4ca7a99;box-shadow:0 0 0 13px #f4ca7a0b,0 0 0 30px #f4ca7a08,0 0 70px #e5a34b55,inset 0 0 50px #e5a34b24}.sigil{font-size:clamp(105px,28vw,155px);color:#ffe2a0;filter:drop-shadow(0 0 11px #ffd36e) drop-shadow(0 0 40px #f18c45);text-shadow:0 5px #8d4f28;animation:stableFloat 3.5s ease-in-out infinite}@keyframes stableFloat{50%{transform:translateY(-10px) rotate(6deg) scale(1.04)}}.btn{border-radius:8px;border-color:#f1c978;background:linear-gradient(180deg,#d89b4b,#86502c 58%,#56301f);box-shadow:0 5px 0 #321b16,0 9px 22px #0005,inset 0 1px #fff5;color:#fff3d6;text-transform:uppercase;font-size:11px;letter-spacing:1.25px;font-weight:900}.btn.secondary{background:linear-gradient(180deg,#46617a,#20334e 58%,#142238);border-color:#8ba8bd;box-shadow:0 5px 0 #091321,0 9px 22px #0005}.btn.ghost{background:linear-gradient(180deg,#202b40,#101827);border-color:#53657c}.menu-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.menu-stat{padding:9px 5px;text-align:center;background:linear-gradient(180deg,#18243a,#0a1120);border:1px solid #66563f;border-radius:8px}.menu-stat b{display:block;font:700 20px Georgia,serif;color:var(--gold)}.menu-stat small{font-size:8px;letter-spacing:1.2px;color:#9cacc0;text-transform:uppercase}.run-panel{padding:11px 12px}.questline{font-size:10px;letter-spacing:.6px;text-transform:uppercase}.questline b{color:var(--gold)}.boss-health{height:9px;background:#080d16;border:1px solid #70404a;border-radius:20px;overflow:hidden;margin:7px 0 3px}.boss-health i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#a83f55,#ff7585);box-shadow:0 0 12px #f35d7b88}.relic-strip{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.relic-chip{padding:4px 7px;border:1px solid #766143;border-radius:20px;background:#172238;color:#f2d99f;font-size:8px}.table-wrap{border:2px solid #c49a58;background:linear-gradient(135deg,#f0cb7b,#634326 25%,#17243b 45%,#8e683d 78%,#f2cf86);box-shadow:0 16px 36px #000b,0 0 28px #e5a74a22}.table-inner{border-radius:9px;background:#080f1b}.table-controls{grid-template-columns:1fr .78fr 1fr 1fr;gap:7px}.control{min-height:59px;padding:7px 2px;border-radius:8px;font-size:9px;letter-spacing:.8px;font-weight:900}.control.nudge{background:linear-gradient(180deg,#3b6370,#183542);border-color:#72b9b7}.control.launch{background:linear-gradient(180deg,#f0bd61,#a96734 60%,#693b24);border-color:#ffdf93;color:#fff4d5}.control:disabled{opacity:.35}.modal{backdrop-filter:blur(8px)}.modal-card{background:radial-gradient(ellipse at 50% 0,#293e5c,#10192a 70%);border-color:#d8ad62;box-shadow:0 25px 70px #000d}.toast{background:linear-gradient(135deg,#273b54,#111a2b);border-color:#d6ad67;color:#ffedc2;font-weight:800}.footer{font-size:8px;letter-spacing:3px;color:#52647c}.version{text-align:center;color:#8b9bb1;font-size:8px;letter-spacing:1px;margin-top:5px}@media(min-width:560px){.menu-actions{grid-template-columns:1fr 1fr}.menu-actions .btn:first-child{grid-column:span 2}.upgrade-grid{grid-template-columns:1fr 1fr}}@media(max-width:360px){.table-controls{gap:5px}.control{font-size:8px;letter-spacing:0}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-.menu-table-art{position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:drop-shadow(0 0 16px #f0c36b22)}
-
-/* IMMERSIVE CABINET LAYOUT */
-@media (max-width:700px){
- html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
- body:has(#game.active) .brand,body:has(#game.active)>.footer,body:has(#game.active)>.version{display:none}
- body:has(#game.active) .shell{width:100%;height:100dvh;min-height:0;padding:0;max-width:none;margin:0}
- #game.active{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;gap:6px;padding:calc(7px + env(safe-area-inset-top)) 9px calc(8px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 42%,#243b59 0,#101a2b 53%,#050811 100%);overflow:hidden}
- #game.active>.row{flex:0 0 34px;min-height:34px}
- #game.active .hud{flex:0 0 48px;margin:0;gap:4px}
- #game.active .hud-cell{padding:5px 2px}
- #game.active .hud-cell b{font-size:clamp(16px,5vw,21px)}
- #game.active .run-panel{flex:0 0 auto;margin:0;padding:7px 9px}
- #game.active .run-panel .relic-strip{margin-top:4px;max-height:22px;overflow:hidden}
- #game.active .table-wrap{flex:0 1 auto;align-self:center;min-height:0;width:min(100%,42dvh);height:auto;max-height:calc(100dvh - 265px);aspect-ratio:420/740;margin:0 auto;padding:4px;display:flex}
- #game.active .table-inner{width:100%;height:100%;flex:1;min-height:0}
- #game.active canvas{width:100%;height:100%;aspect-ratio:auto;object-fit:fill}
- #game.active .table-controls{flex:0 0 54px;margin:0;gap:6px}
- #game.active .control{min-height:50px;height:50px}
- #game.active .hint{flex:0 0 auto;margin:0 2px;font-size:8px;line-height:1.2;white-space:nowrap}
-}
-@media (min-width:701px){#game.active{max-width:680px;margin:0 auto}}
-
-
-/* PREMIUM ARCADE PASS */
-:root{--bg:#050811;--gold:#f3ca7a;--cyan:#80e8df;--ink:#f7f0df;--muted:#9baec3}
-html,body{background:#050811;overscroll-behavior:none}
-body{background:radial-gradient(ellipse at 50% 0,#2a3e5b 0,#111a2a 42%,#050811 100%)}
-.shell{width:min(100%,680px)}
-.brand h1{letter-spacing:4px}
-.panel{border-radius:10px}
-#game.active{isolation:isolate}
-#game.active:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#233b5b44,transparent 65%),repeating-linear-gradient(90deg,#ffffff03 0 1px,transparent 1px 4px)}
-#game .row{padding:2px 0}
-#game .row .brand-mark{font-size:9px;letter-spacing:2px;color:#e6c68a;text-shadow:0 0 14px #e5b96644}
-#game .hud-cell{border-color:#796344;background:linear-gradient(160deg,#1a2a40,#09111f);box-shadow:inset 0 1px #fff2,0 5px 14px #0007}
-#game .run-panel{background:linear-gradient(145deg,#1b2c43f5,#0a1220f7);border:1px solid #806642;box-shadow:inset 0 1px #fff2,0 9px 24px #0008}
-#game .table-wrap{border-radius:13px;padding:4px;background:linear-gradient(135deg,#f5d58b,#6b4a2a 24%,#192940 48%,#8b633a 78%,#f4d18a);box-shadow:0 0 0 1px #fff2,0 18px 40px #000c,0 0 36px #e6b45c22}
-#game .table-inner{border-radius:8px;background:#060d17}
-#game canvas{filter:contrast(1.035) saturate(1.08)}
-#game .control{border-radius:7px;border:1px solid #8ca8b8;background:linear-gradient(180deg,#4b6780,#20354d 58%,#101d30);box-shadow:0 4px 0 #060d17,0 7px 14px #0008,inset 0 1px #fff4}
-#game .control.nudge{background:linear-gradient(180deg,#4d8583,#1b454a 60%,#102a30);border-color:#8bd9cf}
-#game .control.launch{background:linear-gradient(180deg,#f5cd78,#ad713d 60%,#633b26);border-color:#ffe3a0;color:#fff6dd;box-shadow:0 4px 0 #321c16,0 7px 14px #0008,inset 0 1px #fff6}
-#game .control:disabled{filter:grayscale(.65);opacity:.45}
-#game .hint{letter-spacing:.25px;color:#8ea1b7}
-.menu-art{border-radius:10px;border:1px solid #b28a53}
-.menu-stats .menu-stat{background:linear-gradient(160deg,#1a2a40,#0a1120);border-color:#6c5a41}
-.menu-actions .btn{min-height:54px}
-.modal-card{border-radius:10px}
-@media(max-width:700px){
- html,body{overflow:hidden}
- body:has(#game.active) .shell{padding:0}
- #game.active{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(6px + env(safe-area-inset-bottom));gap:5px}
- #game.active .table-wrap{width:min(100%,42dvh);max-height:calc(100dvh - 265px)}
- #game.active .hud{flex-basis:45px}
- #game.active .run-panel{padding:6px 8px}
- #game.active .table-controls{flex-basis:52px}
- #game.active .control{min-height:48px;height:48px}
-}
-
-
-/* GAME-FIRST HOME SCREEN */
-@media(max-width:700px){
- body:has(#menu.active){min-height:100dvh;overflow:auto;background:radial-gradient(ellipse at 50% 8%,#304765 0,#111b2d 42%,#050811 100%)}
- body:has(#menu.active) .shell{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}
- body:has(#menu.active) .brand{padding:8px 0 10px}
- body:has(#menu.active) .brand-mark{letter-spacing:4px;font-size:8px}
- body:has(#menu.active) .brand h1{font-size:clamp(42px,12vw,58px);margin:8px 0}
- body:has(#menu.active) .brand p{font-size:8px;letter-spacing:3px;margin-top:7px}
- #menu .menu-art{height:min(31dvh,250px);min-height:190px;margin:4px 0 10px}
- #menu .panel{margin:0;padding:13px 14px 12px;border-radius:10px;background:linear-gradient(150deg,#1c2c43f5,#0a1220fa 76%);box-shadow:0 22px 55px #000a,inset 0 1px #fff2}
- #menu .panel h2{font-size:22px;margin:5px 0}
- #menu .panel>.muted{font-size:11px;line-height:1.45;margin:6px 0 9px;color:#aebbd0}
- #menu .menu-stats{margin:8px 0;gap:6px}
- #menu .menu-stat{padding:7px 4px}
- #menu .menu-stat b{font-size:18px}
- #menu .menu-actions{gap:7px}
- #menu .menu-actions .btn{min-height:47px;padding:10px;font-size:10px}
- #menu .menu-note{margin:9px 0 0;font-size:8px}
-}
-@media(min-width:701px){
- body:has(#menu.active) .shell{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
- #menu .menu-art{height:300px}
- #menu .panel{padding:20px 24px}
-}
-
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap');
+:root{color-scheme:dark;--bg:#090d13;--panel:#111923;--panel2:#182331;--line:#354657;--gold:#e8bd72;--gold2:#ffdf9c;--text:#e8e2d3;--muted:#98a2a7;--teal:#83b8a8;--red:#d97870;--pixel:'Press Start 2P',monospace;--mono:'Space Mono',monospace}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--mono)}body{min-height:100dvh;background:radial-gradient(ellipse at 50% -15%,#263343 0,#111923 43%,#090d13 85%);overflow-x:hidden}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}.app{width:min(100%,760px);margin:auto;padding:env(safe-area-inset-top) 14px calc(22px + env(safe-area-inset-bottom))}.topline{display:flex;align-items:center;justify-content:space-between;padding:15px 2px 8px;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase}.topline b{color:var(--gold);font-family:var(--pixel);font-size:9px}.brand{text-align:center;padding:25px 0 13px}.eyebrow{font-size:9px;letter-spacing:4px;color:var(--teal);text-transform:uppercase}.brand h1{font:16px/1.8 var(--pixel);color:var(--gold2);letter-spacing:1px;margin:13px 0 8px;text-shadow:3px 3px #513b29}.brand p{font-size:11px;color:var(--muted);letter-spacing:2px;margin:0}.screen{display:none}.screen.active{display:block;animation:fade .35s ease}.frame{border:1px solid #526071;background:linear-gradient(145deg,#192432,#0f1720 70%);box-shadow:0 12px 32px #0008,inset 0 0 0 3px #0b1119;border-radius:5px;padding:16px;margin:12px 0;position:relative}.frame:before,.frame:after{content:"";position:absolute;width:7px;height:7px;background:var(--gold);opacity:.7}.frame:before{top:5px;left:5px}.frame:after{right:5px;bottom:5px}.hero{height:260px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #5b6570;background:linear-gradient(#182b38 0%,#253541 48%,#141d25 49%,#0d151d 100%);margin:18px 0 22px;image-rendering:pixelated}.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 15px,#ffffff06 16px),linear-gradient(90deg,#05090b66,transparent 45%,#05090b66)}.moon{position:absolute;top:28px;width:58px;height:58px;border-radius:50%;background:#d7c89e;box-shadow:0 0 30px #e8d4a355}.mountains{position:absolute;bottom:60px;width:120%;height:100px;background:#17262a;clip-path:polygon(0 80%,15% 15%,27% 70%,44% 0,62% 72%,76% 22%,100% 82%,100% 100%,0 100%)}.ground{position:absolute;bottom:0;width:100%;height:70px;background:repeating-linear-gradient(90deg,#182a27 0 16px,#1c302c 16px 32px);border-top:4px solid #435342}.ruin{position:absolute;bottom:55px;width:30px;height:90px;background:#34434a;box-shadow:0 0 0 5px #1c2a31}.ruin.left{left:12%}.ruin.right{right:14%;height:66px}.ruin:before{content:"";position:absolute;top:-13px;left:-9px;width:48px;height:15px;background:#53616a}.hero-dice{z-index:2;width:112px;height:112px;display:grid;place-items:center;filter:drop-shadow(0 0 18px #e9c77a66);animation:float 5s ease-in-out infinite}.hero-dice svg{width:100%;height:100%;overflow:visible}.hero-caption{position:absolute;bottom:14px;z-index:3;font:7px var(--pixel);letter-spacing:2px;color:#e8c98b;text-shadow:2px 2px #10151a}.menu{display:grid;gap:9px}.btn{width:100%;border:1px solid #96794d;background:linear-gradient(#3a3429,#24221e);padding:15px 12px;min-height:50px;color:#f1d6a0;font:9px var(--pixel);line-height:1.8;letter-spacing:.4px;box-shadow:0 3px #0a0d11;border-radius:3px}.btn.primary{background:linear-gradient(#766044,#403324);border-color:#d3ae70;color:#fff0c8}.btn.secondary{border-color:#526b6b;background:linear-gradient(#293c3c,#182829);color:#b5d6c6}.btn.ghost{background:#111922;border-color:#344657;color:#aeb9bd}.btn:active{transform:translateY(2px);box-shadow:0 1px #0a0d11}.btn:disabled{opacity:.4;cursor:default}.note{text-align:center;font-size:9px;color:#79858b;line-height:1.8;margin:15px 0}.section-title{font:9px var(--pixel);color:var(--gold);line-height:1.8;margin:0 0 12px}.story{font-size:13px;line-height:1.9;color:#d5d3c8;white-space:pre-line}.story em{color:var(--gold2);font-style:normal}.divider{height:1px;background:linear-gradient(90deg,transparent,#506071,transparent);margin:14px 0}.dice-row{display:flex;align-items:center;gap:14px;min-height:100px}.dice-wrap{width:88px;height:88px;flex:0 0 88px;display:grid;place-items:center;perspective:500px}.d20{width:76px;height:76px;transform-style:preserve-3d;filter:drop-shadow(0 0 12px #e8bd7255);transition:transform .3s}.d20.rolling{animation:rollDice 1.9s cubic-bezier(.18,.78,.22,1)}.dice-copy{flex:1}.dice-copy strong{display:block;color:var(--gold2);font:9px var(--pixel);line-height:1.8}.dice-copy span{display:block;font-size:10px;color:var(--muted);line-height:1.7;margin-top:4px}.roll-result{font:22px var(--pixel);color:var(--gold2);min-width:38px;text-align:center}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:#0c131b;border:1px solid #344352;padding:9px 7px;text-align:center}.stat b{display:block;color:var(--gold2);font:12px var(--pixel);margin-bottom:7px}.stat small{font-size:8px;color:var(--muted);letter-spacing:1px}.question-count{font-size:9px;color:var(--teal);letter-spacing:2px;margin-bottom:12px}.answer-list{display:grid;gap:9px;margin-top:17px}.answer{display:flex;gap:11px;text-align:left;width:100%;border:1px solid #40505e;background:#111b25;padding:13px;border-radius:3px;font-size:11px;line-height:1.7;color:#d8d7cd}.answer:active{border-color:var(--gold);background:#242a2c}.answer .letter{color:var(--gold);font:10px var(--pixel);padding-top:3px}.game-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}.pill{border:1px solid #3c5360;background:#101a23;padding:7px 9px;font-size:9px;color:#c3c8c0}.pill b{color:var(--gold2)}.bars{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.barbox{border:1px solid #354657;background:#0c141d;padding:9px}.barline{height:6px;background:#29343d;margin-top:7px}.barline i{display:block;height:100%;background:var(--red);width:100%;transition:width .3s}.barline.xp i{background:var(--teal)}.barlabel{display:flex;justify-content:space-between;font-size:9px;color:var(--muted)}.scene{height:150px;position:relative;overflow:hidden;border:1px solid #55616a;background:#15232b;image-rendering:pixelated;margin-bottom:14px}.scene canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.scene-tag{position:absolute;bottom:7px;left:8px;background:#090e12c9;padding:5px 7px;font:7px var(--pixel);color:#e7c98d;letter-spacing:1px}.event-kicker{font-size:8px;color:var(--teal);letter-spacing:2px;text-transform:uppercase;margin-bottom:9px}.choices{display:grid;gap:8px;margin-top:15px}.choice{border:1px solid #42515d;background:linear-gradient(110deg,#18232d,#111a22);padding:12px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;min-height:58px}.choice strong{font-size:11px;color:#e3dfd2}.choice small{display:block;color:#8f9da2;font-size:9px;margin-top:4px;line-height:1.5}.chance{font:8px var(--pixel);color:var(--teal);white-space:nowrap}.choice:active{border-color:var(--gold);background:#263039}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0}.tab{background:#101922;border:1px solid #354657;padding:10px 2px;font-size:8px;color:#aab5b7}.tab.active{border-color:var(--gold);color:var(--gold2);background:#272a27}.inventory-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #34414b;font-size:10px;line-height:1.6}.inventory-row:last-child{border:0}.inventory-row b{color:#e5d6b2}.smallbtn{border:1px solid #566c6c;background:#1c302c;color:#b9d7c8;padding:6px 9px;font-size:9px}.log{max-height:125px;overflow:auto;font-size:9px;line-height:1.8;color:#879398}.log p{margin:0 0 5px}.modal-back{position:fixed;inset:0;background:#05090de8;z-index:10;display:none;place-items:center;padding:20px}.modal-back.show{display:grid}.modal{width:min(100%,440px);max-height:80dvh;overflow:auto;background:#17222c;border:1px solid #88734e;padding:19px;box-shadow:0 20px 70px #000}.modal h2{font:10px var(--pixel);color:var(--gold2);line-height:2}.footer{text-align:center;color:#647078;font-size:8px;letter-spacing:2px;margin:20px 0 4px}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@keyframes float{50%{transform:translateY(-9px) rotate(4deg)}}@keyframes rollDice{0%{transform:rotateX(0) rotateY(0) scale(.85)}35%{transform:rotateX(520deg) rotateY(310deg) scale(1.13)}72%{transform:rotateX(960deg) rotateY(690deg) scale(.98)}100%{transform:rotateX(1080deg) rotateY(720deg) scale(1)}}@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.hero{height:300px}.game-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;align-items:start}.game-layout .frame{margin-top:0}.story-panel{min-height:280px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main class="shell">
-<header class="brand"><div class="brand-mark">Una aventura de rebotes</div><h1>HIDDEN<br>STALKERS</h1><p>DUNGEON PINBALL RPG</p></header>
-<section id="menu" class="screen active">
- <div class="menu-art" aria-label="Ilustración de una mesa de pinball fantástica">
-<svg class="menu-table-art" viewBox="0 0 420 300" role="img" aria-label="Mesa arcana de pinball con bumpers, bola y paletas">
-<defs>
- <linearGradient id="hsBoard" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263f5c"/><stop offset=".55" stop-color="#111d31"/><stop offset="1" stop-color="#090f1c"/></linearGradient>
- <radialGradient id="hsOrb" cx=".3" cy=".25" r=".8"><stop stop-color="#fff9df"/><stop offset=".35" stop-color="#f8d78e"/><stop offset=".75" stop-color="#c17a3d"/><stop offset="1" stop-color="#60341f"/></radialGradient>
- <linearGradient id="hsMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b4"/><stop offset=".48" stop-color="#d3a45a"/><stop offset="1" stop-color="#68462b"/></linearGradient>
- <filter id="hsGlow"><feGaussianBlur stdDeviation="7"/></filter>
-</defs>
-<path d="M96 16H324L369 266Q210 298 51 266Z" fill="url(#hsBoard)" stroke="#c69b5b" stroke-width="5"/>
-<path d="M109 29H311L348 251Q210 278 72 251Z" fill="none" stroke="#688ba3" stroke-width="2" opacity=".8"/>
-<path d="M123 45L160 223M297 45L260 223" fill="none" stroke="#54738b" stroke-width="8" stroke-linecap="round"/>
-<path d="M123 45L160 223M297 45L260 223" fill="none" stroke="#d6ad68" stroke-width="2"/>
-<circle cx="210" cy="117" r="47" fill="#edb85c" opacity=".18" filter="url(#hsGlow)"/>
-<circle cx="210" cy="117" r="35" fill="#142c3e" stroke="#80d6d0" stroke-width="4"/>
-<circle cx="210" cy="117" r="25" fill="none" stroke="#e9c47c" stroke-width="2" opacity=".8"/>
-<path d="M210 89L218 106L237 109L223 122L226 141L210 132L194 141L197 122L183 109L202 106Z" fill="#f5d58e"/>
-<g fill="#24465b" stroke="#f1cb7a" stroke-width="4">
- <circle cx="151" cy="74" r="18"/><circle cx="269" cy="74" r="18"/>
- <circle cx="140" cy="164" r="16"/><circle cx="280" cy="164" r="16"/>
- <circle cx="169" cy="207" r="13"/><circle cx="251" cy="207" r="13"/>
-</g>
-<g fill="#fff0c8" font-size="17" text-anchor="middle"><text x="151" y="80">✦</text><text x="269" y="80">✦</text><text x="140" y="170">✧</text><text x="280" y="170">✧</text></g>
-<path d="M137 235L192 253M283 235L228 253" stroke="#38271e" stroke-width="17" stroke-linecap="round"/>
-<path d="M137 235L192 253M283 235L228 253" stroke="url(#hsMetal)" stroke-width="11" stroke-linecap="round"/>
-<circle cx="137" cy="235" r="8" fill="#fff0bf"/><circle cx="283" cy="235" r="8" fill="#fff0bf"/>
-<path d="M307 52Q343 72 331 111" fill="none" stroke="#ffe6a1" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 10" opacity=".65"/>
-<circle cx="323" cy="43" r="24" fill="#f4c879" opacity=".2" filter="url(#hsGlow)"/>
-<circle cx="323" cy="43" r="12" fill="url(#hsOrb)" stroke="#fff4d1" stroke-width="2"/>
-<circle cx="319" cy="39" r="3" fill="#fff" opacity=".8"/>
-<path d="M210 8V25M210 275V292" stroke="#ffe0a0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-</svg>
+<div class="app">
+  <div class="topline"><span>Una aventura de dados</span><b>EDICIÓN I · D20</b></div>
+  <header class="brand"><div class="eyebrow">Las memorias son una moneda</div><h1>THE<br>UNREMEMBERED</h1><p>Una historia escrita por el azar</p></header>
+
+  <main>
+    <section id="menuScreen" class="screen active">
+      <div class="hero">
+        <div class="moon"></div><div class="mountains"></div><div class="ruin left"></div><div class="ruin right"></div><div class="ground"></div>
+        <div class="hero-dice"><svg viewBox="0 0 120 120" aria-label="Dado de veinte caras"><polygon points="60,5 108,40 91,99 29,99 12,40" fill="#b18b51" stroke="#f1d69c" stroke-width="3"/><path d="M60 5L60 60 12 40M60 60L108 40M60 60L91 99M60 60L29 99M12 40L29 99M108 40L91 99" fill="none" stroke="#f8e4b7" stroke-width="2"/><path d="M60 5L60 60 108 40 91 99 29 99 12 40Z" fill="#d7b574" opacity=".22"/><text x="60" y="70" fill="#fff4d4" text-anchor="middle" font-family="monospace" font-size="26" font-weight="bold">20</text><path d="M60 5L12 40 29 99 91 99 108 40Z" fill="none" stroke="#6e502e" stroke-width="2"/></svg></div>
+        <div class="hero-caption">EL DESTINO NO RECUERDA TU NOMBRE</div>
+      </div>
+      <div class="menu">
+        <button class="btn primary" id="newGameBtn">✦ &nbsp; NUEVA PARTIDA</button>
+        <button class="btn secondary" id="continueBtn">CONTINUAR</button>
+        <button class="btn ghost" id="optionsBtn">OPCIONES</button>
+        <button class="btn ghost" id="creditsBtn">CRÉDITOS</button>
+      </div>
+      <p class="note">Cada decisión tiene un precio.<br>Todo destino comienza con una tirada.</p>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="frame">
+        <div class="question-count" id="questionCount">PREGUNTA 01 / 08</div>
+        <h2 class="section-title">¿QUÉ HAY EN TU INTERIOR?</h2>
+        <p class="story" id="questionText"></p>
+        <div class="answer-list" id="answerList"></div>
+      </div>
+      <div class="note">No existen respuestas correctas. Solo consecuencias.</div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-head">
+        <div class="pill">ETAPA <b id="stageLabel">01</b> · <span id="regionLabel">EL UMBRAL</span></div>
+        <div class="pill">NIVEL <b id="levelLabel">1</b> · <b id="coinLabel">0</b> ◈</div>
+      </div>
+      <div class="bars">
+        <div class="barbox"><div class="barlabel"><span>VIDA</span><b id="hpLabel">24 / 24</b></div><div class="barline"><i id="hpBar"></i></div></div>
+        <div class="barbox"><div class="barlabel"><span>EXPERIENCIA</span><b id="xpLabel">0 / 30</b></div><div class="barline xp"><i id="xpBar"></i></div></div>
+      </div>
+      <div class="scene"><canvas id="sceneCanvas" width="320" height="150"></canvas><div class="scene-tag" id="sceneTag">BOSQUE SIN RECUERDOS</div></div>
+      <div class="game-layout">
+        <div class="frame story-panel">
+          <div class="event-kicker" id="eventKicker">PRÓLOGO · DESPERTAR</div>
+          <h2 class="section-title" id="eventTitle">Donde despierta el olvido</h2>
+          <p class="story" id="storyText"></p>
+          <div class="divider"></div>
+          <div class="dice-row">
+            <div class="dice-wrap"><svg class="d20" id="rollDice" viewBox="0 0 100 100"><polygon points="50,4 91,34 77,85 23,85 9,34" fill="#9b7949" stroke="#f0d69c" stroke-width="3"/><path d="M50 4V50L9 34M50 50L91 34M50 50L77 85M50 50L23 85" fill="none" stroke="#f7e5bd" stroke-width="2"/><text x="50" y="60" text-anchor="middle" fill="#fff0cc" font-size="23" font-family="monospace" font-weight="bold" id="diceFace">20</text></svg></div>
+            <div class="dice-copy"><strong id="diceHeading">EL DADO ESPERA</strong><span id="diceSub">El azar decidirá qué hay más allá.</span></div>
+            <div class="roll-result" id="rollResult">—</div>
+          </div>
+          <div id="actionHint" class="note" style="text-align:left;margin:5px 0 0">Tus decisiones cambiarán la historia.</div>
+        </div>
+        <div>
+          <div class="frame">
+            <h2 class="section-title">TUS ATRIBUTOS</h2>
+            <div class="stats-grid" id="statsGrid"></div>
+          </div>
+          <div class="frame">
+            <h2 class="section-title">REGISTRO DEL VIAJE</h2>
+            <div class="log" id="storyLog"><p>El viaje comienza...</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="frame">
+        <div class="rowline" style="display:flex;justify-content:space-between;align-items:center"><h2 class="section-title" style="margin:0">¿QUÉ HARÁS?</h2><span id="timeLabel" class="pill">06:13</span></div>
+        <div class="choices" id="choices"></div>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="character">PERSONAJE</button><button class="tab" data-tab="inventory">MOCHILA</button><button class="tab" data-tab="equipment">EQUIPO</button><button class="tab" data-tab="map">VIAJE</button>
+      </div>
+      <div class="frame" id="tabPanel"><div id="tabContent"></div></div>
+      <div class="menu" style="grid-template-columns:1fr 1fr"><button class="btn ghost" id="saveBtn">GUARDAR</button><button class="btn ghost" id="menuReturnBtn">MENÚ</button></div>
+    </section>
+
+    <section id="optionsScreen" class="screen">
+      <div class="frame"><h2 class="section-title">OPCIONES</h2><p class="story">La aventura se adapta a tu ritmo.</p>
+        <div class="inventory-row"><span>Velocidad de animación</span><select id="speedSelect" style="background:#0c141d;color:#e8e2d3;border:1px solid #526071;padding:7px"><option value="1">Normal</option><option value="1.4">Lenta</option><option value=".7">Rápida</option></select></div>
+        <div class="inventory-row"><span>Reducir movimiento</span><input type="checkbox" id="motionToggle"></div>
+        <button class="btn primary" id="optionsBack" style="margin-top:15px">VOLVER</button>
+      </div>
+    </section>
+    <section id="creditsScreen" class="screen"><div class="frame"><h2 class="section-title">CRÉDITOS</h2><p class="story">THE UNREMEMBERED<br><br>Una aventura narrativa roguelike construida alrededor del D20.<br><br>Diseño: una historia que cambia con cada decisión.<br>Sistema: atributos, probabilidades y consecuencias.<br><br>El mundo no sabe quién eres.<br>Pronto tú tampoco.</p><button class="btn primary" id="creditsBack">VOLVER</button></div></section>
+  </main>
+  <div class="footer">THE UNREMEMBERED · EL AZAR ES TU ÚNICO TESTIGO</div>
 </div>
- <div class="panel"><div class="brand-mark">Crónica del abismo · Temporada I</div><h2>La mazmorra despierta</h2><p class="muted">Cinco cámaras. Cinco guardianes. Una bola de acero contra la oscuridad. Rompe los sellos, conquista cada mesa y forja una build de reliquias que cambie tu destino. La mazmorra no perdona.</p><div class="menu-stats"><div class="menu-stat"><b id="menuBest">0</b><small>Récord</small></div><div class="menu-stat"><b id="menuGold">0</b><small>Oro</small></div><div class="menu-stat"><b id="menuRuns">0</b><small>Incursiones</small></div></div><div class="menu-actions"><button class="btn" id="playBtn">▶ Iniciar expedición</button><button class="btn secondary" id="continueBtn">↻ Continuar partida</button><button class="btn secondary" id="upgradeMenuBtn">✧ Forja de reliquias</button><button class="btn ghost" id="optionsBtn">⚙ Opciones</button></div><p class="menu-note" id="saveNote">Tu progreso se guarda en este dispositivo.</p></div>
-</section>
-<section id="game" class="screen">
- <div class="row"><button class="btn ghost" id="backBtn" style="padding:8px 12px;min-height:38px">← Menú</button><span class="brand-mark">Expedición <b id="runNumber">1</b></span><button class="btn ghost" id="pauseBtn" style="padding:8px 12px;min-height:38px">Ⅱ Pausa</button></div>
- <div class="hud">
-  <div class="hud-cell"><b id="score">0</b><small>Puntos</small></div><div class="hud-cell"><b id="lives">3</b><small>Vidas</small></div><div class="hud-cell"><b id="level">R1 / 5</b><small>Sala</small></div><div class="hud-cell"><b id="gold">0</b><small>Oro</small></div>
- </div>
- <div class="panel run-panel"><div class="questline"><span id="roomTitle">CRIPTA DE LOS ECOS</span><b id="questCount">0 / 3 SELLOS</b></div><div class="progress"><i id="questBar"></i></div><div class="questline"><span id="bossText">GUARDIÁN SELLADO</span><b id="bossHpLabel">-- PV</b></div><div class="boss-health"><i id="bossBar"></i></div><div class="questline"><span id="xpText">0 XP · NV 1</span><span id="comboCount">COMBO ×0</span></div><div class="relic-strip" id="relicStrip"><span class="relic-chip">SIN RELIQUIAS</span></div></div>
- <div class="table-wrap"><div class="table-inner"><canvas id="table" width="420" height="740" aria-label="Mesa de pinball interactiva"></canvas></div></div>
- <div class="table-controls"><button class="control" id="leftFlipper" aria-label="Paleta izquierda">◀ PALETA</button><button class="control nudge" id="nudgeBtn" aria-label="Sacudir mesa">NUDGE · 2</button><button class="control launch" id="launchBtn">LANZAR<br>●</button><button class="control" id="rightFlipper" aria-label="Paleta derecha">PALETA ▶</button></div>
- <p class="hint">Mantén las paletas. Usa NUDGE para desviar la bola cuando esté en peligro. Teclas: ← → / A D · N / ↑ para sacudir · ESPACIO para lanzar.</p>
-</section>
-<section id="upgrades" class="screen"><div class="row"><button class="btn ghost" id="upgradeBack" style="width:auto">← Volver</button><span class="brand-mark">La forja</span></div><div class="panel"><h2>Reliquias del aventurero</h2><p class="muted">Gasta el oro de tus expediciones en mejoras permanentes. Cada reliquia cambia cómo se juega.</p><div class="questline"><span>Oro disponible</span><b id="forgeGold">0</b></div><div class="upgrade-grid" id="upgradeList"></div></div></section>
-<section id="options" class="screen"><div class="row"><button class="btn ghost" id="optionsBack" style="width:auto">← Volver</button><span class="brand-mark">Ajustes</span></div><div class="panel"><h2>Opciones</h2><div class="setting"><label for="soundToggle">Efectos de sonido</label><small>Sonidos arcade al golpear bumpers y objetivos.</small><input id="soundToggle" type="checkbox" checked></div><div class="setting"><label for="vibrationToggle">Vibración</label><small>Respuesta háptica al impactar (si el dispositivo lo permite).</small><input id="vibrationToggle" type="checkbox" checked></div><div class="setting"><label for="motionToggle">Reducir movimiento</label><small>Desactiva destellos y efectos decorativos.</small><input id="motionToggle" type="checkbox"></div><button class="btn secondary" id="resetSaveBtn" style="width:100%;margin-top:15px">Borrar progreso local</button></div></section>
-<div class="footer">HIDDEN STALKERS · EL DESTINO REBOTA</div><div class="version">ARCADE BUILD 1.2 · CONTACTOS Y CONTROLES REFINADOS</div>
-</main>
-<div class="modal" id="modal"><div class="modal-card"><div class="brand-mark" id="modalKicker">EXPEDICIÓN</div><h2 id="modalTitle">Pausa</h2><p id="modalText" class="muted">La mesa espera.</p><div id="modalActions" class="menu-actions"></div></div></div>
-<div class="toast" id="toast"></div>
+<div class="modal-back" id="modalBack"><div class="modal"><h2 id="modalTitle">MENSAJE</h2><div id="modalBody" class="story"></div><div id="modalActions" class="menu" style="margin-top:16px"></div></div></div>
 <script>
-(function(){
 'use strict';
-var $=function(id){return document.getElementById(id)};
-var canvas=$('table'),ctx=canvas.getContext('2d');
-var STORE='hs-pinball-rpg-v1',OPT='hs-pinball-options-v1';
-var saved=readSave(),opts=readOptions();
-var game=null,raf=0,last=0,pressed={left:false,right:false},audio=null;
-var W=420,H=740,DPR=Math.min(window.devicePixelRatio||1,2);canvas.width=W*DPR;canvas.height=H*DPR;ctx.scale(DPR,DPR);
-var bumpers=[{x:112,y:190,r:35,id:0,hits:0},{x:308,y:190,r:35,id:1,hits:0},{x:210,y:285,r:42,id:2,hits:0},{x:115,y:390,r:29,id:3,hits:0},{x:305,y:390,r:29,id:4,hits:0},{x:135,y:485,r:25,id:5,hits:0},{x:285,y:485,r:25,id:6,hits:0},{x:210,y:535,r:24,id:7,hits:0}];
-var targets=[{x:82,y:115,w:54,h:15,hit:false},{x:183,y:92,w:54,h:15,hit:false},{x:284,y:115,w:54,h:15,hit:false}];
-var upgrades=[
- {id:'life',name:'Corazón de gólem',desc:'+1 vida al comenzar cada expedición.',cost:45,max:3},
- {id:'magnet',name:'Núcleo magnético',desc:'Atrae suavemente la bola hacia los portales.',cost:60,max:3},
- {id:'xp',name:'Sello del erudito',desc:'Ganas un 20% más de experiencia por nivel.',cost:55,max:4},
- {id:'gold',name:'Bolsa del saqueador',desc:'Los impactos entregan más oro.',cost:50,max:4},
- {id:'wide',name:'Paletas reforzadas',desc:'Paletas un poco más largas y fáciles de dominar.',cost:70,max:2},
- {id:'shield',name:'Amuleto de retorno',desc:'Una vez por expedición evita perder una vida.',cost:90,max:2}
+const $=id=>document.getElementById(id);
+const ATTRS=[['FUE','Fuerza'],['DES','Destreza'],['VIT','Vitalidad'],['INT','Inteligencia'],['SAB','Sabiduría'],['CAR','Carisma']];
+const QUESTIONS=[
+ {q:'Despiertas en una habitación en ruinas. Una puerta está abierta y, detrás de ti, algo raspa la piedra. ¿Qué haces?',a:[['Me planto y espero a descubrir qué se acerca.','FUE','VIT'],['Busco una salida antes de que me encuentren.','DES','SAB'],['Examino las marcas de la pared.','INT','SAB'],['Llamo a quien sea que esté ahí.','CAR','VIT']]},
+ {q:'Una figura encapuchada te ofrece comida, pero no quiere mostrar su rostro. ¿Cómo reaccionas?',a:[['Acepto. El hambre es más peligrosa que la duda.','VIT','CAR'],['Observo sus manos y sus movimientos.','SAB','DES'],['Le hago preguntas hasta encontrar una contradicción.','INT','CAR'],['Rechazo la oferta y sigo mi camino.','FUE','SAB']]},
+ {q:'Un puente estrecho cruza un abismo. La madera cruje bajo el viento.',a:[['Cruzo deprisa, sin mirar abajo.','DES','FUE'],['Busco una forma de asegurar las tablas.','INT','SAB'],['Avanzo despacio, probando cada paso.','SAB','VIT'],['Intento convencer a alguien de que cruce primero.','CAR','INT']]},
+ {q:'Un desconocido te acusa de haber robado algo que no recuerdas.',a:[['Le exijo que se aparte.','FUE','CAR'],['Intento reconstruir lo ocurrido.','INT','SAB'],['Me disculpo y busco reparar el daño.','CAR','VIT'],['Me marcho antes de que la situación empeore.','DES','SAB']]},
+ {q:'Encuentras un libro escrito en una lengua que parece moverse sobre la página.',a:[['Intento descifrarlo.','INT','SAB'],['Lo guardo. Podría valer algo.','CAR','DES'],['Lo cierro. Hay cosas que no deben leerse.','SAB','VIT'],['Arranco una página para estudiarla después.','DES','INT']]},
+ {q:'En mitad de la noche escuchas un grito desde el bosque.',a:[['Corro hacia el sonido.','FUE','VIT'],['Me acerco sin hacer ruido.','DES','SAB'],['Busco primero un lugar elevado para observar.','SAB','INT'],['Pido ayuda a quien pueda escucharme.','CAR','VIT']]},
+ {q:'Un mercader te ofrece un trato injusto. Dice que no habrá otra oportunidad.',a:[['Negocio hasta conseguir algo mejor.','CAR','INT'],['Acepto si el objeto puede servirme ahora.','SAB','DES'],['Me niego. No cedo ante amenazas.','FUE','VIT'],['Busco una forma de comprobar su mercancía.','INT','SAB']]},
+ {q:'Al final del camino hay una puerta con seis símbolos. Solo uno parece familiar, aunque no sabes por qué.',a:[['La abro por la fuerza.','FUE','VIT'],['Estudio los símbolos.','INT','SAB'],['Escucho detrás de la puerta.','SAB','DES'],['Llamo con cortesía.','CAR','SAB']]}
 ];
-function readSave(){var base={gold:0,best:0,runs:0,upgrades:{},activeRun:null};try{var raw=JSON.parse(localStorage.getItem(STORE)||'null');if(!raw||typeof raw!=='object')return base;var u=raw.upgrades&&typeof raw.upgrades==='object'?raw.upgrades:{};base.gold=Math.max(0,Number(raw.gold)||0);base.best=Math.max(0,Number(raw.best)||0);base.runs=Math.max(0,Number(raw.runs)||0);['life','magnet','xp','gold','wide','shield'].forEach(function(k){base.upgrades[k]=Math.max(0,Math.min(4,Number(u[k])||0))});base.activeRun=raw.activeRun&&raw.activeRun.game?raw.activeRun:null;return base}catch(e){return base}}
-function readOptions(){try{return Object.assign({sound:true,vibration:true,motion:false},JSON.parse(localStorage.getItem(OPT)||'{}'))}catch(e){return {sound:true,vibration:true,motion:false}}}
-function persist(){try{localStorage.setItem(STORE,JSON.stringify(saved));return true}catch(e){toast('No se pudo guardar el progreso en este dispositivo.');return false}}
-function persistRun(){if(!game||game.over)return;try{saved.activeRun={game:JSON.parse(JSON.stringify(game)),bumpers:bumpers.map(function(b){return b.hits}),targets:targets.map(function(t){return t.hit})};persist()}catch(e){toast('No se pudo guardar la partida.')}}
-function resumeRun(){var a=saved.activeRun;if(!a||!a.game)return;game=a.game;game.paused=false;game.relics=game.relics||{};game.particles=game.particles||[];game.bossMaxHp=game.bossMaxHp||game.bossHp||7;game.nudgeCharges=typeof game.nudgeCharges==='number'?game.nudgeCharges:2;game.nudgeCooldown=0;if(game.ball){game.ball.trail=game.ball.trail||[];game.ball.segmentLocks=game.ball.segmentLocks||{};game.ball.r=game.ball.r||9}if(!game.room){game.room=1;game.maxRooms=5;setupRoom()}if(!game.roomModifier)setupRoom();applyRoomLayout();bumpers.forEach(function(b,i){b.hits=a.bumpers&&a.bumpers[i]||0});targets.forEach(function(t,i){t.hit=!!(a.targets&&a.targets[i])});show('game');$('runNumber').textContent='EXPEDICIÓN '+game.run+' · SALA '+game.room;updateHud();$('launchBtn').disabled=!!(game.ball&&game.ball.active);draw();if(game.rewardPending)offerRewards();else beginLoop();toast('Expedición recuperada.')}
-function persistOptions(){localStorage.setItem(OPT,JSON.stringify(opts))}
-function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('active',s.id===id)});if(id==='upgrades')renderUpgrades()}
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(function(){$('toast').classList.remove('show')},1700)}
-function vibrate(n){if(opts.vibration&&navigator.vibrate)navigator.vibrate(n||12)}
-function beep(freq,dur,type){if(!opts.sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();var o=audio.createOscillator(),g=audio.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.setValueAtTime(.055,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch(e){}}
-function newRun(){if(raf)cancelAnimationFrame(raf);raf=0;saved.runs++;delete saved.activeRun;persist();game={score:0,xp:0,level:1,room:1,maxRooms:5,lives:3+(saved.upgrades.life||0),gold:0,portals:0,bossHp:6,bossAwake:false,ball:null,balls:0,launched:false,over:false,paused:false,shieldUsed:false,combo:0,comboTimer:0,particles:[],flash:0,run:saved.runs,saveClock:0,relics:{},roomModifier:null,roomName:'Cripta de los Ecos',bossDefeated:false,runWon:false};setupRoom();show('game');$('runNumber').textContent='EXPEDICIÓN '+game.run+' · SALA '+game.room;spawnBall();updateHud();draw();beginLoop();toast('Nueva incursión roguelike. ¡Lanza la bola!')}
-function applyRoomLayout(){var layouts=[{b:[[112,190],[308,190],[210,285],[115,390],[305,390],[135,485],[285,485],[210,535]],t:[[82,115],[183,92],[284,115]]},{b:[[90,190],[330,190],[210,280],[90,410],[330,410],[125,485],[295,485],[210,535]],t:[[80,112],[210,88],[340,112]]},{b:[[135,180],[285,180],[210,300],[80,405],[340,405],[125,475],[295,475],[210,535]],t:[[110,105],[210,145],[310,105]]},{b:[[105,205],[315,205],[210,315],[105,415],[315,415],[140,485],[280,485],[210,535]],t:[[75,120],[210,82],[345,120]]},{b:[[90,175],[330,175],[210,285],[130,410],[290,410],[130,475],[290,475],[210,535]],t:[[85,105],[210,130],[335,105]]}];var layout=layouts[Math.min(game.room-1,4)];bumpers.forEach(function(b,i){b.x=layout.b[i][0];b.y=layout.b[i][1]});targets.forEach(function(t,i){t.x=layout.t[i][0];t.y=layout.t[i][1]});}
-function setupRoom(){var names=['Cripta de los Ecos','Forja Carmesí','Jardín de Espinas','Observatorio Roto','Trono del Devorador'];var bosses=['El Guardián Hueco','La Forjadora Carmesí','La Reina de Espinas','El Astrónomo Ciego','El Devorador'];var mods=[{name:'Gravedad lunar',gravity:.17},{name:'Bumpers voraces',bounce:1.5},{name:'Lluvia de oro',gold:3},{name:'Vórtice arcano',magnet:2.1},{name:'Sala inestable',gravity:.31},{name:'Viento espectral',wind:1.25},{name:'Sangre de dragón',score:1.25},{name:'Suelo resbaladizo',friction:.9997},{name:'Núcleo resonante',boss:1},{name:'Marea de monedas',gold:5}];game.roomName=names[Math.min(game.room-1,names.length-1)];game.bossName=bosses[Math.min(game.room-1,bosses.length-1)];var prev=game.roomModifier&&game.roomModifier.name,choices=mods.filter(function(m){return m.name!==prev});game.roomModifier=choices[Math.floor(Math.random()*choices.length)];game.portals=0;game.bossAwake=false;game.bossMaxHp=5+game.room*2;game.bossHp=game.bossMaxHp;game.bossDefeated=false;bumpers.forEach(function(b){b.hits=0});targets.forEach(function(t){t.hit=false});if($('questText'))$('questText').textContent='SALA '+game.room+': '+game.roomName+' · '+game.roomModifier.name;toast('Mutación: '+game.roomModifier.name)}
-function spawnBall(){game.ball={x:378,y:635,vx:0,vy:0,r:9,active:false,launching:false,laneExit:false,trail:[],segmentLocks:{}};game.nudgeCharges=2;game.nudgeCooldown=0;game.launched=false;$('launchBtn').disabled=false;updateHud();persistRun()}
-function launch(){if(!game||game.over||game.paused||!game.ball||game.ball.active)return;game.ball.active=true;game.ball.launching=true;game.ball.vx=0;game.ball.vy=-20.5;game.launched=true;$('launchBtn').disabled=true;beep(220,.15,'triangle');vibrate(18);updateHud();if(!raf)beginLoop();persistRun()}
-function nudge(){if(!game||game.over||game.paused||!game.ball||!game.ball.active||game.nudgeCharges<=0||game.nudgeCooldown>0)return;var b=game.ball,side=b.x<210?-1:b.x>210?1:(Math.random()<.5?-1:1);b.vx+=side*4.8;b.vy-=3.8;game.nudgeCharges--;game.nudgeCooldown=1.1;game.flash=.1;beep(180,.1,'triangle');vibrate(22);updateHud();persistRun()}
-function updateHud(){if(!game)return;$('score').textContent=game.score.toLocaleString('es-CL');$('lives').textContent=game.lives;$('level').textContent='R'+game.room+' / '+game.maxRooms;$('gold').textContent=game.gold;$('questCount').textContent=game.portals+' / 3 SELLOS';$('questBar').style.width=(game.portals/3*100)+'%';$('roomTitle').textContent=(game.roomName||'MAZMORRA').toUpperCase();$('bossText').textContent=game.bossAwake?(game.bossName||'GUARDIÁN'):'GUARDIÁN SELLADO';$('bossHpLabel').textContent=game.bossAwake?game.bossHp+' PV':'-- PV';$('bossBar').style.width=(game.bossAwake?Math.max(0,game.bossHp/(game.bossMaxHp||1)*100):100)+'%';$('xpText').textContent=game.xp+' XP · NV '+game.level;$('comboCount').textContent='COMBO ×'+game.combo;$('nudgeBtn').textContent='NUDGE · '+(game.nudgeCharges||0);$('nudgeBtn').disabled=!game.ball||!game.ball.active||game.nudgeCharges<=0||game.nudgeCooldown>0;var box=$('relicStrip');box.innerHTML='';var names={bumper:'REBOTE',boss:'MATADOR',xp:'ERUDITO',gold:'SAQUEO',life:'CORAZÓN',magnet:'IMÁN',wide:'PALETAS',combo:'CADENA',score:'LENTE',shield:'AMPARO'};var keys=Object.keys(game.relics||{}).filter(function(k){return game.relics[k]>0&&names[k]});if(!keys.length){var e=document.createElement('span');e.className='relic-chip';e.textContent='SIN RELIQUIAS';box.appendChild(e)}else keys.forEach(function(k){var c=document.createElement('span');c.className='relic-chip';c.textContent=names[k]+' ×'+game.relics[k];box.appendChild(c)})}
-function addScore(n,x,y){var mult=1+(game.combo>2?Math.min(3,Math.floor(game.combo/3)):0)+(game.relics.combo||0)*.15;n=Math.round(n*mult*(1+(game.relics.score||0)*.2)*(game.roomModifier.score||1));game.score+=n;game.xp+=Math.max(1,Math.round(n/30*(1+(saved.upgrades.xp||0)*.2+(game.relics.xp||0)*.25)));game.gold+=Math.max(1,Math.round(n/100*(1+(saved.upgrades.gold||0)*.25+(game.relics.gold||0)*.35)+(game.roomModifier.gold||0)));game.combo++;game.comboTimer=2.5;game.particles.push({x:x,y:y,text:'+'+n,life:1,vy:-.7});while(game.xp>=game.level*120){game.xp-=game.level*120;game.level++;game.lives=Math.min(8,game.lives+1);toast('¡Nivel '+game.level+'! +1 vida');beep(680,.24,'sine')}updateHud();persistRun()}
-function hitBumper(b){if(!game||!game.ball||game.over||game.rewardPending)return;b.hits++;addScore(100+game.level*15+(game.relics.bumper||0)*45,b.x,b.y);game.ball.vx+=(game.ball.x-b.x)*.09;game.ball.vy=-Math.abs(game.ball.vy)-7-(game.roomModifier.bounce||0)-(game.relics.bumper||0)*.5;game.ball.vx*=1.12;game.flash=.18;game.particles.push({x:b.x,y:b.y,text:'✦',life:.45,vy:-.5});beep(360+b.id*75,.11,'square');vibrate(9);if(b.id<3&&b.hits===1){game.portals=Math.min(3,game.portals+1);toast('¡Sello del portal activado!');if(game.portals===3){game.bossAwake=true;toast('¡'+game.bossName+' ha despertado!');beep(110,.5,'sawtooth')}}if(game.bossAwake&&b.id===2){game.bossHp-=1+(game.relics.boss||0)+(game.roomModifier.boss||0);game.score+=250;updateHud();if(game.bossHp<=0){winBoss();return}}updateHud();persistRun()}
-function hitTarget(t){if(!game||!game.ball||game.over||game.rewardPending||t.hit)return;t.hit=true;if(game.portals<3)game.portals++;addScore(250,t.x,t.y);beep(540,.16,'triangle');if(game.portals>=3&&!game.bossAwake){game.bossAwake=true;toast('¡Los sellos abren la cámara del guardián!')}if(game.bossAwake){game.bossHp-=1+(game.relics.boss||0)+(game.roomModifier.boss||0);if(game.bossHp<=0){winBoss();return}}updateHud();persistRun()}
-function winBoss(){if(game.over||game.rewardPending)return;game.bossHp=0;game.score+=2500+game.room*500;game.gold+=25+game.room*5;game.xp+=80+game.room*20;game.bossAwake=false;game.bossDefeated=true;game.rewardPending=true;game.ball=null;game.particles.push({x:210,y:265,text:'GUARDIÁN DERROTADO',life:2,vy:-.35});beep(880,.5,'sawtooth');vibrate([40,30,80]);updateHud();persistRun();if(game.room>=game.maxRooms){game.runWon=true;endRun();return}offerRewards()}
-var runRelics=[{id:'bumper',name:'Núcleo de rebote',desc:'Bumpers más potentes y +45 puntos por impacto.'},{id:'boss',name:'Filo matademonios',desc:'Cada impacto contra el jefe inflige +1 daño.'},{id:'xp',name:'Tomo de experiencia',desc:'Ganas 25% más experiencia.'},{id:'gold',name:'Moneda maldita',desc:'Ganas 35% más oro por impacto.'},{id:'life',name:'Corazón extra',desc:'Recuperas 1 vida inmediatamente.'},{id:'magnet',name:'Imán de bolsillo',desc:'Aumenta la atracción hacia el centro.'},{id:'wide',name:'Paletas titánicas',desc:'Paletas más largas durante el resto de la incursión.'},{id:'combo',name:'Cadena voraz',desc:'Los combos aumentan más la puntuación.'},{id:'score',name:'Lente multiplicadora',desc:'Todos los puntos valen 20% más.'},{id:'shield',name:'Último aliento',desc:'Ganas una protección contra la próxima bola perdida.'}];
-function offerRewards(){var choices=game.rewardChoices&&game.rewardChoices.length?game.rewardChoices.map(function(id){return runRelics.find(function(r){return r.id===id})}).filter(Boolean):[];if(!choices.length){var pool=runRelics.slice().sort(function(){return Math.random()-.5});choices=pool.slice(0,3);game.rewardChoices=choices.map(function(r){return r.id});persistRun()}modal('BOTÍN DE JEFE · SALA '+game.room,'Elige una reliquia','Tu siguiente mesa será más peligrosa. Escoge UNA mejora.',choices.map(function(r){return [r.name+' · '+r.desc,function(){game.relics[r.id]=(game.relics[r.id]||0)+1;if(r.id==='life')game.lives=Math.min(8,game.lives+1);if(r.id==='shield')game.relics.shieldCharges=(game.relics.shieldCharges||0)+1;game.rewardPending=false;game.rewardChoices=[];closeModal();nextRoom()}]}))}
-function nextRoom(){game.room++;setupRoom();spawnBall();$('runNumber').textContent='EXPEDICIÓN '+game.run+' · SALA '+game.room;updateHud();draw();persistRun();beginLoop();toast('Sala '+game.room+' · '+game.roomModifier.name)}
-function loseBall(){if(!game||game.over||!game.ball||game.rewardPending)return;if(((saved.upgrades.shield||0)>0&&!game.shieldUsed)||(game.relics.shieldCharges||0)>0){game.shieldUsed=true;if(game.relics.shieldCharges>0)game.relics.shieldCharges--;toast('El amuleto te salvó. ¡Una oportunidad más!');spawnBall();vibrate(30);persistRun();return}game.lives--;game.combo=0;game.comboTimer=0;beep(95,.35,'sawtooth');vibrate(45);if(game.lives<=0)endRun();else{spawnBall();updateHud();persistRun();toast('Bola perdida. Te quedan '+game.lives+' vidas.')}}
-function endRun(){game.over=true;delete saved.activeRun;game.ball=null;saved.gold+=game.gold;saved.best=Math.max(saved.best,game.score);persist();updateHud();modal('EXPEDICIÓN FINALIZADA',game.runWon?'¡HAS CONQUISTADO LA MAZMORRA!':'La mazmorra te ha vencido.','Has llegado a la sala '+game.room+' / '+game.maxRooms+'. Puntuación: '+game.score.toLocaleString('es-CL')+' · Oro conseguido: '+game.gold+' · Nivel alcanzado: '+game.level,[['Volver a jugar',function(){closeModal();newRun()}],['Forja de reliquias',function(){closeModal();show('upgrades')}],['Menú principal',function(){closeModal();show('menu');refreshMenu()}]])}
-function modal(k,t,d,actions){$('modalKicker').textContent=k;$('modalTitle').textContent=t;$('modalText').textContent=d;var box=$('modalActions');box.innerHTML='';actions.forEach(function(a){var b=document.createElement('button');b.className='btn'+(box.children.length?' secondary':'');b.textContent=a[0];b.onclick=a[1];box.appendChild(b)});$('modal').classList.add('show')}
-function closeModal(){$('modal').classList.remove('show')}
-function pause(){if(!game||game.over)return;if(!game.paused){game.paused=true;persistRun();if(raf)cancelAnimationFrame(raf);raf=0;modal('PAUSA','La bola espera.','Tu expedición está pausada.',[['Continuar',function(){closeModal();game.paused=false;beginLoop()}],['Abandonar expedición',function(){closeModal();game.over=true;delete saved.activeRun;persist();show('menu');refreshMenu()}]])}}
-function circleHit(ball,b){var dx=ball.x-b.x,dy=ball.y-b.y,d=Math.hypot(dx,dy),min=ball.r+b.r;if(d<min){var nx=dx/(d||1),ny=dy/(d||1),dot=ball.vx*nx+ball.vy*ny;if(dot<0){ball.vx-=2*dot*nx;ball.vy-=2*dot*ny}ball.x=b.x+nx*(min+1);ball.y=b.y+ny*(min+1);hitBumper(b)}}
-function segmentHit(ball,a,b,boost,key){
- var dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy;
- var t=Math.max(0,Math.min(1,((ball.x-a.x)*dx+(ball.y-a.y)*dy)/(l2||1)));
- var px=a.x+t*dx,py=a.y+t*dy,nx=ball.x-px,ny=ball.y-py,d=Math.hypot(nx,ny),min=ball.r+2;
- var locks=ball.segmentLocks||(ball.segmentLocks={});
- if(key&&d>=min+4)delete locks[key];
- if(d>=min)return false;
- if(d<.0001){var speed=Math.hypot(ball.vx,ball.vy);if(speed>.0001){nx=-ball.vy/speed;ny=ball.vx/speed}else{nx=0;ny=-1}}
- else{nx/=d;ny/=d}
- // Keep a persistent overlap from reflecting the ball repeatedly on later substeps.
- if(key&&locks[key]){ball.x=px+nx*(min+1);ball.y=py+ny*(min+1);return true}
- var dot=ball.vx*nx+ball.vy*ny;
- if(dot<0){ball.vx-=1.82*dot*nx;ball.vy-=1.82*dot*ny}
- // A held flipper delivers one deliberate kick per contact, not once per physics substep.
- if(boost&&key){ball.vx+=boost.x;ball.vy+=boost.y;locks[key]=true}
- ball.x=px+nx*(min+1);ball.y=py+ny*(min+1);
- return true;
+const EVENTS={
+ bad:[{title:'El sendero se cierra',tag:'MALA FORTUNA',text:'El suelo cede bajo tus pies. Piedras y raíces se desprenden mientras buscas dónde afirmarte.',choices:[['Aferrarte a una raíz','DES',13],['Resistir el derrumbe','FUE',14]]},{title:'Huellas recientes',tag:'ALGO TE SIGUE',text:'Encuentras huellas frescas en el barro. Son demasiado grandes para pertenecer a una persona. Un crujido responde desde los árboles.',choices:[['Ocultarte entre las rocas','DES',12],['Prepararte para luchar','FUE',13]]}],
+ complication:[{title:'Un ruido en la niebla',tag:'PRESAGIO',text:'Una silueta cruza el camino y desaparece. No sabes si te ha visto. El aire huele a hierro mojado.',choices:[['Seguir el rastro','SAB',11],['Cambiar de ruta','DES',12]]},{title:'El viajero silencioso',tag:'ENCUENTRO',text:'Un viajero camina a tu lado durante varios minutos. No habla, pero deja caer una pequeña bolsa.',choices:[['Examinar la bolsa','INT',11],['Llamar al viajero','CAR',12]]}],
+ neutral:[{title:'Un claro entre los árboles',tag:'CALMA INQUIETANTE',text:'El bosque se abre en un claro. La luz cae sobre piedras antiguas dispuestas en círculo. Por un momento, todo permanece quieto.',choices:[['Examinar las piedras','INT',11],['Descansar unos minutos','VIT',10]]},{title:'Una señal olvidada',tag:'DESCUBRIMIENTO',text:'Un símbolo está tallado en un tronco. No recuerdas haberlo visto antes, pero algo en él te resulta dolorosamente familiar.',choices:[['Intentar recordarlo','SAB',12],['Copiar el símbolo','INT',10]]}],
+ good:[{title:'Un regalo del camino',tag:'BUENA FORTUNA',text:'Entre las raíces descubres un pequeño cofre cubierto de musgo. La cerradura está oxidada y parece a punto de ceder.',choices:[['Abrir con cuidado','DES',10],['Forzar la cerradura','FUE',12]]},{title:'Un refugio inesperado',tag:'RESPIRO',text:'Encuentras una cabaña abandonada. Dentro hay leña seca, vendas limpias y una pequeña despensa.',choices:[['Buscar suministros','SAB',10],['Revisar los rincones','INT',12]]}],
+ rare:[{title:'La moneda imposible',tag:'SUCESO EXTRAORDINARIO',text:'Una moneda cae del cielo y se queda de canto sobre una piedra. En ambas caras aparece el mismo rostro: el tuyo, aunque no lo reconoces.',choices:[['Tomar la moneda','CAR',13],['Estudiar el extraño metal','INT',13]]}]
+};
+const state={screen:'menuScreen',stage:0,region:'EL UMBRAL',hp:24,maxHp:24,xp:0,level:1,coins:5,stats:{FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0},question:0,inventory:['Venda sencilla'],equipment:{weapon:'Cuchillo mellado',armor:'Ropa de viaje'},time:6*60+13,enemy:null,mode:'intro',event:null,log:[],busy:false,visited:[],lastRoll:null};
+let options={speed:1,reduceMotion:false},currentTab='character';
+const wait=ms=>new Promise(r=>setTimeout(r,options.reduceMotion?30:ms/options.speed));
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');state.screen=id;window.scrollTo({top:0,behavior:'smooth'});}
+function diceSvg(){return $('rollDice');}
+function log(msg){state.log.unshift(msg);state.log=state.log.slice(0,12);$('storyLog').innerHTML=state.log.map(x=>'<p>› '+escapeHtml(x)+'</p>').join('');}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function modifier(key){return Math.floor((state.stats[key]||0)/2);}
+function probability(dc,key){const mod=modifier(key),need=dc-mod;return Math.max(0,Math.min(1,(21-Math.max(1,need))/20));}
+function updateHud(){
+ $('stageLabel').textContent=String(state.stage).padStart(2,'0');$('regionLabel').textContent=state.region;$('levelLabel').textContent=state.level;$('coinLabel').textContent=state.coins+' ◈';$('hpLabel').textContent=state.hp+' / '+state.maxHp;$('xpLabel').textContent=state.xp+' / '+(30+(state.level-1)*18);
+ $('hpBar').style.width=Math.max(0,state.hp/state.maxHp*100)+'%';$('xpBar').style.width=(state.xp/(30+(state.level-1)*18)*100)+'%';$('timeLabel').textContent=String(Math.floor(state.time/60)%24).padStart(2,'0')+':'+String(state.time%60).padStart(2,'0');
+ $('statsGrid').innerHTML=ATTRS.map(([k,n])=>'<div class="stat"><b>'+state.stats[k]+'</b><small>'+k+'</small></div>').join('');
 }
-function flippers(){var wide=(saved.upgrades.wide||0)+(game&&game.relics?game.relics.wide||0:0);var L={a:{x:88,y:626},b:{x:190+wide*9,y:655}},R={a:{x:332,y:626},b:{x:230-wide*9,y:655}};if(pressed.left)L.b={x:175+wide*8,y:602};if(pressed.right)R.b={x:245-wide*8,y:602};return [L,R]}
-function physics(dt){
- if(!game||!game.ball||!game.ball.active||game.paused||game.over)return;
- var b=game.ball,steps=Math.max(1,Math.ceil(dt*120)),step=dt/steps;
- for(var s=0;s<steps;s++){
-  var frame=step*60;
-  if(b.launching){
-   b.vy+=(game.roomModifier.gravity||.24)*frame;
-   b.y+=b.vy*frame;b.x=378;b.vx=0;
-   if(b.y<108){b.launching=false;b.laneExit=true;b.x=348;b.vx=-9.5;b.vy=2.8;b.trail.length=0;beep(520,.12,'triangle')}
-   b.trail.push({x:b.x,y:b.y});if(b.trail.length>18)b.trail.shift();
-   continue;
-  }
-  if(!Number.isFinite(b.x)||!Number.isFinite(b.y)||!Number.isFinite(b.vx)||!Number.isFinite(b.vy)){
-   b.x=210;b.y=590;b.vx=(Math.random()-.5)*3;b.vy=-5;b.launching=false;b.laneExit=false;b.trail=[];
-   game.particles.push({x:210,y:590,text:'BOLA RECUPERADA',life:.8,vy:-.4});
-  }
-  b.bumperLockTimer=Math.max(0,(b.bumperLockTimer||0)-step);
-  if(!b.bumperLockTimer)b.bumperLock=-1;
-  b.stuckTime=(b.stuckTime||0)+(Math.hypot(b.vx,b.vy)<.75?step:-step*2);
-  b.stuckTime=Math.max(0,b.stuckTime);
-  b.vy+=(game.roomModifier.gravity||.24)*frame;
-  b.vx*=Math.pow(game.roomModifier.friction||.999,frame);
-  if(game.roomModifier.wind)b.vx+=Math.sin((game.animTime||0)*2.2+game.room)*game.roomModifier.wind*frame*.035;
-  var magnetPower=(saved.upgrades.magnet||0)+(game.relics.magnet||0)*1.8+(game.roomModifier.magnet||0);
-  if(magnetPower){var nearest=bumpers[2],dx=nearest.x-b.x,dy=nearest.y-b.y,dist=Math.hypot(dx,dy)||1;if(dist<190){b.vx+=dx/dist*.012*magnetPower*frame;b.vy+=dy/dist*.012*magnetPower*frame}}
-  b.x+=b.vx*frame;b.y+=b.vy*frame;
-  b.vx=Math.max(-18,Math.min(18,b.vx));b.vy=Math.max(-22,Math.min(22,b.vy));
-  if(b.laneExit&&b.x<320)b.laneExit=false;
-  if(!b.laneExit&&b.x+b.r>357&&b.y>108&&b.y<680){b.x=357-b.r;b.vx=-Math.max(2.5,Math.abs(b.vx)*.82)}
-  if(b.x-b.r<18){b.x=18+b.r;b.vx=Math.abs(b.vx)*.84}
-  if(b.x+b.r>403){b.x=403-b.r;b.vx=-Math.abs(b.vx)*.84}
-  if(b.y-b.r<18){b.y=18+b.r;b.vy=Math.abs(b.vy)*.82}
-  for(var i=0;i<bumpers.length;i++){
-   var q=bumpers[i],dx=b.x-q.x,dy=b.y-q.y,dist=Math.hypot(dx,dy)||1,min=b.r+q.r;
-   if(dist<min&&b.bumperLock!==q.id){
-    var nx=dx/dist,ny=dy/dist,dot=b.vx*nx+b.vy*ny;
-    if(dot<0){b.vx-=1.88*dot*nx;b.vy-=1.88*dot*ny}
-    b.x=q.x+nx*(min+1);b.y=q.y+ny*(min+1);
-    b.bumperLock=q.id;b.bumperLockTimer=.12;hitBumper(q);
-    if(game.ball!==b||game.over||game.rewardPending)return;
-   }
-  }
-  for(var j=0;j<targets.length;j++){
-   var t=targets[j];
-   if(!t.hit&&b.x+b.r>t.x-t.w/2&&b.x-b.r<t.x+t.w/2&&b.y+b.r>t.y-t.h/2&&b.y-b.r<t.y+t.h/2){
-    hitTarget(t);if(game.ball!==b||game.over||game.rewardPending)return;
-    b.vy=Math.abs(b.vy)+3.5;b.vx+=(b.x-t.x)*.045;
-   }
-  }
-  var fs=flippers();
-  segmentHit(b,fs[0].a,fs[0].b,pressed.left?{x:2.8,y:-6.2}:null,'leftFlipper');
-  segmentHit(b,fs[1].a,fs[1].b,pressed.right?{x:-2.8,y:-6.2}:null,'rightFlipper');
-  segmentHit(b,{x:18,y:480},{x:95,y:625},null,'leftGuide');
-  segmentHit(b,{x:402,y:480},{x:325,y:625},null,'rightGuide');
-  segmentHit(b,{x:95,y:625},{x:184,y:680},null,'leftDrain');
-  segmentHit(b,{x:325,y:625},{x:236,y:680},null,'rightDrain');
-  // Collision impulses can exceed the integration limits, so clamp again after contacts.
-  b.vx=Math.max(-18,Math.min(18,b.vx));b.vy=Math.max(-22,Math.min(22,b.vy));
-  if(b.y>688&&b.x>184&&b.x<236){loseBall();return}
-  if(b.y>755||b.x<-30||b.x>450){loseBall();return}
-  if(b.stuckTime>1.15){b.vx+=(b.x<210?1:-1)*3.2;b.vy=-5;b.stuckTime=0;game.particles.push({x:b.x,y:b.y,text:'✦',life:.35,vy:-.5})}
-  b.trail.push({x:b.x,y:b.y});if(b.trail.length>18)b.trail.shift();
+function renderQuestion(){
+ const q=QUESTIONS[state.question];$('questionCount').textContent='PREGUNTA '+String(state.question+1).padStart(2,'0')+' / '+String(QUESTIONS.length).padStart(2,'0');$('questionText').textContent=q.q;
+ $('answerList').innerHTML=q.a.map((a,i)=>'<button class="answer" data-answer="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'.</span><span>'+a[0]+'</span></button>').join('');
+ $('answerList').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>answerQuestion(Number(b.dataset.answer))));
+}
+function answerQuestion(i){
+ if(state.busy)return;const a=QUESTIONS[state.question].a[i];state.stats[a[1]]+=2;state.stats[a[2]]+=1;state.question++;
+ if(state.question<QUESTIONS.length){renderQuestion();return;}
+ state.maxHp=24+state.stats.VIT*2;state.hp=state.maxHp;state.stage=0;state.mode='intro';showScreen('gameScreen');updateHud();drawScene('ruins');renderTab();$('eventKicker').textContent='PRÓLOGO · DESPERTAR';$('eventTitle').textContent='Donde despierta el olvido';$('storyText').textContent='El frío te despierta antes que la luz. Estás tendido sobre tierra húmeda, bajo un cielo que no reconoces. No sabes tu nombre. No recuerdas cómo llegaste aquí.\\n\\nA pocos pasos, una senda se interna en un bosque cubierto de niebla. En tu mano hay una moneda vieja, marcada con un veinte.';$('diceHeading').textContent='UNA VIDA SIN RECUERDOS';$('diceSub').textContent='Tus respuestas han dejado una huella en quien eres.';$('rollResult').textContent='—';$('diceFace').textContent='20';$('actionHint').textContent='No tienes recuerdos. Pero algo dentro de ti sabe cómo sobrevivir.';renderChoices([{label:'Levantarme y seguir el sendero',desc:'El primer paso no necesita memoria.',key:'VIT',dc:8,action:'begin'}]);log('Despertaste sin nombre ni recuerdos.');saveGame(false);
+}
+async function animateRoll(value,heading,sub){
+ state.busy=true;$('diceHeading').textContent=heading;$('diceSub').textContent=sub;$('rollResult').textContent='…';$('diceFace').textContent='?';diceSvg().classList.remove('rolling');void diceSvg().offsetWidth;diceSvg().classList.add('rolling');
+ const duration=1900/options.speed,frames=12;for(let i=0;i<frames;i++){ $('diceFace').textContent=String(1+Math.floor(Math.random()*20));await wait(duration/frames);}
+ $('diceFace').textContent=value;$('rollResult').textContent=value;diceSvg().classList.remove('rolling');await wait(350);state.busy=false;state.lastRoll=value;return value;
+}
+function renderChoices(items){
+ $('choices').innerHTML=items.map((o,i)=>{const p=o.key?Math.round(probability(o.dc,o.key)*100):null;return '<button class="choice" data-choice="'+i+'"><span><strong>'+o.label+'</strong><small>'+o.desc+(o.key?' · D20 + '+o.key+' contra CD '+o.dc:'')+'</small></span><span class="chance">'+(p===null?'—':p+'%')+'</span></button>';}).join('');
+ $('choices').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(items[Number(b.dataset.choice)])));
+}
+async function choose(o){
+ if(state.busy)return;
+ if(o.action==='begin'){await actionRoll(o);startNextStage();return;}
+ if(o.action==='advance'){startNextStage();return;}
+ if(o.action==='attack'){await battleAction('attack');return;}
+ if(o.action==='defend'){await battleAction('defend');return;}
+ if(o.action==='flee'){await battleAction('flee');return;}
+ if(o.action==='buy'){buyItem(o.item,o.price);return;}
+ await actionRoll(o);
+}
+async function actionRoll(o){
+ const raw=1+Math.floor(Math.random()*20),mod=modifier(o.key),total=raw+mod,need=o.dc-mod;
+ await animateRoll(raw,'TIRADA DE '+o.key,'Necesitas '+Math.max(1,need)+' o más · Modificador +'+mod);
+ const success=raw===20||raw!==1&&total>=o.dc,partial=!success&&raw!==1&&total>=o.dc-3;
+ let result='';
+ if(raw===20){result='ÉXITO CRÍTICO';}
+ else if(success){result='ÉXITO';}
+ else if(partial){result='ÉXITO PARCIAL';}
+ else{result='FALLO';}
+ $('diceHeading').textContent=result;$('diceSub').textContent='D20 '+raw+' + '+mod+' = '+total+' · CD '+o.dc;
+ $('actionHint').textContent=raw===20?'El destino te concede más de lo que pediste.':success?'Tu decisión da resultado.':partial?'Lo consigues, aunque algo sale mal.':'La suerte no está de tu lado.';
+ if(o.action==='begin'){log('Diste el primer paso.');$('storyText').textContent='Te incorporas. La moneda está tibia, aunque el aire corta la piel. El sendero desciende entre árboles negros. No sabes quién eres, pero tus pasos parecen conocer el camino.';renderChoices([{label:'Avanzar hacia la niebla',desc:'Descubrir qué aguarda más adelante.',action:'advance'}]);saveGame();return;}
+ if(success){state.xp+=5;if(o.reward){state.coins+=o.reward;}if(o.action==='heal'){state.hp=Math.min(state.maxHp,state.hp+8);}if(o.action==='loot'){state.inventory.push('Amuleto de cobre');}}
+ else if(partial){state.hp=Math.max(1,state.hp-2);state.xp+=2;}
+ else{state.hp=Math.max(0,state.hp-4);if(state.hp===0){gameOver();return;}}
+ if(o.onResult)o.onResult(success,partial);
+ log(result+': '+o.label+'.');updateHud();renderChoices([{label:'Continuar el viaje',desc:'El mundo no se detiene.',action:'advance'}]);saveGame();
+}
+function startNextStage(){
+ if(state.busy)return;state.stage++;state.time+=18+Math.floor(Math.random()*25);
+ if(state.stage%5===0){showSpecial('boss');return;}
+ if(state.stage%4===0){showSpecial('city');return;}
+ if(state.stage%3===0){showSpecial('merchant');return;}
+ const roll=1+Math.floor(Math.random()*20);resolveEventRoll(roll);
+}
+async function resolveEventRoll(roll){
+ const band=roll===1?'bad':roll<=5?'bad':roll<=9?'complication':roll<=14?'neutral':roll<=19?'good':'rare';
+ const list=EVENTS[band],event=list[Math.floor(Math.random()*list.length)];state.event=event;state.mode='event';drawScene(band);
+ await animateRoll(roll,'TIRADA DE ACONTECIMIENTO','El D20 decide qué aparece en tu camino.');
+ $('eventKicker').textContent=event.tag+' · ETAPA '+state.stage;$('eventTitle').textContent=event.title;$('storyText').textContent=event.text;
+ $('actionHint').textContent='La tirada '+roll+' ha determinado este encuentro.';
+ renderChoices(event.choices.map(([label,key,dc])=>({label,desc:'Enfrentar la situación con '+key.toLowerCase()+'.',key,dc})).concat([{label:'Seguir sin intervenir',desc:'Evitar el riesgo y perder algo de tiempo.',action:'advance'}]));
+ log('Etapa '+state.stage+': '+event.title+'.');updateHud();saveGame();
+}
+function showSpecial(type){
+ if(type==='boss'){
+  state.enemy={name:'El Vigía Hueco',hp:18+state.level*4,max:18+state.level*4,damage:5+state.level};drawScene('boss');$('eventKicker').textContent='GUARDIÁN · JEFE DE REGIÓN';$('eventTitle').textContent='El Vigía Hueco';$('storyText').textContent='La niebla se retuerce y toma forma. Una figura alta, cubierta de placas agrietadas, bloquea el sendero. Donde debería tener rostro solo hay un hueco oscuro.\\n\\nUna voz aparece dentro de tu cabeza: «Devuelve lo que no recuerdas haber tomado».';
+  $('diceHeading').textContent='COMBATE INMINENTE';$('diceSub').textContent='El guardián espera tu movimiento.';$('rollResult').textContent='!';renderChoices([{label:'Atacar con el cuchillo','desc':'Fuerza contra la defensa del guardián.',action:'attack'},{label:'Esperar y defender','desc':'Reducir el daño del próximo golpe.',action:'defend'},{label:'Intentar escapar','desc':'Una retirada arriesgada.',action:'flee'}]);log('Un guardián bloquea el camino.');updateHud();return;
  }
- if(game.nudgeCooldown>0){game.nudgeCooldown=Math.max(0,game.nudgeCooldown-dt);if(game.nudgeCooldown===0)updateHud()}
- if(game.comboTimer>0){game.comboTimer-=dt;if(game.comboTimer<=0){game.combo=0;updateHud()}}
- if(game.flash>0)game.flash-=dt;
-}
-function draw(){
- ctx.clearRect(0,0,W,H);
- var palettes=[['#172d46','#10243a','#091321'],['#522b36','#301923','#100c17'],['#24483e','#142e2a','#081714'],['#3b3b60','#211f3c','#0b1020'],['#563b2b','#2b1a18','#100b10']];
- var pal=palettes[Math.min((game?game.room:1)-1,4)],time=game?game.animTime||0:0;
- var bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,pal[0]);bg.addColorStop(.52,pal[1]);bg.addColorStop(1,pal[2]);ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- var aura=ctx.createRadialGradient(210,270,20,210,300,360);aura.addColorStop(0,'#e4b66b18');aura.addColorStop(1,'#00000000');ctx.fillStyle=aura;ctx.fillRect(0,0,W,H);
- for(var k=0;k<34;k++){var sx=(k*83+19)%420,sy=(k*137+31)%740;ctx.globalAlpha=.12+.12*Math.sin(time*1.5+k);ctx.fillStyle='#d8e8ef';ctx.fillRect(sx,sy,1.3,1.3)}ctx.globalAlpha=1;
- // engraved cabinet and inner playfield
- ctx.beginPath();ctx.moveTo(22,14);ctx.lineTo(398,14);ctx.lineTo(408,726);ctx.quadraticCurveTo(210,746,12,726);ctx.closePath();ctx.fillStyle='#070d18';ctx.fill();ctx.lineWidth=7;ctx.strokeStyle='#a77c43';ctx.stroke();
- ctx.beginPath();ctx.moveTo(29,22);ctx.lineTo(391,22);ctx.lineTo(400,717);ctx.quadraticCurveTo(210,736,20,717);ctx.closePath();ctx.strokeStyle='#f0d08b';ctx.lineWidth=1.5;ctx.stroke();
- ctx.strokeStyle='#5c7890';ctx.lineWidth=1;ctx.strokeRect(29,31,326,645);
- // engraved lanes
- ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
- ctx.shadowColor='#62d9dc';ctx.shadowBlur=12;ctx.strokeStyle='#397b83';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(42,148);ctx.bezierCurveTo(45,330,55,485,103,625);ctx.moveTo(348,148);ctx.bezierCurveTo(375,330,365,490,317,625);ctx.stroke();
- ctx.shadowBlur=0;ctx.strokeStyle='#d2a75e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(42,148);ctx.bezierCurveTo(45,330,55,485,103,625);ctx.moveTo(348,148);ctx.bezierCurveTo(375,330,365,490,317,625);ctx.stroke();
- ctx.restore();
- // decorative rune rings
- for(var r=0;r<2;r++){ctx.beginPath();ctx.arc(210,285,82+r*12,0,Math.PI*2);ctx.strokeStyle=r?'#8c6d4938':'#80d8d133';ctx.lineWidth=r?1:2;ctx.setLineDash(r?[3,9]:[]);ctx.stroke()}ctx.setLineDash([]);
- // targets / sigil gates
- targets.forEach(function(t,i){
-  ctx.save();ctx.translate(t.x,t.y);var pulse=.5+.5*Math.sin(time*3+i);
-  ctx.shadowColor=t.hit?'#70e5c8':'#f0bf6a';ctx.shadowBlur=t.hit?8:10+pulse*7;
-  ctx.fillStyle=t.hit?'#1c6557':'#563b2b';ctx.strokeStyle=t.hit?'#83f0cf':'#f2ca7a';ctx.lineWidth=2;
-  ctx.beginPath();ctx.moveTo(-t.w/2,-t.h/2);ctx.lineTo(t.w/2,-t.h/2);ctx.lineTo(t.w/2+4,0);ctx.lineTo(t.w/2,t.h/2);ctx.lineTo(-t.w/2,t.h/2);ctx.lineTo(-t.w/2-4,0);ctx.closePath();ctx.fill();ctx.stroke();
-  ctx.shadowBlur=0;ctx.fillStyle='#fff0c9';ctx.font='bold 8px system-ui';ctx.textAlign='center';ctx.fillText(t.hit?'✓':'SIGILO '+(i+1),0,3);ctx.restore();
- });
- // boss seal
- ctx.save();var bossPulse=.5+.5*Math.sin(time*2.2);
- ctx.shadowColor=game&&game.bossAwake?'#ff526e':'#6de2d9';ctx.shadowBlur=18+bossPulse*13;
- ctx.beginPath();ctx.arc(210,285,57+bossPulse*2,0,Math.PI*2);ctx.fillStyle=game&&game.bossAwake?'#441d30':'#102c3a';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=game&&game.bossAwake?'#ff7185':'#69d2ce';ctx.stroke();
- ctx.shadowBlur=0;ctx.beginPath();ctx.arc(210,285,44,0,Math.PI*2);ctx.strokeStyle='#d5ad6b';ctx.lineWidth=1.5;ctx.stroke();
- ctx.translate(210,285);ctx.rotate(time*.12);for(var n=0;n<8;n++){ctx.rotate(Math.PI/4);ctx.beginPath();ctx.moveTo(0,-48);ctx.lineTo(0,-55);ctx.strokeStyle='#e6c27d';ctx.lineWidth=2;ctx.stroke()}ctx.rotate(-time*.12);
- ctx.fillStyle=game&&game.bossAwake?'#ffb6a9':'#9ce9dc';ctx.font='42px Georgia,serif';ctx.textAlign='center';ctx.fillText(game&&game.bossAwake?'♛':'✧',0,14);
- ctx.restore();
- ctx.fillStyle='#f6dba0';ctx.font='bold 8px system-ui';ctx.textAlign='center';ctx.fillText(game&&game.bossAwake?(game.bossName||'GUARDIÁN').toUpperCase():'SELLO DEL GUARDIÁN',210,356);
- // bumpers as layered metal jewels
- bumpers.forEach(function(b,i){
-  var pulse=.5+.5*Math.sin(time*4+i*1.7),rad=b.r+10;
-  var glow=ctx.createRadialGradient(b.x,b.y,2,b.x,b.y,rad+12);glow.addColorStop(0,'#f8d78b55');glow.addColorStop(1,'#54d5d000');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(b.x,b.y,rad+12,0,Math.PI*2);ctx.fill();
-  ctx.save();ctx.translate(b.x,b.y);ctx.shadowColor=i===2?'#ff7080':'#f4cf82';ctx.shadowBlur=10+pulse*9;
-  var metal=ctx.createRadialGradient(-b.r*.35,-b.r*.42,2,0,0,b.r*1.25);metal.addColorStop(0,'#b8d2d1');metal.addColorStop(.28,i===2?'#8d5262':'#527d91');metal.addColorStop(.68,i===2?'#3e2638':'#1c3a50');metal.addColorStop(1,'#080f1c');
-  ctx.beginPath();ctx.arc(0,0,b.r,0,Math.PI*2);ctx.fillStyle=metal;ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=b.hits?'#f5d27b':'#8ed8d2';ctx.stroke();
-  ctx.shadowBlur=0;ctx.beginPath();ctx.arc(0,0,b.r*.72,0,Math.PI*2);ctx.strokeStyle='#f5d58a88';ctx.lineWidth=1.4;ctx.stroke();
-  ctx.fillStyle='#fff0c9';ctx.font='bold '+Math.max(16,b.r*.78)+'px Georgia,serif';ctx.textAlign='center';ctx.fillText(i===2?'♜':'✦',0,b.r*.28);
-  if(b.hits){ctx.fillStyle='#ffe4a0';ctx.font='bold 8px system-ui';ctx.fillText('×'+b.hits,0,b.r+12)}
-  ctx.restore();
- });
- // side lanterns
- for(var side=0;side<2;side++){var x=side?377:43;for(var z=0;z<4;z++){var y=245+z*65;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle='#f3ce82';ctx.shadowColor='#eabf70';ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0}}
- // rail lips and lower guide geometry
- ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
- [[18,480,95,625],[402,480,325,625],[95,625,184,680],[325,625,236,680]].forEach(function(p){ctx.strokeStyle='#392a21';ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[2],p[3]);ctx.stroke();ctx.strokeStyle='#c49a58';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[2],p[3]);ctx.stroke();ctx.strokeStyle='#f8df9c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p[0],p[1]-2);ctx.lineTo(p[2],p[3]-2);ctx.stroke()});
- ctx.restore();
- // flippers with metal shafts
- var fs=flippers();fs.forEach(function(f,i){
-  ctx.lineCap='round';ctx.shadowColor='#f4c66e';ctx.shadowBlur=pressed[i===0?'left':'right']?16:6;
-  ctx.strokeStyle='#38251c';ctx.lineWidth=23;ctx.beginPath();ctx.moveTo(f.a.x,f.a.y);ctx.lineTo(f.b.x,f.b.y);ctx.stroke();
-  var shaft=ctx.createLinearGradient(f.a.x,f.a.y,f.b.x,f.b.y);shaft.addColorStop(0,'#fff0b6');shaft.addColorStop(.35,pressed[i===0?'left':'right']?'#fff7d0':'#e5bf75');shaft.addColorStop(1,'#8d5d31');
-  ctx.strokeStyle=shaft;ctx.lineWidth=14;ctx.beginPath();ctx.moveTo(f.a.x,f.a.y);ctx.lineTo(f.b.x,f.b.y);ctx.stroke();ctx.shadowBlur=0;
-  ctx.beginPath();ctx.arc(f.a.x,f.a.y,10,0,Math.PI*2);ctx.fillStyle='#e9c77d';ctx.fill();ctx.strokeStyle='#fff2c4';ctx.lineWidth=2;ctx.stroke();
- });
- // drain and shooter channel
- ctx.fillStyle='#030811';ctx.fillRect(185,681,50,43);ctx.strokeStyle='#c39a5d';ctx.lineWidth=2;ctx.strokeRect(185,681,50,43);
- ctx.fillStyle='#a98752';ctx.font='bold 8px system-ui';ctx.textAlign='center';ctx.fillText('VACÍO',210,710);
- ctx.fillStyle='#0b1725';ctx.fillRect(362,76,35,600);ctx.strokeStyle='#d3b36e';ctx.lineWidth=2;ctx.strokeRect(362,76,35,600);
- for(var sy=112;sy<650;sy+=34){ctx.fillStyle='#526d80';ctx.fillRect(367,sy,25,2)}
- ctx.fillStyle='#f2c96f';ctx.font='bold 8px system-ui';ctx.fillText('LANZADOR',379,95);
- // ball trail, energy and chrome
- if(game&&game.ball){
-  var b=game.ball;
-  for(var tr=0;tr<b.trail.length;tr++){var p=b.trail[tr],a=(tr+1)/b.trail.length;ctx.globalAlpha=a*.28;ctx.beginPath();ctx.arc(p.x,p.y,2+a*5,0,Math.PI*2);ctx.fillStyle='#ffe3a0';ctx.fill()}
-  ctx.globalAlpha=1;
-  var halo=ctx.createRadialGradient(b.x,b.y,2,b.x,b.y,28);halo.addColorStop(0,'#fff8d8aa');halo.addColorStop(1,'#f4c66e00');ctx.fillStyle=halo;ctx.beginPath();ctx.arc(b.x,b.y,28,0,Math.PI*2);ctx.fill();
-  var chrome=ctx.createRadialGradient(b.x-3.5,b.y-4,1,b.x,b.y,b.r+2);chrome.addColorStop(0,'#ffffff');chrome.addColorStop(.25,'#e9f1f0');chrome.addColorStop(.58,'#aebec6');chrome.addColorStop(.82,'#536a7c');chrome.addColorStop(1,'#182638');
-  ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fillStyle=chrome;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.stroke();
-  ctx.beginPath();ctx.arc(b.x-3,b.y-4,2.2,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
-  if(!b.active){ctx.fillStyle='#ffe3a0';ctx.font='bold 10px system-ui';ctx.fillText('LISTA',379,660)}
+ if(type==='city'){
+  state.region='VADO DE CENIZA';drawScene('city');$('eventKicker').textContent='REFUGIO · ASENTAMIENTO';$('eventTitle').textContent='El Vado de Ceniza';$('storyText').textContent='Tras una jornada de niebla, aparecen luces entre las colinas. Un pequeño asentamiento rodea un puente de piedra. Nadie parece sorprendido de verte, aunque algunos habitantes apartan la mirada.\\n\\nPuedes descansar, intercambiar provisiones o escuchar rumores.';
+  $('diceHeading').textContent='LUGAR DESCUBIERTO';$('diceSub').textContent='Un refugio entre etapas.';$('rollResult').textContent='⌂';renderChoices([{label:'Descansar y recuperar vida','desc':'Recupera hasta 8 puntos de vida.',action:'heal'},{label:'Hablar con los habitantes','desc':'Buscar rumores y oportunidades.',key:'CAR',dc:11,reward:4},{label:'Abandonar el asentamiento','desc':'Volver al camino.',action:'advance'}]);log('Llegaste al Vado de Ceniza.');updateHud();return;
  }
- // hit sparks and score popups
- if(game){game.particles.forEach(function(p){ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,p.life));ctx.fillStyle='#ffe5a1';ctx.shadowColor='#ffbf64';ctx.shadowBlur=12;ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(p.text,p.x,p.y);ctx.restore()})}
- if(game&&game.flash>0&&!opts.motion){ctx.fillStyle='rgba(255,224,150,'+(game.flash*.28)+')';ctx.fillRect(0,0,W,H)}
+ state.region='CAMINO DEL MERCADER';drawScene('merchant');$('eventKicker').textContent='COMERCIO · VIAJERO';$('eventTitle').textContent='La carreta bajo el olmo';$('storyText').textContent='Una carreta descansa bajo un olmo retorcido. Su dueño, una mujer de ojos claros, ordena frascos y herramientas sobre una manta. «No acepto promesas», dice. «Solo monedas».';$('diceHeading').textContent='MERCADER';$('diceSub').textContent='Tus monedas pueden abrir otras puertas.';$('rollResult').textContent='◈';
+ renderChoices([{label:'Comprar una venda','desc':'Recupera vida al usarla. Cuesta 4 monedas.',action:'buy',item:'Venda sencilla',price:4},{label:'Comprar una poción menor','desc':'Recupera 12 puntos de vida. Cuesta 8 monedas.',action:'buy',item:'Poción menor',price:8},{label:'Intentar negociar','desc':'Carisma contra CD 13. Si funciona, ganas 3 monedas.',key:'CAR',dc:13,reward:3},{label:'Despedirte y continuar','desc':'El camino te espera.',action:'advance'}]);log('Encontraste una mercader.');updateHud();
 }
-function loop(t){if(!game||game.paused||game.over){raf=0;return}var dt=Math.min(.032,(t-last)/1000||.016);last=t;game.animTime=(game.animTime||0)+dt;physics(dt);if(game.over){draw();raf=0;return}if(game){game.saveClock=(game.saveClock||0)+dt;if(game.saveClock>.9){game.saveClock=0;persistRun()}game.particles.forEach(function(p){p.y+=p.vy;p.life-=dt*.7});game.particles=game.particles.filter(function(p){return p.life>0})}draw();if(game&&!game.paused&&!game.over)raf=requestAnimationFrame(loop);else raf=0}
-function beginLoop(){if(raf)cancelAnimationFrame(raf);last=0;raf=requestAnimationFrame(loop)}
-function refreshMenu(){$('continueBtn').disabled=!saved.activeRun;$('continueBtn').textContent=saved.activeRun?'↻ Continuar · Sala '+saved.activeRun.game.room+' / '+saved.activeRun.game.maxRooms:'↻ No hay expedición guardada';$('menuBest').textContent=saved.best.toLocaleString('es-CL');$('menuGold').textContent=saved.gold.toLocaleString('es-CL');$('menuRuns').textContent=saved.runs;$('saveNote').textContent='Récord: '+saved.best.toLocaleString('es-CL')+' puntos · Tu progreso se guarda en este dispositivo.'}
-function renderUpgrades(){$('forgeGold').textContent=saved.gold;$('upgradeList').innerHTML='';upgrades.forEach(function(u){var lv=saved.upgrades[u.id]||0,cost=u.cost*(lv+1),b=document.createElement('button');b.className='upgrade';b.innerHTML='<span><strong>'+u.name+' · '+lv+'/'+u.max+'</strong><small>'+u.desc+'</small></span><em>'+(lv>=u.max?'MÁX':cost+' oro')+'</em>';b.disabled=lv>=u.max||saved.gold<cost;b.onclick=function(){if(saved.gold<cost||lv>=u.max)return;saved.gold-=cost;saved.upgrades[u.id]=lv+1;persist();renderUpgrades();beep(520,.2);toast('Reliquia mejorada.')};$('upgradeList').appendChild(b)})}
-function resetProgress(){if(!confirm('¿Borrar récord, oro, reliquias y partida guardada de este dispositivo?'))return;saved={gold:0,best:0,runs:0,upgrades:{},activeRun:null};persist();refreshMenu();toast('Progreso borrado.')}
-function bindHold(btn,key){var el=$(btn);function down(e){e.preventDefault();if(el.setPointerCapture&&e.pointerId!==undefined){try{el.setPointerCapture(e.pointerId)}catch(ignore){}}pressed[key]=true;el.classList.add('down');el.setAttribute('aria-pressed','true')}function up(e){if(e&&e.preventDefault)e.preventDefault();pressed[key]=false;el.classList.remove('down');el.setAttribute('aria-pressed','false')}el.addEventListener('pointerdown',down);['pointerup','pointercancel','lostpointercapture'].forEach(function(ev){el.addEventListener(ev,up)});window.addEventListener('blur',up)}
-$('playBtn').onclick=function(){if(saved.activeRun&&!confirm('Comenzar una nueva incursión abandonará la partida guardada. ¿Continuar?'))return;newRun()};$('continueBtn').onclick=resumeRun;$('upgradeMenuBtn').onclick=function(){show('upgrades')};$('optionsBtn').onclick=function(){show('options')};$('upgradeBack').onclick=function(){show('menu');refreshMenu()};$('optionsBack').onclick=function(){show('menu')};$('launchBtn').onclick=launch;$('nudgeBtn').onclick=nudge;$('pauseBtn').onclick=pause;$('backBtn').onclick=function(){if(game&&!game.over){game.paused=true;if(raf)cancelAnimationFrame(raf);raf=0;modal('ABANDONAR','¿Dejar esta expedición?','El resultado de esta partida no se guardará.',[['Seguir jugando',function(){closeModal();game.paused=false;beginLoop()}],['Abandonar',function(){closeModal();game.over=true;delete saved.activeRun;persist();show('menu');refreshMenu()}]])}else{show('menu');refreshMenu()}};
-$('soundToggle').checked=opts.sound;$('vibrationToggle').checked=opts.vibration;$('motionToggle').checked=opts.motion;
-$('soundToggle').onchange=function(){opts.sound=this.checked;persistOptions()};$('vibrationToggle').onchange=function(){opts.vibration=this.checked;persistOptions()};$('motionToggle').onchange=function(){opts.motion=this.checked;persistOptions()};
-$('resetSaveBtn').onclick=resetProgress;
-bindHold('leftFlipper','left');bindHold('rightFlipper','right');
-window.addEventListener('keydown',function(e){var k=e.key.toLowerCase();if(e.key==='ArrowLeft'||k==='a'){pressed.left=true;e.preventDefault()}if(e.key==='ArrowRight'||k==='d'){pressed.right=true;e.preventDefault()}if(e.key==='ArrowUp'||k==='w'||k==='n'){if(!e.repeat)nudge();e.preventDefault()}if(e.code==='Space'){launch();e.preventDefault()}});
-window.addEventListener('keyup',function(e){if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a'){pressed.left=false;$('leftFlipper').classList.remove('down');$('leftFlipper').setAttribute('aria-pressed','false')}if(e.key==='ArrowRight'||e.key.toLowerCase()==='d'){pressed.right=false;$('rightFlipper').classList.remove('down');$('rightFlipper').setAttribute('aria-pressed','false')}});
-window.addEventListener('blur',function(){pressed.left=false;pressed.right=false;$('leftFlipper').classList.remove('down');$('rightFlipper').classList.remove('down');$('leftFlipper').setAttribute('aria-pressed','false');$('rightFlipper').setAttribute('aria-pressed','false')});
-$('modal').addEventListener('click',function(e){if(e.target===$('modal')&&game&&game.paused){closeModal();game.paused=false;beginLoop()}});
-refreshMenu();draw();canvas.addEventListener('pointerdown',function(e){if(!game||!game.ball||game.ball.active)return;var r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;if(x>320||y>575)launch()});document.addEventListener('visibilitychange',function(){if(document.hidden){pressed.left=false;pressed.right=false;$('leftFlipper').classList.remove('down');$('rightFlipper').classList.remove('down');$('leftFlipper').setAttribute('aria-pressed','false');$('rightFlipper').setAttribute('aria-pressed','false');if(game&&!game.over&&!game.paused)pause()}});window.addEventListener('pagehide',function(){persistRun()});
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
-})();
+async function battleAction(type){
+ if(!state.enemy||state.busy)return;
+ if(type==='defend'){state.enemy.defending=true;await animateRoll(10,'POSTURA DEFENSIVA','Te preparas para recibir el siguiente golpe.');$('storyText').textContent='Afirmas los pies y levantas el brazo. El Vigía golpea contra tu guardia; el impacto te hace retroceder, pero resistes.';state.hp=Math.max(1,state.hp-2);renderChoices([{label:'Contraatacar','desc':'Aprovechar el momento.',action:'attack'},{label:'Intentar escapar','desc':'Buscar una salida.',action:'flee'}]);updateHud();return;}
+ if(type==='flee'){const raw=1+Math.floor(Math.random()*20);await animateRoll(raw,'HUIDA','Destreza contra CD 12.');if(raw+modifier('DES')>=12){state.enemy=null;$('storyText').textContent='Te deslizas entre las rocas y dejas atrás al guardián. Su voz te sigue durante varios pasos.';log('Escapaste del guardián.');renderChoices([{label:'Continuar el viaje','desc':'No mirar atrás.',action:'advance'}]);}else{state.hp-=5;$('storyText').textContent='El guardián te corta el paso. Su golpe te alcanza antes de que encuentres una salida.';renderChoices([{label:'Atacar','desc':'No queda más remedio.',action:'attack'}]);}updateHud();return;}
+ const raw=1+Math.floor(Math.random()*20),mod=modifier('FUE')+1,dc=12;
+ await animateRoll(raw,'ATAQUE','Fuerza + arma contra defensa 12.');
+ const total=raw+mod;if(raw===20||raw!==1&&total>=dc){const dmg=raw===20?12:6+mod;state.enemy.hp-=dmg;$('storyText').textContent='Tu cuchillo encuentra una grieta entre las placas. El golpe arranca '+dmg+' puntos de vida al guardián.';log('Golpeaste al Vigía por '+dmg+'.');}else{$('storyText').textContent='El filo rebota contra el metal. El Vigía responde con un golpe pesado.';state.hp-=state.enemy.defending?1:state.enemy.damage;log('El guardián te ha herido.');}
+ state.enemy.defending=false;
+ if(state.enemy.hp<=0){const name=state.enemy.name;state.enemy=null;state.coins+=12;gainXp(24);state.inventory.push('Fragmento del Vigía');$('storyText').textContent='El cuerpo del guardián se deshace en ceniza. Entre los restos queda un fragmento oscuro y algunas monedas. Por un instante, recuerdas una voz que pronuncia tu nombre. Pero el recuerdo se rompe.';log('Derrotaste al guardián.');renderChoices([{label:'Atravesar el umbral',desc:'La siguiente región aguarda.',action:'advance'}]);}
+ else if(state.hp<=0){gameOver();return;}
+ else{ $('storyText').textContent+='\\n\\nEl Vigía aún permanece en pie. Vida del guardián: '+state.enemy.hp+'/'+state.enemy.max+'.';renderChoices([{label:'Atacar de nuevo','desc':'Buscar otra abertura.',action:'attack'},{label:'Defender','desc':'Prepararte para su golpe.',action:'defend'},{label:'Escapar','desc':'Intentar abandonar el combate.',action:'flee'}]);}
+ updateHud();saveGame();
+}
+function gainXp(n){state.xp+=n;const need=30+(state.level-1)*18;if(state.xp>=need){state.xp-=need;state.level++;state.maxHp+=4;state.hp=Math.min(state.maxHp,state.hp+8);const key=ATTRS[Math.floor(Math.random()*ATTRS.length)][0];state.stats[key]++;log('Subiste al nivel '+state.level+'. '+key+' +1.');}}
+function buyItem(item,price){if(state.coins<price){$('actionHint').textContent='No tienes suficientes monedas.';return;}state.coins-=price;state.inventory.push(item);log('Compraste: '+item+'.');$('actionHint').textContent='Guardaste '+item+' en tu mochila.';updateHud();renderTab();saveGame();}
+function renderTab(){
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===currentTab));
+ const panel=$('tabContent');
+ if(currentTab==='character'){panel.innerHTML='<h2 class="section-title">HOJA DEL VIAJERO</h2><div class="inventory-row"><span>Nivel</span><b>'+state.level+'</b></div><div class="inventory-row"><span>Experiencia</span><b>'+state.xp+' / '+(30+(state.level-1)*18)+'</b></div>'+ATTRS.map(([k,n])=>'<div class="inventory-row"><span>'+n+'</span><b>'+state.stats[k]+' <small style="color:#91a0a4">(mod. '+(modifier(k)>=0?'+':'')+modifier(k)+')</small></b></div>').join('');}
+ if(currentTab==='inventory'){panel.innerHTML='<h2 class="section-title">MOCHILA · '+state.inventory.length+' OBJETOS</h2>'+(state.inventory.length?state.inventory.map((it,i)=>'<div class="inventory-row"><span><b>'+escapeHtml(it)+'</b><br><small>Objeto de aventura</small></span><button class="smallbtn" data-use="'+i+'">USAR</button></div>').join(''):'<p class="story">Tu mochila está vacía.</p>');panel.querySelectorAll('[data-use]').forEach(b=>b.addEventListener('click',()=>useItem(Number(b.dataset.use))));}
+ if(currentTab==='equipment'){panel.innerHTML='<h2 class="section-title">EQUIPAMIENTO</h2><div class="inventory-row"><span>Arma</span><b>'+state.equipment.weapon+'</b></div><div class="inventory-row"><span>Armadura</span><b>'+state.equipment.armor+'</b></div><p class="note" style="text-align:left">El equipo modifica las tiradas de combate. Nuevas piezas aparecerán durante la aventura.</p>';}
+ if(currentTab==='map'){panel.innerHTML='<h2 class="section-title">RUTA DESCUBIERTA</h2><div class="inventory-row"><span>Región actual</span><b>'+state.region+'</b></div><div class="inventory-row"><span>Etapa</span><b>'+state.stage+'</b></div><div class="inventory-row"><span>Lugares visitados</span><b>'+state.visited.length+'</b></div><p class="story">El mapa está incompleto. Las rutas se revelan a medida que avanzas.</p>';}
+}
+function useItem(i){const item=state.inventory[i];if(item==='Venda sencilla'||item==='Poción menor'){const heal=item==='Venda sencilla'?6:12;state.hp=Math.min(state.maxHp,state.hp+heal);state.inventory.splice(i,1);log('Usaste '+item+' y recuperaste '+heal+' de vida.');updateHud();renderTab();saveGame();}else{$('actionHint').textContent='No puedes usar este objeto ahora.';}}
+function gameOver(){state.hp=0;updateHud();$('modalTitle').textContent='EL VIAJE TERMINA';$('modalBody').textContent='La oscuridad vuelve a cerrarse sobre ti. No recuerdas quién eras. Quizá esta vez el mundo tampoco te recuerde.\\n\\nLlegaste a la etapa '+state.stage+' y alcanzaste el nivel '+state.level+'.';$('modalActions').innerHTML='<button class="btn primary" id="restartBtn">COMENZAR OTRA VIDA</button><button class="btn ghost" id="closeModal">CERRAR</button>';$('modalBack').classList.add('show');$('restartBtn').onclick=()=>{$('modalBack').classList.remove('show');newGame();};$('closeModal').onclick=()=>$('modalBack').classList.remove('show');localStorage.removeItem('unremembered-save');}
+function drawScene(kind){
+ const c=$('sceneCanvas'),ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;const palettes={ruins:['#172b32','#263a36','#52634d','#b5a078'],bad:['#18232b','#303b3a','#5b5548','#b46e62'],complication:['#172934','#34454a','#68746b','#c0aa7b'],neutral:['#1a3034','#385047','#6b765a','#c1b68d'],good:['#203c3a','#466b54','#83916a','#e0c58a'],rare:['#202b43','#454e6c','#8b7c9d','#e6d29c'],boss:['#1b2029','#36323b','#756052','#d97870'],city:['#26363a','#53604e','#a68b62','#e7ca8d'],merchant:['#253a38','#576b50','#b18b57','#f0d69c']};const p=palettes[kind]||palettes.ruins;
+ ctx.fillStyle=p[0];ctx.fillRect(0,0,320,150);ctx.fillStyle=p[1];ctx.fillRect(0,88,320,62);
+ for(let i=0;i<17;i++){const x=(i*47+13)%320,h=22+(i*31)%45;ctx.fillStyle=p[1];ctx.fillRect(x,87-h,9,h);ctx.fillRect(x-7,87-h,23,7);ctx.fillStyle=p[2];ctx.fillRect(x-4,87-h+7,17,4);}
+ ctx.fillStyle=p[2];for(let i=0;i<28;i++){ctx.fillRect((i*67)%320,104+(i*17)%40,3,2);}
+ if(kind==='boss'){ctx.fillStyle='#15161d';ctx.fillRect(138,44,42,76);ctx.fillRect(130,55,58,12);ctx.fillStyle=p[3];ctx.fillRect(145,39,28,9);ctx.fillStyle='#d97870';ctx.fillRect(148,58,5,4);ctx.fillRect(165,58,5,4);}
+ else if(kind==='city'||kind==='merchant'){ctx.fillStyle='#4b4940';ctx.fillRect(38,50,58,55);ctx.fillRect(34,45,66,10);ctx.fillStyle='#8b7655';ctx.fillRect(46,67,13,38);ctx.fillRect(70,67,13,38);ctx.fillStyle=p[3];ctx.fillRect(45,39,44,5);}
+ else{ctx.fillStyle='#111a20';ctx.fillRect(147,68,25,55);ctx.fillRect(140,63,39,8);ctx.fillStyle=p[3];ctx.fillRect(156,82,7,7);}
+ for(let i=0;i<12;i++){ctx.fillStyle=i%2?p[3]:p[2];ctx.fillRect((i*29+9)%320,18+(i*23)%60,2,2);}
+}
+function saveGame(show=true){try{const data={...state,screen:'gameScreen',busy:false};localStorage.setItem('unremembered-save',JSON.stringify(data));if(show)$('actionHint').textContent='Partida guardada en este dispositivo.';}catch(e){if(show)$('actionHint').textContent='No se pudo guardar la partida.';}}
+function loadGame(){try{const raw=localStorage.getItem('unremembered-save');if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.stats)return false;Object.assign(state,d);state.busy=false;state.screen='gameScreen';showScreen('gameScreen');updateHud();renderTab();drawScene(state.enemy?'boss':state.region.includes('VADO')?'city':'ruins');if(state.enemy){$('eventKicker').textContent='COMBATE';$('eventTitle').textContent=state.enemy.name;$('storyText').textContent='El guardián sigue frente a ti. No hay tiempo para dudar.';renderChoices([{label:'Atacar','desc':'Buscar una abertura.',action:'attack'},{label:'Defender','desc':'Prepararte.',action:'defend'},{label:'Escapar','desc':'Intentar huir.',action:'flee'}]);}else{ $('eventKicker').textContent='VIAJE EN CURSO';$('eventTitle').textContent='El camino continúa';$('storyText').textContent='El mundo sigue ahí, esperando tu siguiente decisión.';renderChoices([{label:'Avanzar','desc':'Descubrir qué hay más allá.',action:'advance'}]);}return true;}catch(e){return false;}}
+function newGame(){state.stage=0;state.region='EL UMBRAL';state.hp=24;state.maxHp=24;state.xp=0;state.level=1;state.coins=5;state.stats={FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0};state.question=0;state.inventory=['Venda sencilla'];state.equipment={weapon:'Cuchillo mellado',armor:'Ropa de viaje'};state.time=373;state.enemy=null;state.log=[];state.visited=[];state.busy=false;showScreen('quizScreen');renderQuestion();localStorage.removeItem('unremembered-save');}
+$('newGameBtn').addEventListener('click',newGame);
+$('continueBtn').addEventListener('click',()=>{if(!loadGame()){$('modalTitle').textContent='SIN PARTIDA GUARDADA';$('modalBody').textContent='Todavía no hay una aventura que puedas continuar.';$('modalActions').innerHTML='<button class="btn primary" id="modalOk">ENTENDIDO</button>';$('modalBack').classList.add('show');$('modalOk').onclick=()=>$('modalBack').classList.remove('show');}});
+$('optionsBtn').addEventListener('click',()=>showScreen('optionsScreen'));$('creditsBtn').addEventListener('click',()=>showScreen('creditsScreen'));$('optionsBack').addEventListener('click',()=>showScreen('menuScreen'));$('creditsBack').addEventListener('click',()=>showScreen('menuScreen'));
+$('speedSelect').addEventListener('change',e=>{options.speed=Number(e.target.value);localStorage.setItem('unremembered-options',JSON.stringify(options));});$('motionToggle').addEventListener('change',e=>{options.reduceMotion=e.target.checked;localStorage.setItem('unremembered-options',JSON.stringify(options));});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{currentTab=t.dataset.tab;renderTab();}));
+$('saveBtn').addEventListener('click',()=>saveGame(true));$('menuReturnBtn').addEventListener('click',()=>{saveGame(false);showScreen('menuScreen');});
+try{const saved=JSON.parse(localStorage.getItem('unremembered-options')||'{}');options={...options,...saved};$('speedSelect').value=String(options.speed);$('motionToggle').checked=!!options.reduceMotion;}catch(e){}
+if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+updateHud();renderTab();$('continueBtn').disabled=!localStorage.getItem('unremembered-save');
 </script>
 </body>
 </html>
