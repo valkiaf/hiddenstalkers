@@ -58,7 +58,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
 @media(min-width:600px){.scene{height:170px}.question-banner{height:130px}#quizScreen .frame{padding:24px}.tabs{border-left:1px solid #62758a;border-right:1px solid #62758a;border-radius:8px 8px 0 0}}
 @media(max-height:740px){.scene{height:112px}.game-layout .story-panel{padding:12px;margin:8px 0}.story-panel .story{font-size:11px;line-height:1.65}.game-layout .frame:not(.story-panel){padding:10px;margin:8px 0}.game-layout{gap:6px}.game-layout .divider{margin:8px 0}.dice-row{min-height:76px;padding-top:6px}.dice-wrap{width:70px;height:70px;flex-basis:70px}}
 
-</style>
+.scene canvas{animation:sceneBreath 7s ease-in-out infinite alternate;filter:saturate(1.16) contrast(1.04)}.scene:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff0a 50%,transparent 78%);animation:sceneSheen 8s linear infinite}.scene:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#07101812 6px)}.scene-tag{z-index:2;background:#080e16dd;border:1px solid #d5b57766;color:#ffe5a9;text-shadow:0 0 8px #ffca6b66}@keyframes sceneBreath{from{filter:saturate(1.05) brightness(.94)}to{filter:saturate(1.25) brightness(1.12)}}@keyframes sceneSheen{0%{transform:translateX(-30%)}100%{transform:translateX(30%)}}</style>
 </head>
 <body>
 <div class="app">
@@ -314,14 +314,33 @@ function renderTab(){
 function useItem(i){const item=state.inventory[i];if(item==='Venda sencilla'||item==='Poción menor'){const heal=item==='Venda sencilla'?6:12;state.hp=Math.min(state.maxHp,state.hp+heal);state.inventory.splice(i,1);log('Usaste '+item+' y recuperaste '+heal+' de vida.');updateHud();renderTab();saveGame();}else{$('actionHint').textContent='No puedes usar este objeto ahora.';}}
 function gameOver(){state.hp=0;updateHud();$('modalTitle').textContent='EL VIAJE TERMINA';$('modalBody').textContent='La oscuridad vuelve a cerrarse sobre ti. No recuerdas quién eras. Quizá esta vez el mundo tampoco te recuerde.\\n\\nLlegaste a la etapa '+state.stage+' y alcanzaste el nivel '+state.level+'.';$('modalActions').innerHTML='<button class="btn primary" id="restartBtn">COMENZAR OTRA VIDA</button><button class="btn ghost" id="closeModal">CERRAR</button>';$('modalBack').classList.add('show');$('restartBtn').onclick=()=>{$('modalBack').classList.remove('show');newGame();};$('closeModal').onclick=()=>$('modalBack').classList.remove('show');localStorage.removeItem('unremembered-save');}
 function drawScene(kind){
- const c=$('sceneCanvas'),ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;const palettes={ruins:['#172b32','#263a36','#52634d','#b5a078'],bad:['#18232b','#303b3a','#5b5548','#b46e62'],complication:['#172934','#34454a','#68746b','#c0aa7b'],neutral:['#1a3034','#385047','#6b765a','#c1b68d'],good:['#203c3a','#466b54','#83916a','#e0c58a'],rare:['#202b43','#454e6c','#8b7c9d','#e6d29c'],boss:['#1b2029','#36323b','#756052','#d97870'],city:['#26363a','#53604e','#a68b62','#e7ca8d'],merchant:['#253a38','#576b50','#b18b57','#f0d69c']};const p=palettes[kind]||palettes.ruins;
- ctx.fillStyle=p[0];ctx.fillRect(0,0,320,150);ctx.fillStyle=p[1];ctx.fillRect(0,88,320,62);
- for(let i=0;i<17;i++){const x=(i*47+13)%320,h=22+(i*31)%45;ctx.fillStyle=p[1];ctx.fillRect(x,87-h,9,h);ctx.fillRect(x-7,87-h,23,7);ctx.fillStyle=p[2];ctx.fillRect(x-4,87-h+7,17,4);}
- ctx.fillStyle=p[2];for(let i=0;i<28;i++){ctx.fillRect((i*67)%320,104+(i*17)%40,3,2);}
- if(kind==='boss'){ctx.fillStyle='#15161d';ctx.fillRect(138,44,42,76);ctx.fillRect(130,55,58,12);ctx.fillStyle=p[3];ctx.fillRect(145,39,28,9);ctx.fillStyle='#d97870';ctx.fillRect(148,58,5,4);ctx.fillRect(165,58,5,4);}
- else if(kind==='city'||kind==='merchant'){ctx.fillStyle='#4b4940';ctx.fillRect(38,50,58,55);ctx.fillRect(34,45,66,10);ctx.fillStyle='#8b7655';ctx.fillRect(46,67,13,38);ctx.fillRect(70,67,13,38);ctx.fillStyle=p[3];ctx.fillRect(45,39,44,5);}
- else{ctx.fillStyle='#111a20';ctx.fillRect(147,68,25,55);ctx.fillRect(140,63,39,8);ctx.fillStyle=p[3];ctx.fillRect(156,82,7,7);}
- for(let i=0;i<12;i++){ctx.fillStyle=i%2?p[3]:p[2];ctx.fillRect((i*29+9)%320,18+(i*23)%60,2,2);}
+ const canvas=$('sceneCanvas'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+ const palettes={ruins:['#172c42','#294a4b','#59705b','#f0c879'],bad:['#1a2338','#35404d','#665b58','#e47d73'],complication:['#1b3044','#3c5661','#74816d','#e2c28b'],neutral:['#1c3b46','#3d625d','#83936b','#e8d29a'],good:['#21494b','#4d795e','#a2a96d','#ffe09a'],rare:['#29294c','#55517a','#a27ca4','#f4dcaa'],boss:['#171d31','#34354b','#65516a','#ff817d'],city:['#284454','#536d65','#b18b62','#f6d89a'],merchant:['#25454a','#56735c','#bc925c','#ffe1a0']};
+ const p=palettes[kind]||palettes.ruins;
+ const sky=ctx.createLinearGradient(0,0,0,150);sky.addColorStop(0,p[0]);sky.addColorStop(.68,p[1]);sky.addColorStop(1,p[2]);ctx.fillStyle=sky;ctx.fillRect(0,0,320,150);
+ ctx.fillStyle='#fff0c8';ctx.globalAlpha=.78;ctx.fillRect(250,19,3,3);ctx.fillRect(271,38,2,2);ctx.fillRect(42,24,2,2);ctx.fillRect(83,48,3,2);ctx.fillRect(202,13,2,2);ctx.globalAlpha=1;
+ ctx.fillStyle=p[3];ctx.globalAlpha=.22;ctx.fillRect(235,19,22,22);ctx.fillRect(240,14,12,32);ctx.globalAlpha=1;
+ ctx.fillStyle=p[1];ctx.beginPath();ctx.moveTo(0,92);ctx.lineTo(38,53);ctx.lineTo(66,85);ctx.lineTo(108,42);ctx.lineTo(145,89);ctx.lineTo(191,57);ctx.lineTo(235,90);ctx.lineTo(279,48);ctx.lineTo(320,88);ctx.lineTo(320,150);ctx.lineTo(0,150);ctx.fill();
+ ctx.fillStyle=p[2];ctx.fillRect(0,105,320,45);
+ for(let i=0;i<18;i++){const x=(i*53+17)%330,h=25+(i*19)%43;ctx.fillStyle=i%3===0?p[2]:p[1];ctx.fillRect(x,100-h,7,h);ctx.fillRect(x-8,100-h+7,23,6);ctx.fillRect(x-4,100-h-2,15,7);ctx.fillStyle=p[3];ctx.globalAlpha=.35;ctx.fillRect(x+2,100-h+14,3,3);ctx.globalAlpha=1;}
+ for(let i=0;i<36;i++){const x=(i*71+9)%320,y=108+(i*17)%38;ctx.fillStyle=i%4===0?p[3]:i%2?p[1]:p[0];ctx.fillRect(x,y,3+(i%3),2);}
+ ctx.fillStyle='#0b121b';ctx.globalAlpha=.28;ctx.fillRect(0,140,320,10);ctx.globalAlpha=1;
+ if(kind==='boss'){
+  ctx.fillStyle='#101522';ctx.fillRect(130,39,60,82);ctx.fillRect(122,53,76,14);ctx.fillRect(138,29,44,15);ctx.fillRect(119,68,15,35);ctx.fillRect(186,68,15,35);
+  ctx.fillStyle=p[3];ctx.fillRect(141,48,9,6);ctx.fillRect(170,48,9,6);ctx.fillRect(153,72,14,5);ctx.fillRect(145,103,30,8);
+  ctx.fillStyle='#f5a16f';ctx.globalAlpha=.65;ctx.fillRect(143,49,4,3);ctx.fillRect(173,49,4,3);ctx.globalAlpha=1;
+  ctx.strokeStyle=p[3];ctx.lineWidth=2;ctx.strokeRect(112,24,96,105);
+ }else if(kind==='city'||kind==='merchant'){
+  ctx.fillStyle='#333b43';ctx.fillRect(28,55,76,61);ctx.fillRect(21,48,90,10);ctx.fillStyle='#765d48';ctx.beginPath();ctx.moveTo(19,50);ctx.lineTo(64,23);ctx.lineTo(113,50);ctx.fill();
+  ctx.fillStyle='#f5cf84';ctx.fillRect(39,70,13,17);ctx.fillRect(79,70,13,17);ctx.fillStyle='#17212a';ctx.fillRect(59,83,15,33);
+  ctx.fillStyle='#e2a65e';ctx.fillRect(225,82,57,5);ctx.fillRect(235,87,5,28);ctx.fillRect(269,87,5,28);ctx.fillStyle='#704e3a';ctx.fillRect(234,65,38,17);ctx.fillStyle='#ffe1a0';ctx.fillRect(246,69,12,8);
+  if(kind==='merchant'){ctx.fillStyle='#b65f58';ctx.fillRect(225,59,57,7);ctx.fillRect(232,54,44,5);}
+ }else{
+  ctx.fillStyle='#111a24';ctx.fillRect(145,69,30,55);ctx.fillRect(137,62,46,9);ctx.fillStyle=p[3];ctx.fillRect(155,81,10,9);ctx.fillRect(150,100,20,5);
+  if(kind==='rare'){ctx.fillStyle=p[3];ctx.globalAlpha=.8;ctx.fillRect(150,47,20,3);ctx.fillRect(158,39,4,19);ctx.fillRect(140,57,40,3);ctx.globalAlpha=1;}
+ }
+ if(kind==='bad'||kind==='boss'){ctx.fillStyle=p[3];ctx.globalAlpha=.25;for(let i=0;i<12;i++)ctx.fillRect((i*31+7)%320,20+(i*19)%95,2,2);ctx.globalAlpha=1;}
+ if(kind==='good'||kind==='rare'){ctx.fillStyle='#fff0a8';ctx.globalAlpha=.65;for(let i=0;i<9;i++){const x=(i*37+19)%320,y=25+(i*23)%100;ctx.fillRect(x,y,3,3);ctx.fillRect(x-2,y+1,7,1);}ctx.globalAlpha=1;}
 }
 function saveGame(show=true){try{const data={...state,screen:'gameScreen',busy:false};localStorage.setItem('unremembered-save',JSON.stringify(data));$('continueBtn').disabled=false;if(show)$('actionHint').textContent='Partida guardada en este dispositivo.';}catch(e){if(show)$('actionHint').textContent='No se pudo guardar la partida.';}}
 function loadGame(){try{const raw=localStorage.getItem('unremembered-save');if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.stats)return false;Object.assign(state,d);state.busy=false;state.screen='gameScreen';showScreen('gameScreen');setTab('story');updateHud();renderTab();drawScene(state.enemy?'boss':state.region.includes('VADO')?'city':'ruins');if(state.enemy){$('eventKicker').textContent='COMBATE';$('eventTitle').textContent=state.enemy.name;$('storyText').textContent='El guardián sigue frente a ti. No hay tiempo para dudar.';renderChoices([{label:'Atacar','desc':'Buscar una abertura.',action:'attack'},{label:'Defender','desc':'Prepararte.',action:'defend'},{label:'Escapar','desc':'Intentar huir.',action:'flee'}]);}else{ $('eventKicker').textContent='VIAJE EN CURSO';$('eventTitle').textContent='El camino continúa';$('storyText').textContent='El mundo sigue ahí, esperando tu siguiente decisión.';renderChoices([{label:'Avanzar','desc':'Descubrir qué hay más allá.',action:'advance'}]);}return true;}catch(e){return false;}}
