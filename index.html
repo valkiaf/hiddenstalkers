@@ -96,6 +96,34 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
 @media(max-width:380px){.dice-stage{gap:7px;padding:8px}.dice-stage-visual{width:86px;height:86px;flex-basis:86px}.dice-stage-copy strong{font-size:7px}.dice-stage-result{font-size:14px}.tab{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.dice-stage.rolling #expeditionDiceCanvas,.continue-expedition:not(:disabled){animation:none}}
 
+
+/* D20 como control principal: centrado e inmóvil en reposo */
+.dice-stage{display:block;margin:10px auto 14px;padding:0;min-height:0;border:0;border-radius:18px;overflow:visible;background:transparent;box-shadow:none}
+.dice-roll-button{position:relative;display:flex;width:100%;min-height:300px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:18px 12px 20px;border:1px solid #806a49;border-radius:18px;color:inherit;background:radial-gradient(ellipse at 50% 38%,#c59a5125,transparent 48%),linear-gradient(160deg,#25374a,#111b29 72%);box-shadow:0 15px 35px #0008,inset 0 1px #fff2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .2s,box-shadow .2s,transform .15s}
+.dice-roll-button:before{content:"";position:absolute;inset:7px;border:1px solid #d8b77a22;border-radius:13px;pointer-events:none}
+.dice-roll-button:after{content:"";position:absolute;left:50%;top:42%;width:145px;height:145px;transform:translate(-50%,-50%);border-radius:50%;background:#e0ad5720;filter:blur(40px);pointer-events:none}
+.dice-roll-button:not(:disabled){border-color:#b49360;box-shadow:0 15px 35px #0008,inset 0 1px #fff2,0 0 22px #d4a65c20}
+.dice-roll-button:not(:disabled):active{transform:scale(.985);border-color:#f3d39b;box-shadow:0 7px 18px #0008,inset 0 2px 8px #0005}
+.dice-roll-button:disabled{cursor:default;opacity:.82}
+.dice-stage-visual{position:relative;z-index:1;width:min(66vw,230px);height:min(66vw,230px);flex:0 0 auto;display:grid;place-items:center;perspective:900px}
+#expeditionDiceCanvas{position:relative;z-index:1;width:100%;height:100%;filter:drop-shadow(0 18px 13px #000b);transform-style:preserve-3d}
+.dice-stage-glow{position:absolute;width:125px;height:125px;border-radius:50%;background:#f6c97832;filter:blur(32px)}
+.dice-stage-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;text-align:center}
+.dice-stage-copy strong{color:#ffe2a2;font:9px/1.8 var(--pixel);letter-spacing:.5px}
+.dice-stage-prompt{color:#8ee0c5;font:7px var(--pixel);letter-spacing:.7px}
+.dice-stage-copy p{max-width:260px;margin:0;color:#b6c3ce;font-size:10px;line-height:1.6}
+.dice-stage-result{position:absolute;z-index:3;right:15px;top:15px;min-width:28px;color:#fff0bd;font:16px var(--pixel);text-shadow:0 0 15px #ffc86c99}
+.dice-stage.rolling #expeditionDiceCanvas{animation:diceToss .72s cubic-bezier(.2,.8,.25,1) infinite alternate}
+.current-event{margin:0 0 12px;padding:15px;border-color:#64758a;background:linear-gradient(145deg,#202e40,#111b29);box-shadow:0 10px 25px #0006,inset 0 1px #ffffff0b}
+.current-event-kicker{display:block;margin-bottom:8px;color:#91d9c3;font:7px var(--pixel);letter-spacing:.5px}
+.current-event .section-title{margin:0 0 9px;color:#f4d59a;font-size:13px;line-height:1.7}
+.current-event-text{margin:0;color:#d2dbe0;font-size:12px;line-height:1.8;white-space:pre-line}
+.expedition-actions{border-radius:12px;background:linear-gradient(145deg,#202e40,#121c29);border-color:#536b80}
+.expedition-actions:has(.choices:empty){display:none}
+.expedition-log{margin-top:12px}
+@media(max-width:380px){.dice-roll-button{min-height:265px;padding:14px 10px 17px}.dice-stage-visual{width:min(62vw,205px);height:min(62vw,205px)}.current-event-text{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.dice-stage.rolling #expeditionDiceCanvas{animation:none}.dice-roll-button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -155,19 +183,26 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
                   <div id="actionHint" class="note" style="text-align:left;margin:5px 0 0">Tus decisiones cambiarán la historia.</div>
                 </div>
         </div>
-        <div class="frame expedition-log">
-          <div class="log-heading"><h2 class="section-title">REGISTRO DE AVENTURA</h2><span>HISTORIA EN TIEMPO REAL</span></div>
-          <div class="log" id="storyLog" aria-live="polite"><p class="log-entry neutral">El viaje comienza...</p></div>
-        </div>
         <section class="dice-stage" aria-label="Dado de veinte caras">
-          <div class="dice-stage-visual"><canvas id="expeditionDiceCanvas" width="220" height="220" aria-label="Dado D20 tridimensional"></canvas><span class="dice-stage-glow"></span></div>
-          <div class="dice-stage-copy"><span class="dice-overline">EL AZAR ESTÁ EN JUEGO</span><strong id="expeditionDiceHeading">EL D20 TE ESPERA</strong><p id="expeditionDiceSub">Cada decisión deja su marca.</p></div>
-          <div class="dice-stage-result" id="expeditionDiceResult">20</div>
+          <button class="dice-roll-button" id="rollDiceButton" type="button" aria-label="Tocar para lanzar el dado de veinte caras">
+            <span class="dice-overline">EL AZAR ESTÁ EN TUS MANOS</span>
+            <span class="dice-stage-visual"><canvas id="expeditionDiceCanvas" width="240" height="240" aria-label="Dado D20 tridimensional"></canvas><span class="dice-stage-glow"></span></span>
+            <span class="dice-stage-copy"><strong id="expeditionDiceHeading">EL D20 TE ESPERA</strong><span class="dice-stage-prompt" id="expeditionDicePrompt">TOCA EL DADO PARA COMENZAR</span><p id="expeditionDiceSub">Tu aventura comienza con una tirada.</p></span>
+            <span class="dice-stage-result" id="expeditionDiceResult">20</span>
+          </button>
+        </section>
+        <section class="frame current-event" id="currentEventPanel" aria-live="polite">
+          <span class="current-event-kicker" id="currentEventKicker">PRÓLOGO · DESPERTAR</span>
+          <h2 class="section-title" id="currentEventTitle">Donde despierta el olvido</h2>
+          <p class="current-event-text" id="currentEventText">El frío te despierta antes que la luz. No sabes tu nombre ni cómo llegaste aquí.</p>
         </section>
         <div class="frame expedition-actions">
-          <div class="rowline" style="display:flex;justify-content:space-between;align-items:center"><h2 class="section-title" style="margin:0">DECISIONES</h2><span class="pill">D20 · DESTINO</span></div>
+          <div class="rowline" style="display:flex;justify-content:space-between;align-items:center"><h2 class="section-title" style="margin:0">DECISIONES</h2><span class="pill">ELIGE TU CAMINO</span></div>
           <div class="choices" id="choices"></div>
-          <button class="btn primary continue-expedition" id="continueExpeditionBtn" type="button" disabled>CONTINUAR EXPEDICIÓN <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="frame expedition-log">
+          <div class="log-heading"><h2 class="section-title">CRÓNICA</h2><span>REGISTRO DE AVENTURA</span></div>
+          <div class="log" id="storyLog" aria-live="polite"><p class="log-entry neutral">El viaje comienza...</p></div>
         </div>
       </div>
       <div class="frame" id="tabPanel"><div id="tabContent"></div></div>
@@ -236,6 +271,7 @@ const EVENTS={
 const state={screen:'menuScreen',stage:0,region:'EL UMBRAL',hp:24,maxHp:24,stamina:10,maxStamina:10,xp:0,level:1,skillPoints:0,coins:5,stats:{FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0},question:0,inventory:['Venda sencilla'],equipment:{weapon:'Cuchillo mellado',armor:'Ropa de viaje'},statusEffects:[],time:6*60+13,enemy:null,mode:'intro',event:null,log:[],busy:false,visited:[],lastRoll:null};
 let options={speed:1,reduceMotion:false},currentTab='story';
 let activeQuestions=[];
+let pendingDiceAction=null;
 const wait=ms=>new Promise(r=>setTimeout(r,options.reduceMotion?30:ms/options.speed));
 function showScreen(id){const target=$(id);if(!target)return;document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));target.classList.add('active');document.querySelector('.app').classList.toggle('playing',id==='gameScreen');state.screen=id;if(id==='gameScreen'){drawExpeditionDice();setTab(currentTab||'story');}window.scrollTo({top:0,behavior:'smooth'});}
 function diceSvg(){return $('rollDice');}
@@ -292,17 +328,35 @@ async function animateRoll(value,heading,sub){
  $('expeditionDiceHeading').textContent=heading;$('expeditionDiceSub').textContent='Resultado de la tirada';$('storyView').querySelector('.dice-stage')?.classList.remove('rolling');
  diceSvg().classList.remove('rolling');await wait(350);state.busy=false;state.lastRoll=value;return value;
 }
-function renderChoices(items){const decisions=items.filter(o=>o.action!=='advance');$('choices').innerHTML=decisions.map((o,i)=>{const p=o.key?Math.round(probability(o.dc,o.key)*100):null;return '<button class="choice" data-choice="'+i+'"><span><strong>'+o.label+'</strong><small>'+o.desc+(o.key?' · D20 + '+o.key+' contra CD '+o.dc:'')+'</small></span><span class="chance">'+(p===null?'—':p+'%')+'</span></button>';}).join('');$('choices').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(decisions[Number(b.dataset.choice)])));$('continueExpeditionBtn').disabled=decisions.length>0||!!state.enemy||state.busy;}
+function setDicePrompt(heading,sub,prompt='TOCA EL DADO PARA LANZAR'){
+ $('expeditionDiceHeading').textContent=heading;$('expeditionDiceSub').textContent=sub;$('expeditionDicePrompt').textContent=prompt;
+ const blocked=state.busy||!!state.enemy&&!pendingDiceAction||$('choices').children.length>0&&!pendingDiceAction;
+ $('rollDiceButton').disabled=blocked;
+ $('rollDiceButton').setAttribute('aria-label',blocked?'Elige una decisión para continuar':'Tocar para lanzar el dado de veinte caras');
+}
+function setCurrentEvent(kicker,title,body){$('currentEventKicker').textContent=kicker||'';$('currentEventTitle').textContent=title||'';$('currentEventText').textContent=body||'';}
+function renderChoices(items){
+ const decisions=items.filter(o=>o.action!=='advance');state.awaitingAdvance=items.some(o=>o.action==='advance');pendingDiceAction=null;
+ $('choices').innerHTML=decisions.map((o,i)=>{const p=o.key?Math.round(probability(o.dc,o.key)*100):null;return '<button class="choice" data-choice="'+i+'"><span><strong>'+o.label+'</strong><small>'+o.desc+(o.key?' · D20 + '+o.key+' contra CD '+o.dc:'')+'</small></span><span class="chance">'+(p===null?'—':p+'%')+'</span></button>';}).join('');
+ $('choices').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(decisions[Number(b.dataset.choice)])));
+ if(decisions.length)setDicePrompt('TU DECISIÓN','Elige una acción. Después toca el dado para resolverla.','ELIGE TU CAMINO');
+ else setDicePrompt(state.awaitingAdvance?'EL CAMINO TE ESPERA':'EL D20 TE ESPERA',state.awaitingAdvance?'El siguiente encuentro aguarda.':'Cada tirada cambia la historia.','TOCA EL DADO PARA CONTINUAR');
+}
 async function choose(o){
  if(state.busy)return;
- if(o.action==='begin'){await actionRoll(o);renderChoices([]);saveGame();return;}
  if(o.action==='advance'){renderChoices([]);return;}
- if(o.action==='attack'){await battleAction('attack');return;}
- if(o.action==='defend'){await battleAction('defend');return;}
- if(o.action==='flee'){await battleAction('flee');return;}
  if(o.action==='buy'){buyItem(o.item,o.price);return;}
- if(o.action==='heal'){state.hp=Math.min(state.maxHp,state.hp+8);state.stamina=state.maxStamina;state.statusEffects=[];$('storyText').textContent='Encuentras un momento de calma. Las vendas limpias y el calor del refugio te permiten recuperar fuerzas.';log('Descansaste y recuperaste vida.');updateHud();renderChoices([{label:'Abandonar el refugio',desc:'Volver al camino.',action:'advance'}]);saveGame();return;}
- await actionRoll(o);
+ if(o.action==='heal'){
+  state.hp=Math.min(state.maxHp,state.hp+8);state.stamina=state.maxStamina;state.statusEffects=[];$('storyText').textContent='Encuentras un momento de calma. Las vendas limpias y el calor del refugio te permiten recuperar fuerzas.';
+  setCurrentEvent('REFUGIO · RECUPERACIÓN','Un respiro entre sombras',$('storyText').textContent);log('Descansaste y recuperaste vida.','positive');updateHud();renderChoices([{label:'Abandonar el refugio',desc:'Volver al camino.',action:'advance'}]);saveGame();return;
+ }
+ pendingDiceAction=o;renderChoices([]);pendingDiceAction=o;setDicePrompt('DECISIÓN PREPARADA',o.label,'TOCA EL DADO PARA LANZAR');saveGame(false);
+}
+async function onDiceTap(){
+ if(state.busy)return;
+ if(pendingDiceAction){const action=pendingDiceAction;pendingDiceAction=null;if(action.action==='attack'||action.action==='defend'||action.action==='flee'){await battleAction(action.action);return;}await actionRoll(action);return;}
+ if(state.enemy||$('choices').children.length)return;
+ await startNextStage();
 }
 async function actionRoll(o){
  const raw=1+Math.floor(Math.random()*20),mod=modifier(o.key),total=raw+mod,need=o.dc-mod;
@@ -323,23 +377,27 @@ async function actionRoll(o){
  $('storyText').textContent+='\\n\\n'+(raw===20?'El resultado supera tus expectativas. El mundo parece contener el aliento.':success?'Tu acción funciona. Encuentras una oportunidad donde antes solo había peligro.':partial?'Lo consigues a medias, pero el esfuerzo deja una marca.':'La acción falla. El precio de intentarlo se hace sentir.');
  log(result+': '+o.label+'.',success?'positive':partial?'neutral':'negative');log(success?'La acción deja una oportunidad a tu favor.':partial?'Lo consigues, aunque el esfuerzo deja una marca.':'La acción falla y sufres las consecuencias.',success?'positive':partial?'neutral':'negative');updateHud();renderChoices([{label:'Continuar el viaje',desc:'El mundo no se detiene.',action:'advance'}]);saveGame();
 }
-function startNextStage(){
- if(state.busy||state.enemy||$('choices').children.length)return;$('continueExpeditionBtn').disabled=true;state.stage++;if(!tickStatuses())return;state.stamina=Math.min(state.maxStamina,state.stamina+(state.statusEffects.some(x=>x.id==='fatigue')?1:2));state.time+=18+Math.floor(Math.random()*25);
- if(state.stage%5===0){showSpecial('boss');return;}
- if(state.stage%4===0){showSpecial('city');return;}
- if(state.stage%3===0){showSpecial('merchant');return;}
- const roll=1+Math.floor(Math.random()*20);resolveEventRoll(roll);
+async function startNextStage(){
+ if(state.busy||state.enemy||pendingDiceAction||$('choices').children.length)return;
+ state.awaitingAdvance=false;state.stage++;if(!tickStatuses())return;
+ state.stamina=Math.min(state.maxStamina,state.stamina+(state.statusEffects.some(x=>x.id==='fatigue')?1:2));state.time+=18+Math.floor(Math.random()*25);
+ const roll=1+Math.floor(Math.random()*20);
+ if(state.stage%5===0){await animateRoll(roll,'TIRADA DE GUARDIÁN','El D20 anuncia un encuentro decisivo.');showSpecial('boss');saveGame();return;}
+ if(state.stage%4===0){await animateRoll(roll,'TIRADA DE REFUGIO','El D20 decide qué lugar aparece.');showSpecial('city');saveGame();return;}
+ if(state.stage%3===0){await animateRoll(roll,'TIRADA DE COMERCIO','El D20 marca el encuentro con el mercader.');showSpecial('merchant');saveGame();return;}
+ await resolveEventRoll(roll);
 }
 async function resolveEventRoll(roll){
  const band=roll===1?'bad':roll<=5?'bad':roll<=9?'complication':roll<=14?'neutral':roll<=19?'good':'rare';
  const list=EVENTS[band],event=list[Math.floor(Math.random()*list.length)];state.event=event;state.mode='event';state.region=({bad:'SENDERO QUEBRADO',complication:'BOSQUE DE NIEBLA',neutral:'CLARO ANTIGUO',good:'TIERRAS VERDES',rare:'UMBRAL VELADO'})[band];state.visited.push({stage:state.stage,region:state.region,title:event.title,kind:band});state.visited=state.visited.slice(-12);drawScene(band);
  await animateRoll(roll,'TIRADA DE ACONTECIMIENTO','El D20 decide qué aparece en tu camino.');
- $('eventKicker').textContent=event.tag+' · ETAPA '+state.stage;$('eventTitle').textContent=event.title;$('storyText').textContent=event.text;
+ $('eventKicker').textContent=event.tag+' · ETAPA '+state.stage;$('eventTitle').textContent=event.title;$('storyText').textContent=event.text;setCurrentEvent(event.tag+' · ETAPA '+state.stage,event.title,event.text);
  $('actionHint').textContent='La tirada '+roll+' ha determinado este encuentro.';narrate('ETAPA '+state.stage+' · '+event.title,band==='good'||band==='rare'?'positive':band==='bad'?'negative':'neutral');narrate(event.text,band==='good'||band==='rare'?'positive':band==='bad'?'negative':'neutral');
  renderChoices(event.choices.map(([label,key,dc])=>({label,desc:'Enfrentar la situación con '+key.toLowerCase()+'.',key,dc})));
  log('La tirada '+roll+' determinó un encuentro '+(band==='good'||band==='rare'?'favorable':band==='bad'?'peligroso':'incierto')+'.',band==='good'||band==='rare'?'positive':band==='bad'?'negative':'neutral');updateHud();saveGame();
 }
 function showSpecial(type){
+ state.mode=type;state.event=null;
  if(type==='boss'){
   state.region='PUERTA DEL VIGÍA';state.visited.push({stage:state.stage,region:state.region,title:'El Vigía Hueco',kind:'boss'});state.visited=state.visited.slice(-12);
   state.enemy={name:'El Vigía Hueco',hp:18+state.level*4,max:18+state.level*4,damage:5+state.level};drawScene('boss');$('eventKicker').textContent='GUARDIÁN · JEFE DE REGIÓN';$('eventTitle').textContent='El Vigía Hueco';$('storyText').textContent='La niebla se retuerce y toma forma. Una figura alta, cubierta de placas agrietadas, bloquea el sendero. Donde debería tener rostro solo hay un hueco oscuro.\\n\\nUna voz aparece dentro de tu cabeza: «Devuelve lo que no recuerdas haber tomado».';
@@ -350,7 +408,7 @@ function showSpecial(type){
   state.region='VADO DE CENIZA';drawScene('city');$('eventKicker').textContent='REFUGIO · ASENTAMIENTO';$('eventTitle').textContent='El Vado de Ceniza';$('storyText').textContent='Tras una jornada de niebla, aparecen luces entre las colinas. Un pequeño asentamiento rodea un puente de piedra. Nadie parece sorprendido de verte, aunque algunos habitantes apartan la mirada.\\n\\nPuedes descansar, intercambiar provisiones o escuchar rumores.';
   $('diceHeading').textContent='LUGAR DESCUBIERTO';$('diceSub').textContent='Un refugio entre etapas.';$('rollResult').textContent='⌂';renderChoices([{label:'Descansar y recuperar vida','desc':'Recupera hasta 8 puntos de vida.',action:'heal'},{label:'Hablar con los habitantes','desc':'Buscar rumores y oportunidades.',key:'CAR',dc:11,reward:4},{label:'Abandonar el asentamiento','desc':'Volver al camino.',action:'advance'}]);log('Llegaste al Vado de Ceniza.','positive');narrate($('storyText').textContent,'neutral');updateHud();return;
  }
- state.region='CAMINO DEL MERCADER';state.visited.push({stage:state.stage,region:state.region,title:'La carreta bajo el olmo',kind:'merchant'});state.visited=state.visited.slice(-12);drawScene('merchant');$('eventKicker').textContent='COMERCIO · VIAJERO';$('eventTitle').textContent='La carreta bajo el olmo';$('storyText').textContent='Una carreta descansa bajo un olmo retorcido. Su dueño, una mujer de ojos claros, ordena frascos y herramientas sobre una manta. «No acepto promesas», dice. «Solo monedas».';$('diceHeading').textContent='MERCADER';$('diceSub').textContent='Tus monedas pueden abrir otras puertas.';$('rollResult').textContent='◈';
+ state.region='CAMINO DEL MERCADER';state.visited.push({stage:state.stage,region:state.region,title:'La carreta bajo el olmo',kind:'merchant'});state.visited=state.visited.slice(-12);drawScene('merchant');$('eventKicker').textContent='COMERCIO · VIAJERO';$('eventTitle').textContent='La carreta bajo el olmo';$('storyText').textContent='Una carreta descansa bajo un olmo retorcido. Su dueño, una mujer de ojos claros, ordena frascos y herramientas sobre una manta. «No acepto promesas», dice. «Solo monedas».';setCurrentEvent('COMERCIO · VIAJERO','La carreta bajo el olmo',$('storyText').textContent);$('diceHeading').textContent='MERCADER';$('diceSub').textContent='Tus monedas pueden abrir otras puertas.';$('rollResult').textContent='◈';
  renderChoices([{label:'Comprar una venda','desc':'Recupera vida al usarla. Cuesta 4 monedas.',action:'buy',item:'Venda sencilla',price:4},{label:'Comprar una poción menor','desc':'Recupera 12 puntos de vida. Cuesta 8 monedas.',action:'buy',item:'Poción menor',price:8},{label:'Intentar negociar','desc':'Carisma contra CD 13. Si funciona, ganas 3 monedas.',key:'CAR',dc:13,reward:3},{label:'Despedirte y continuar','desc':'El camino te espera.',action:'advance'}]);log('Encontraste una mercader.','positive');narrate($('storyText').textContent,'neutral');updateHud();
 }
 function renderEnemyHud(){
