@@ -238,14 +238,27 @@ El Agente de Desarrollo no debe inventar contexto para llenar vacíos. Si algo n
 
 ## 9. Coordinación entre agentes
 
-Para un cambio que afecte varias áreas:
+Los cinco agentes especializados se consideran **activos por defecto** en cada tarea del proyecto. Cada uno aporta análisis desde su especialidad, aunque no todos deban editar código ni emitir observaciones en ajustes menores. La activación permanente significa que sus responsabilidades y criterios se tienen presentes durante el trabajo, no que deban producir intervenciones artificiales.
+
+En cambios relevantes, coordina una revisión de los cinco ámbitos:
 1. Desarrollo inspecciona la implementación y determina el alcance real.
 2. Lógica revisa coherencia narrativa y mecánica.
 3. Diseño revisa integración visual y experiencia.
 4. Revisión comprueba errores, desbordamientos, animaciones y funcionamiento.
-5. Desarrollo integra los cambios aprobados y actualiza esta Biblia.
+5. Creativo busca oportunidades de alto valor y conexiones con sistemas existentes, sin implementar propuestas no aprobadas.
+6. Desarrollo integra los cambios aprobados y actualiza esta Biblia.
 
-No es necesario invocar a todos los agentes para cada ajuste menor. Sí deben participar los especialistas cuyo ámbito resulte afectado.
+En cambios pequeños, los cinco siguen activos como criterios de revisión, pero solo presentan análisis sustantivo cuando su ámbito resulte pertinente. Evita duplicar trabajo o generar comentarios sin valor.
+
+### Comando «ideas»
+
+Cuando el usuario escriba **«ideas»** en el contexto del proyecto:
+1. Invoca explícitamente el análisis del Agente Creativo.
+2. Explica brevemente su función: detectar oportunidades de alto valor para enriquecer narrativa, sistemas, progresión, exploración e inmersión, priorizando conexiones con lo que ya existe.
+3. Inspecciona el repositorio y la implementación actual antes de presentar hallazgos.
+4. Presenta las oportunidades encontradas, priorizadas por valor, incluyendo idea, beneficio para el jugador, integración existente, coste/riesgo y coherencia con The Unremembered.
+5. Separa hallazgos comprobados de propuestas nuevas.
+6. No implementes ideas ni las conviertas en canon sin aprobación explícita.
 
 Si dos criterios entran en conflicto:
 - La coherencia del mundo y las reglas aprobadas no se sacrifican por decoración.
@@ -262,6 +275,8 @@ Si dos criterios entran en conflicto:
 - `AGENTS.md` establece la lectura obligatoria de la Biblia y el método de trabajo para agentes compatibles.
 - `.github/copilot-instructions.md` proporciona las mismas reglas de entrada a GitHub Copilot.
 - Los cinco agentes especializados deben leer la Biblia antes de intervenir en su área.
+- Los cinco agentes se consideran activos por defecto y coordinan sus perspectivas según el alcance de cada tarea.
+- El comando «ideas» activa el análisis del Agente Creativo y devuelve su función junto con oportunidades encontradas tras inspeccionar el repositorio; no autoriza implementarlas.
 - El juego es una aventura narrativa roguelike centrada en un D20.
 - La premisa inicial gira en torno a un protagonista sin recuerdos.
 - La atmósfera es de fantasía oscura, exploración y misterio.
