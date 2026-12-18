@@ -137,9 +137,9 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
       <div class="frame" id="tabPanel"><div id="tabContent"></div></div>
       <div class="game-utility"><button class="btn ghost" id="saveBtn">↧ GUARDAR</button><button class="btn ghost" id="menuReturnBtn">⌂ MENÚ</button></div>
       <nav class="tabs" aria-label="Navegación de aventura">
-        <button class="tab expedition-tab active" data-tab="story"><span class="tab-icon">✦</span>EXPEDICIÓN</button>
         <button class="tab" data-tab="character"><span class="tab-icon">♙</span>PERSONAJE</button>
         <button class="tab" data-tab="inventory"><span class="tab-icon">▣</span>MOCHILA</button>
+        <button class="tab expedition-tab active" data-tab="story"><span class="tab-icon">✦</span>EXPEDICIÓN</button>
         <button class="tab" data-tab="equipment"><span class="tab-icon">⚔</span>EQUIPO</button>
         <button class="tab" data-tab="map"><span class="tab-icon">⌖</span>MAPA</button>
       </nav>
@@ -273,7 +273,7 @@ async function resolveEventRoll(roll){
  await animateRoll(roll,'TIRADA DE ACONTECIMIENTO','El D20 decide qué aparece en tu camino.');
  $('eventKicker').textContent=event.tag+' · ETAPA '+state.stage;$('eventTitle').textContent=event.title;$('storyText').textContent=event.text;
  $('actionHint').textContent='La tirada '+roll+' ha determinado este encuentro.';
- renderChoices(event.choices.map(([label,key,dc])=>({label,desc:'Enfrentar la situación con '+key.toLowerCase()+'.',key,dc})).concat([{label:'Seguir sin intervenir',desc:'Evitar el riesgo y perder algo de tiempo.',action:'advance'}]));
+ renderChoices(event.choices.map(([label,key,dc])=>({label,desc:'Enfrentar la situación con '+key.toLowerCase()+'.',key,dc})).concat([{label:'AVANZAR SIN INTERVENIR',desc:'Dejar atrás el encuentro y continuar la expedición.',action:'advance'}]));
  log('Etapa '+state.stage+': '+event.title+'.');updateHud();saveGame();
 }
 function showSpecial(type){
@@ -352,7 +352,7 @@ async function battleAction(type){
  }else if(state.hp<=0){gameOver();return;}
  else if(state.enemy){
   $('storyText').textContent+='\n\nEl guardián aún permanece en pie. Vida: '+state.enemy.hp+'/'+state.enemy.max+'.';
-  renderChoices([{label:'Atacar de nuevo','desc':'D20 + Fuerza. Un impacto puede cambiar el combate.','action':'attack'},{label:'Defender','desc':'D20 + Destreza. Bloquea o reduce el siguiente golpe.','action':'defend'},{label:'Escapar','desc':'D20 + Destreza contra CD 12.','action':'flee'}]);
+  renderChoices([{label:'Atacar de nuevo','desc':'D20 + Fuerza · cuesta 2 de aguante.','action':'attack'},{label:'Defender','desc':'D20 + Destreza · cuesta 1 de aguante.','action':'defend'},{label:'Escapar','desc':'D20 + Destreza · cuesta 2 de aguante.','action':'flee'}]);
  }
  updateHud();saveGame();
 }
