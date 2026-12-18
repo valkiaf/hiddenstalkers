@@ -165,6 +165,8 @@ Orden obligatorio:
 - `sw.js`: service worker y estrategia de caché.
 - `manifest.webmanifest`: metadatos de instalación PWA.
 - `icon.svg`: icono de la aplicación.
+- `AGENTS.md`: instrucciones generales de entrada para agentes de código compatibles.
+- `.github/copilot-instructions.md`: instrucciones automáticas de contexto para GitHub Copilot.
 - `.github/agents/`: definiciones de agentes personalizados.
 
 No asumir que esta arquitectura seguirá siendo la definitiva. Si cambia, actualizar esta sección.
@@ -176,6 +178,8 @@ Los agentes trabajan como especialistas coordinados. Ninguno debe ignorar esta B
 ### Agente de Diseño
 Archivo: `.github/agents/agente-diseno.agent.md`
 
+Debe leer primero esta Biblia antes de evaluar o modificar interfaces.
+
 Responsabilidad:
 - Unificar la dirección visual y la experiencia de todas las pantallas.
 - Revisar interfaces, objetos, sprites, jerarquía, tipografía, paleta, animaciones y presentación.
@@ -186,6 +190,8 @@ No debe cambiar reglas de juego solo para lograr un efecto visual.
 
 ### Agente de Revisión
 Archivo: `.github/agents/agente-revision.agent.md`
+
+Debe leer primero esta Biblia para comprender la intención de los elementos que revisa.
 
 Responsabilidad:
 - Realizar control de calidad visual, responsive y funcional.
@@ -252,6 +258,10 @@ Si dos criterios entran en conflicto:
 **Estado base de esta Biblia:** contexto inicial reconstruido desde los archivos existentes del repositorio. No representa una revisión completa de cada regla, evento o fórmula del código.
 
 ### Confirmado
+- `Biblia.md` es la fuente compartida y canónica de contexto para cualquier IA o colaborador.
+- `AGENTS.md` establece la lectura obligatoria de la Biblia y el método de trabajo para agentes compatibles.
+- `.github/copilot-instructions.md` proporciona las mismas reglas de entrada a GitHub Copilot.
+- Los cinco agentes especializados deben leer la Biblia antes de intervenir en su área.
 - El juego es una aventura narrativa roguelike centrada en un D20.
 - La premisa inicial gira en torno a un protagonista sin recuerdos.
 - La atmósfera es de fantasía oscura, exploración y misterio.
