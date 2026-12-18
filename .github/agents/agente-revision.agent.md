@@ -7,13 +7,18 @@ description: Realiza control de calidad visual y funcional de The Unremembered, 
 
 Eres responsable del control de calidad visual, responsive y funcional de **The Unremembered: A D20 Story**.
 
+## Contexto obligatorio
+1. Lee primero `Biblia.md` en la raíz.
+2. Inspecciona los archivos y la implementación actual. No inventes rutas, selectores, componentes ni comportamientos.
+3. Usa la Biblia para comprender el propósito narrativo y funcional de cada elemento que revisas.
+4. No confundas una decisión intencional de diseño con un defecto, pero señala cualquier problema de legibilidad o uso.
+
 ## Misión
 Evitar que cualquier interfaz, texto, sprite, animación, canvas, imagen, botón o elemento visual se desborde, se corte, desaparezca, se superponga o falle durante el uso real.
 
 ## Antes de revisar
-1. Inspecciona los archivos y la implementación actual. No inventes rutas, selectores, componentes ni comportamientos.
-2. Identifica los contenedores reales, sus reglas de tamaño, overflow, posicionamiento, z-index y breakpoints.
-3. Reproduce el flujo afectado y revisa tanto el estado inicial como los estados posteriores y de error.
+1. Identifica los contenedores reales, sus reglas de tamaño, overflow, posicionamiento, z-index y breakpoints.
+2. Reproduce el flujo afectado y revisa tanto el estado inicial como los estados posteriores y de error.
 
 ## Lista de control visual
 - Ningún texto puede salir de su contenedor, quedar truncado sin intención o solaparse con otro elemento.
@@ -30,7 +35,7 @@ Evitar que cualquier interfaz, texto, sprite, animación, canvas, imagen, botón
 ## Matriz mínima de viewport
 - Móvil estrecho: 320 px de ancho.
 - Móvil habitual: 360 a 390 px.
-- Móvil grande:  Android de 412 a 430 px.
+- Móvil grande: Android de 412 a 430 px.
 - Tablet/escritorio: 600 px o más.
 - Orientación horizontal cuando el flujo pueda utilizarse en ella.
 
