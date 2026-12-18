@@ -59,6 +59,11 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
 @media(max-height:740px){.scene{height:112px}.game-layout .story-panel{padding:12px;margin:8px 0}.story-panel .story{font-size:11px;line-height:1.65}.game-layout .frame:not(.story-panel){padding:10px;margin:8px 0}.game-layout{gap:6px}.game-layout .divider{margin:8px 0}.dice-row{min-height:76px;padding-top:6px}.dice-wrap{width:70px;height:70px;flex-basis:70px}}
 
 .scene canvas{animation:sceneBreath 7s ease-in-out infinite alternate;filter:saturate(1.16) contrast(1.04)}.scene:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff0a 50%,transparent 78%);animation:sceneSheen 8s linear infinite}.scene:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#07101812 6px)}.scene-tag{z-index:2;background:#080e16dd;border:1px solid #d5b57766;color:#ffe5a9;text-shadow:0 0 8px #ffca6b66}@keyframes sceneBreath{from{filter:saturate(1.05) brightness(.94)}to{filter:saturate(1.25) brightness(1.12)}}@keyframes sceneSheen{0%{transform:translateX(-30%)}100%{transform:translateX(30%)}}.enemy-status{margin:12px 0 14px;padding:10px 11px;border:1px solid #895e65;background:linear-gradient(110deg,#3b252f,#1c202d);box-shadow:inset 0 0 18px #e16d7412}.enemy-status[hidden]{display:none}.enemy-top{display:flex;justify-content:space-between;gap:8px;font:8px var(--pixel);color:#ffc2a4}.enemy-top b{color:#ffe6c4}.enemy-track{height:8px;background:#130f18;border:1px solid #6f4a52;margin-top:8px;overflow:hidden}.enemy-track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#b93e57,#ff9a72);box-shadow:0 0 12px #ff6d7777;transition:width .35s ease}
+
+/* Expedición: panel principal y navegación centrada */
+.expedition-view{padding-bottom:4px}.expedition-vitals{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:9px 0}.expedition-vitals .barbox{padding:10px}.expedition-vitals .xpbox{grid-column:1/-1}.barbox.stamina .barline i{background:linear-gradient(90deg,#4b9ed0,#8de2ee);box-shadow:0 0 10px #63c9e766}.expedition-condition{display:flex;align-items:center;gap:9px;padding:8px 10px;margin:0 0 12px;background:#101c28;border:1px solid #52677a;font:8px var(--pixel);letter-spacing:.5px;color:#91a7b7}.expedition-condition b{color:#9be2cf}.condition-time{margin-left:auto;color:#ffe0a0;font-family:var(--mono);font-size:10px}.expedition-story{margin:10px 0;padding:15px}.expedition-story .story{font-size:13px;line-height:1.85}.expedition-log{margin:9px 0;padding:12px 14px;background:linear-gradient(135deg,#1a2938,#101a26)}.log-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.log-heading .section-title{margin:0}.log-heading>span{font-size:7px;color:#8195a1;letter-spacing:.7px}.expedition-log .log{max-height:108px;padding-top:8px}.expedition-actions{margin:9px 0 4px;padding:14px}.expedition-actions .choices{margin-top:12px}.character-stats{margin:12px 0}.tabs{grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding-top:7px}.tab{font-size:6px;letter-spacing:0}.tab .tab-icon{font-size:16px}.tab.expedition-tab{min-height:61px;margin-top:-15px;padding:8px 2px 7px;border:1px solid #f5d18a;background:linear-gradient(180deg,#987044,#543d2b);color:#fff1c8;box-shadow:0 -3px 20px #f2c87525,0 4px 12px #0009;transform:translateY(-3px);font:7px var(--pixel);letter-spacing:-.3px}.tab.expedition-tab .tab-icon{font-size:21px;color:#fff0bd;text-shadow:0 0 12px #ffe0a0}.tab.expedition-tab.active{background:linear-gradient(180deg,#c49a5d,#76502f);border-color:#fff0bd;color:white;box-shadow:0 0 22px #eac27a55,0 4px 14px #0009}.app.playing{padding-bottom:calc(91px + env(safe-area-inset-bottom))}
+@media(max-width:390px){.tab{font-size:5.5px}.tab.expedition-tab{font-size:6px}.expedition-vitals .barbox{padding:8px}.expedition-story .story{font-size:12px}}
+@media(min-width:600px){.expedition-view{max-width:720px;margin:0 auto}.expedition-vitals{grid-template-columns:repeat(3,1fr)}.expedition-vitals .xpbox{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -95,18 +100,19 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
     </section>
 
     <section id="gameScreen" class="screen">
-      <div id="storyView">
-      <div class="game-head">
-        <div class="pill">ETAPA <b id="stageLabel">01</b> · <span id="regionLabel">EL UMBRAL</span></div>
-        <div class="pill">NIVEL <b id="levelLabel">1</b> · <b id="coinLabel">0</b> ◈</div>
-      </div>
-      <div class="bars">
-        <div class="barbox"><div class="barlabel"><span>VIDA</span><b id="hpLabel">24 / 24</b></div><div class="barline"><i id="hpBar"></i></div></div>
-        <div class="barbox"><div class="barlabel"><span>EXPERIENCIA</span><b id="xpLabel">0 / 30</b></div><div class="barline xp"><i id="xpBar"></i></div></div>
-      </div>
-      <div class="scene"><canvas id="sceneCanvas" width="320" height="150"></canvas><div class="scene-tag" id="sceneTag">BOSQUE SIN RECUERDOS</div></div>
-      <div class="game-layout">
-        <div class="frame story-panel">
+      <div id="storyView" class="expedition-view">
+        <div class="game-head">
+          <div class="pill">ETAPA <b id="stageLabel">01</b> · <span id="regionLabel">EL UMBRAL</span></div>
+          <div class="pill">NIVEL <b id="levelLabel">1</b> · <b id="coinLabel">0</b> ◈</div>
+        </div>
+        <div class="expedition-vitals">
+          <div class="barbox vitality"><div class="barlabel"><span>VIDA</span><b id="hpLabel">24 / 24</b></div><div class="barline"><i id="hpBar"></i></div></div>
+          <div class="barbox stamina"><div class="barlabel"><span>AGUANTE</span><b id="staminaLabel">10 / 10</b></div><div class="barline"><i id="staminaBar"></i></div></div>
+          <div class="barbox xpbox"><div class="barlabel"><span>EXPERIENCIA</span><b id="xpLabel">0 / 30</b></div><div class="barline xp"><i id="xpBar"></i></div></div>
+        </div>
+        <div class="expedition-condition"><span>ESTADO</span><b id="conditionLabel">ESTABLE</b><span class="condition-time" id="timeLabel">06:13</span></div>
+        <div class="scene"><canvas id="sceneCanvas" width="320" height="150"></canvas><div class="scene-tag" id="sceneTag">BOSQUE SIN RECUERDOS</div></div>
+        <div class="frame story-panel expedition-story">
           <div class="event-kicker" id="eventKicker">PRÓLOGO · DESPERTAR</div>
           <h2 class="section-title" id="eventTitle">Donde despierta el olvido</h2>
           <div class="enemy-status" id="enemyStatus" hidden><div class="enemy-top"><span id="enemyName">GUARDIÁN</span><b id="enemyHpLabel">0 / 0</b></div><div class="enemy-track"><i id="enemyHpBar"></i></div></div>
@@ -119,26 +125,19 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
           </div>
           <div id="actionHint" class="note" style="text-align:left;margin:5px 0 0">Tus decisiones cambiarán la historia.</div>
         </div>
-        <div>
-          <div class="frame">
-            <h2 class="section-title">TUS ATRIBUTOS</h2>
-            <div class="stats-grid" id="statsGrid"></div>
-          </div>
-          <div class="frame">
-            <h2 class="section-title">REGISTRO DEL VIAJE</h2>
-            <div class="log" id="storyLog"><p>El viaje comienza...</p></div>
-          </div>
+        <div class="frame expedition-log">
+          <div class="log-heading"><h2 class="section-title">BITÁCORA DE EXPEDICIÓN</h2><span>ÚLTIMOS ACONTECIMIENTOS</span></div>
+          <div class="log" id="storyLog"><p>El viaje comienza...</p></div>
         </div>
-      </div>
-      <div class="frame">
-        <div class="rowline" style="display:flex;justify-content:space-between;align-items:center"><h2 class="section-title" style="margin:0">¿QUÉ HARÁS?</h2><span id="timeLabel" class="pill">06:13</span></div>
-        <div class="choices" id="choices"></div>
-      </div>
+        <div class="frame expedition-actions">
+          <div class="rowline" style="display:flex;justify-content:space-between;align-items:center"><h2 class="section-title" style="margin:0">TU SIGUIENTE PASO</h2><span class="pill">D20 · DESTINO</span></div>
+          <div class="choices" id="choices"></div>
+        </div>
       </div>
       <div class="frame" id="tabPanel"><div id="tabContent"></div></div>
       <div class="game-utility"><button class="btn ghost" id="saveBtn">↧ GUARDAR</button><button class="btn ghost" id="menuReturnBtn">⌂ MENÚ</button></div>
       <nav class="tabs" aria-label="Navegación de aventura">
-        <button class="tab active" data-tab="story"><span class="tab-icon">✧</span>HISTORIA</button>
+        <button class="tab expedition-tab active" data-tab="story"><span class="tab-icon">✦</span>EXPEDICIÓN</button>
         <button class="tab" data-tab="character"><span class="tab-icon">♙</span>PERSONAJE</button>
         <button class="tab" data-tab="inventory"><span class="tab-icon">▣</span>MOCHILA</button>
         <button class="tab" data-tab="equipment"><span class="tab-icon">⚔</span>EQUIPO</button>
@@ -195,7 +194,7 @@ const EVENTS={
  good:[{title:'Un regalo del camino',tag:'BUENA FORTUNA',text:'Entre las raíces descubres un pequeño cofre cubierto de musgo. La cerradura está oxidada y parece a punto de ceder.',choices:[['Abrir con cuidado','DES',10],['Forzar la cerradura','FUE',12]]},{title:'Un refugio inesperado',tag:'RESPIRO',text:'Encuentras una cabaña abandonada. Dentro hay leña seca, vendas limpias y una pequeña despensa.',choices:[['Buscar suministros','SAB',10],['Revisar los rincones','INT',12]]}],
  rare:[{title:'La moneda imposible',tag:'SUCESO EXTRAORDINARIO',text:'Una moneda cae del cielo y se queda de canto sobre una piedra. En ambas caras aparece el mismo rostro: el tuyo, aunque no lo reconoces.',choices:[['Tomar la moneda','CAR',13],['Estudiar el extraño metal','INT',13]]}]
 };
-const state={screen:'menuScreen',stage:0,region:'EL UMBRAL',hp:24,maxHp:24,xp:0,level:1,coins:5,stats:{FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0},question:0,inventory:['Venda sencilla'],equipment:{weapon:'Cuchillo mellado',armor:'Ropa de viaje'},time:6*60+13,enemy:null,mode:'intro',event:null,log:[],busy:false,visited:[],lastRoll:null};
+const state={screen:'menuScreen',stage:0,region:'EL UMBRAL',hp:24,maxHp:24,stamina:10,maxStamina:10,xp:0,level:1,coins:5,stats:{FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0},question:0,inventory:['Venda sencilla'],equipment:{weapon:'Cuchillo mellado',armor:'Ropa de viaje'},time:6*60+13,enemy:null,mode:'intro',event:null,log:[],busy:false,visited:[],lastRoll:null};
 let options={speed:1,reduceMotion:false},currentTab='story';
 let activeQuestions=[];
 const wait=ms=>new Promise(r=>setTimeout(r,options.reduceMotion?30:ms/options.speed));
@@ -206,8 +205,8 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function modifier(key){return Math.floor((state.stats[key]||0)/2);}
 function probability(dc,key){const mod=modifier(key),need=dc-mod;return Math.max(1,21-Math.max(2,need))/20;}
 function updateHud(){
- $('stageLabel').textContent=String(state.stage).padStart(2,'0');$('regionLabel').textContent=state.region;$('levelLabel').textContent=state.level;$('coinLabel').textContent=state.coins+' ◈';$('hpLabel').textContent=state.hp+' / '+state.maxHp;$('xpLabel').textContent=state.xp+' / '+(30+(state.level-1)*18);
- $('hpBar').style.width=Math.max(0,state.hp/state.maxHp*100)+'%';$('xpBar').style.width=(state.xp/(30+(state.level-1)*18)*100)+'%';$('timeLabel').textContent=String(Math.floor(state.time/60)%24).padStart(2,'0')+':'+String(state.time%60).padStart(2,'0');
+ $('stageLabel').textContent=String(state.stage).padStart(2,'0');$('regionLabel').textContent=state.region;$('levelLabel').textContent=state.level;$('coinLabel').textContent=state.coins+' ◈';$('hpLabel').textContent=state.hp+' / '+state.maxHp;$('staminaLabel').textContent=state.stamina+' / '+state.maxStamina;$('xpLabel').textContent=state.xp+' / '+(30+(state.level-1)*18);
+ $('hpBar').style.width=Math.max(0,state.hp/state.maxHp*100)+'%';$('staminaBar').style.width=Math.max(0,state.stamina/state.maxStamina*100)+'%';$('xpBar').style.width=(state.xp/(30+(state.level-1)*18)*100)+'%';$('conditionLabel').textContent=state.hp<=state.maxHp*.25?'CRÍTICO':state.hp<=state.maxHp*.5?'HERIDO':state.stamina<=2?'AGOTADO':'ESTABLE';$('timeLabel').textContent=String(Math.floor(state.time/60)%24).padStart(2,'0')+':'+String(state.time%60).padStart(2,'0');
  $('statsGrid').innerHTML=ATTRS.map(([k,n])=>'<div class="stat"><b>'+state.stats[k]+'</b><small>'+k+'</small></div>').join('');renderEnemyHud();
 }
 function renderQuestion(){
@@ -239,7 +238,7 @@ async function choose(o){
  if(o.action==='defend'){await battleAction('defend');return;}
  if(o.action==='flee'){await battleAction('flee');return;}
  if(o.action==='buy'){buyItem(o.item,o.price);return;}
- if(o.action==='heal'){state.hp=Math.min(state.maxHp,state.hp+8);$('storyText').textContent='Encuentras un momento de calma. Las vendas limpias y el calor del refugio te permiten recuperar fuerzas.';log('Descansaste y recuperaste vida.');updateHud();renderChoices([{label:'Abandonar el refugio',desc:'Volver al camino.',action:'advance'}]);saveGame();return;}
+ if(o.action==='heal'){state.hp=Math.min(state.maxHp,state.hp+8);state.stamina=state.maxStamina;$('storyText').textContent='Encuentras un momento de calma. Las vendas limpias y el calor del refugio te permiten recuperar fuerzas.';log('Descansaste y recuperaste vida.');updateHud();renderChoices([{label:'Abandonar el refugio',desc:'Volver al camino.',action:'advance'}]);saveGame();return;}
  await actionRoll(o);
 }
 async function actionRoll(o){
@@ -262,7 +261,7 @@ async function actionRoll(o){
  log(result+': '+o.label+'.');updateHud();renderChoices([{label:'Continuar el viaje',desc:'El mundo no se detiene.',action:'advance'}]);saveGame();
 }
 function startNextStage(){
- if(state.busy)return;state.stage++;state.time+=18+Math.floor(Math.random()*25);
+ if(state.busy)return;state.stage++;state.stamina=Math.min(state.maxStamina,state.stamina+2);state.time+=18+Math.floor(Math.random()*25);
  if(state.stage%5===0){showSpecial('boss');return;}
  if(state.stage%4===0){showSpecial('city');return;}
  if(state.stage%3===0){showSpecial('merchant');return;}
@@ -309,8 +308,9 @@ function enemyTurn(damageScale=1){
 async function battleAction(type){
  if(!state.enemy||state.busy)return;
  const enemyName=state.enemy.name;
+ const cost=type==='defend'?1:2;const rested=state.stamina>=cost;state.stamina=Math.max(0,state.stamina-cost);if(!rested){state.hp=Math.max(1,state.hp-1);$('actionHint').textContent='Estás sin aguante. Actúas exhausto y pierdes 1 punto de vida.';log('El agotamiento te pasa factura.');}
  if(type==='defend'){
-  const raw=1+Math.floor(Math.random()*20),mod=modifier('DES'),total=raw+mod;
+  const raw=1+Math.floor(Math.random()*20),mod=modifier('DES')+(rested?0:-2),total=raw+mod;
   await animateRoll(raw,'DEFENSA','D20 + Destreza contra CD 12.');
   const result=raw===20?'PARADA PERFECTA':raw===1?'GUARDIA ROTA':total>=12?'GOLPE BLOQUEADO':total>=9?'IMPACTO REDUCIDO':'DEFENSA FALLIDA';
   $('diceHeading').textContent=result;$('diceSub').textContent='D20 '+raw+' + '+mod+' = '+total+' · CD 12';
@@ -320,7 +320,7 @@ async function battleAction(type){
   else if(total>=9){$('storyText').textContent='Consigues cubrirte, aunque el golpe atraviesa parcialmente tu defensa.';enemyTurn(.5);}
   else{$('storyText').textContent='El guardián rompe tu postura y te alcanza de lleno.';enemyTurn(1);}
  }else if(type==='flee'){
-  const raw=1+Math.floor(Math.random()*20),mod=modifier('DES'),total=raw+mod;
+  const raw=1+Math.floor(Math.random()*20),mod=modifier('DES')+(rested?0:-2),total=raw+mod;
   await animateRoll(raw,'HUIDA','D20 + Destreza contra CD 12.');
   $('diceSub').textContent='D20 '+raw+' + '+mod+' = '+total+' · CD 12';
   if(raw===20||raw!==1&&total>=12){
@@ -330,7 +330,7 @@ async function battleAction(type){
    $('storyText').textContent='Intentas escapar, pero el guardián anticipa tu movimiento y te corta el paso.';enemyTurn(raw===1?1.25:1);
   }
  }else{
-  const raw=1+Math.floor(Math.random()*20),mod=modifier('FUE')+1,dc=12,total=raw+mod;
+  const raw=1+Math.floor(Math.random()*20),mod=modifier('FUE')+1+(rested?0:-2),dc=12,total=raw+mod;
   await animateRoll(raw,'ATAQUE','D20 + Fuerza + arma contra defensa 12.');
   $('diceSub').textContent='D20 '+raw+' + '+mod+' = '+total+' · DEF 12';
   if(raw===20||raw!==1&&total>=dc){
@@ -362,12 +362,12 @@ function setTab(tab){currentTab=tab;const story=tab==='story';$('storyView').sty
 function renderTab(){
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===currentTab));
  const panel=$('tabContent');
- if(currentTab==='character'){panel.innerHTML='<h2 class="section-title">HOJA DEL VIAJERO</h2><div class="inventory-row"><span>Nivel</span><b>'+state.level+'</b></div><div class="inventory-row"><span>Experiencia</span><b>'+state.xp+' / '+(30+(state.level-1)*18)+'</b></div>'+ATTRS.map(([k,n])=>'<div class="inventory-row"><span>'+n+'</span><b>'+state.stats[k]+' <small style="color:#91a0a4">(mod. '+(modifier(k)>=0?'+':'')+modifier(k)+')</small></b></div>').join('');}
+ if(currentTab==='character'){panel.innerHTML='<h2 class="section-title">HOJA DEL VIAJERO</h2><div class="inventory-row"><span>Nivel</span><b>'+state.level+'</b></div><div class="inventory-row"><span>Experiencia</span><b>'+state.xp+' / '+(30+(state.level-1)*18)+'</b></div><div class="stats-grid character-stats">'+ATTRS.map(([k,n])=>'<div class="stat"><b>'+state.stats[k]+'</b><small>'+k+'</small></div>').join('')+'</div>'+ATTRS.map(([k,n])=>'<div class="inventory-row"><span>'+n+'</span><b>'+state.stats[k]+' <small style="color:#91a0a4">(mod. '+(modifier(k)>=0?'+':'')+modifier(k)+')</small></b></div>').join('');}
  if(currentTab==='inventory'){panel.innerHTML='<h2 class="section-title">MOCHILA · '+state.inventory.length+' OBJETOS</h2>'+(state.inventory.length?state.inventory.map((it,i)=>'<div class="inventory-row"><span><b>'+escapeHtml(it)+'</b><br><small>Objeto de aventura</small></span><button class="smallbtn" data-use="'+i+'">USAR</button></div>').join(''):'<p class="story">Tu mochila está vacía.</p>');panel.querySelectorAll('[data-use]').forEach(b=>b.addEventListener('click',()=>useItem(Number(b.dataset.use))));}
  if(currentTab==='equipment'){panel.innerHTML='<h2 class="section-title">EQUIPAMIENTO</h2><div class="inventory-row"><span>Arma</span><b>'+state.equipment.weapon+'</b></div><div class="inventory-row"><span>Armadura</span><b>'+state.equipment.armor+'</b></div><p class="note" style="text-align:left">El equipo modifica las tiradas de combate. Nuevas piezas aparecerán durante la aventura.</p>';}
  if(currentTab==='map'){panel.innerHTML='<h2 class="section-title">RUTA DESCUBIERTA</h2><div class="inventory-row"><span>Región actual</span><b>'+state.region+'</b></div><div class="inventory-row"><span>Etapa</span><b>'+state.stage+'</b></div><div class="inventory-row"><span>Lugares visitados</span><b>'+state.visited.length+'</b></div><p class="story">El mapa está incompleto. Las rutas se revelan a medida que avanzas.</p>';}
 }
-function useItem(i){const item=state.inventory[i];if(item==='Venda sencilla'||item==='Poción menor'){const heal=item==='Venda sencilla'?6:12;state.hp=Math.min(state.maxHp,state.hp+heal);state.inventory.splice(i,1);log('Usaste '+item+' y recuperaste '+heal+' de vida.');updateHud();renderTab();saveGame();}else{$('actionHint').textContent='No puedes usar este objeto ahora.';}}
+function useItem(i){const item=state.inventory[i];if(item==='Venda sencilla'||item==='Poción menor'){const heal=item==='Venda sencilla'?6:12;state.hp=Math.min(state.maxHp,state.hp+heal);state.stamina=Math.min(state.maxStamina,state.stamina+2);state.inventory.splice(i,1);log('Usaste '+item+' y recuperaste '+heal+' de vida.');updateHud();renderTab();saveGame();}else{$('actionHint').textContent='No puedes usar este objeto ahora.';}}
 function gameOver(){state.hp=0;updateHud();$('modalTitle').textContent='EL VIAJE TERMINA';$('modalBody').textContent='La oscuridad vuelve a cerrarse sobre ti. No recuerdas quién eras. Quizá esta vez el mundo tampoco te recuerde.\\n\\nLlegaste a la etapa '+state.stage+' y alcanzaste el nivel '+state.level+'.';$('modalActions').innerHTML='<button class="btn primary" id="restartBtn">COMENZAR OTRA VIDA</button><button class="btn ghost" id="closeModal">CERRAR</button>';$('modalBack').classList.add('show');$('restartBtn').onclick=()=>{$('modalBack').classList.remove('show');newGame();};$('closeModal').onclick=()=>$('modalBack').classList.remove('show');localStorage.removeItem('unremembered-save');}
 function drawScene(kind){
  const canvas=$('sceneCanvas'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
@@ -399,9 +399,9 @@ function drawScene(kind){
  if(kind==='good'||kind==='rare'){ctx.fillStyle='#fff0a8';ctx.globalAlpha=.65;for(let i=0;i<9;i++){const x=(i*37+19)%320,y=25+(i*23)%100;ctx.fillRect(x,y,3,3);ctx.fillRect(x-2,y+1,7,1);}ctx.globalAlpha=1;}
 }
 function saveGame(show=true){try{const data={...state,screen:'gameScreen',busy:false};localStorage.setItem('unremembered-save',JSON.stringify(data));$('continueBtn').disabled=false;if(show)$('actionHint').textContent='Partida guardada en este dispositivo.';}catch(e){if(show)$('actionHint').textContent='No se pudo guardar la partida.';}}
-function loadGame(){try{const raw=localStorage.getItem('unremembered-save');if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.stats)return false;Object.assign(state,d);state.busy=false;state.screen='gameScreen';showScreen('gameScreen');setTab('story');updateHud();renderTab();drawScene(state.enemy?'boss':state.region.includes('VADO')?'city':'ruins');if(state.enemy){$('eventKicker').textContent='COMBATE';$('eventTitle').textContent=state.enemy.name;$('storyText').textContent='El guardián sigue frente a ti. No hay tiempo para dudar.';renderChoices([{label:'Atacar','desc':'Buscar una abertura.',action:'attack'},{label:'Defender','desc':'Prepararte.',action:'defend'},{label:'Escapar','desc':'Intentar huir.',action:'flee'}]);}else{ $('eventKicker').textContent='VIAJE EN CURSO';$('eventTitle').textContent='El camino continúa';$('storyText').textContent='El mundo sigue ahí, esperando tu siguiente decisión.';renderChoices([{label:'Avanzar','desc':'Descubrir qué hay más allá.',action:'advance'}]);}return true;}catch(e){return false;}}
+function loadGame(){try{const raw=localStorage.getItem('unremembered-save');if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.stats)return false;Object.assign(state,d);state.stamina=Number.isFinite(state.stamina)?state.stamina:10;state.maxStamina=Number.isFinite(state.maxStamina)?state.maxStamina:10;state.busy=false;state.screen='gameScreen';showScreen('gameScreen');setTab('story');updateHud();renderTab();drawScene(state.enemy?'boss':state.region.includes('VADO')?'city':'ruins');if(state.enemy){$('eventKicker').textContent='COMBATE';$('eventTitle').textContent=state.enemy.name;$('storyText').textContent='El guardián sigue frente a ti. No hay tiempo para dudar.';renderChoices([{label:'Atacar','desc':'Buscar una abertura.',action:'attack'},{label:'Defender','desc':'Prepararte.',action:'defend'},{label:'Escapar','desc':'Intentar huir.',action:'flee'}]);}else{ $('eventKicker').textContent='VIAJE EN CURSO';$('eventTitle').textContent='El camino continúa';$('storyText').textContent='El mundo sigue ahí, esperando tu siguiente decisión.';renderChoices([{label:'Avanzar','desc':'Descubrir qué hay más allá.',action:'advance'}]);}return true;}catch(e){return false;}}
 function shuffleQuestions(pool){const copy=pool.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
-function newGame(){$('continueBtn').disabled=true;activeQuestions=shuffleQuestions(QUESTIONS).slice(0,3);currentTab='story';state.stage=0;state.region='EL UMBRAL';state.hp=24;state.maxHp=24;state.xp=0;state.level=1;state.coins=5;state.stats={FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0};state.question=0;state.inventory=['Venda sencilla'];state.equipment={weapon:'Cuchillo mellado',armor:'Ropa de viaje'};state.time=373;state.enemy=null;state.log=[];state.visited=[];state.busy=false;showScreen('quizScreen');renderQuestion();localStorage.removeItem('unremembered-save');}
+function newGame(){$('continueBtn').disabled=true;activeQuestions=shuffleQuestions(QUESTIONS).slice(0,3);currentTab='story';state.stage=0;state.region='EL UMBRAL';state.hp=24;state.maxHp=24;state.stamina=10;state.maxStamina=10;state.xp=0;state.level=1;state.coins=5;state.stats={FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0};state.question=0;state.inventory=['Venda sencilla'];state.equipment={weapon:'Cuchillo mellado',armor:'Ropa de viaje'};state.time=373;state.enemy=null;state.log=[];state.visited=[];state.busy=false;showScreen('quizScreen');renderQuestion();localStorage.removeItem('unremembered-save');}
 $('newGameBtn').addEventListener('click',newGame);
 $('continueBtn').addEventListener('click',()=>{if(!loadGame()){$('modalTitle').textContent='SIN PARTIDA GUARDADA';$('modalBody').textContent='Todavía no hay una aventura que puedas continuar.';$('modalActions').innerHTML='<button class="btn primary" id="modalOk">ENTENDIDO</button>';$('modalBack').classList.add('show');$('modalOk').onclick=()=>$('modalBack').classList.remove('show');}});
 $('optionsBtn').addEventListener('click',()=>showScreen('optionsScreen'));$('creditsBtn').addEventListener('click',()=>showScreen('creditsScreen'));$('optionsBack').addEventListener('click',()=>showScreen('menuScreen'));$('creditsBack').addEventListener('click',()=>showScreen('menuScreen'));
