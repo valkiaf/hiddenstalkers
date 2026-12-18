@@ -126,7 +126,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
 
 
 #diceBoxHost{position:relative;z-index:2;width:100%;height:100%;overflow:hidden;border-radius:50%;pointer-events:none;filter:drop-shadow(0 16px 13px #000b)}
-#diceBoxHost canvas.dice-box-canvas{display:block!important;width:100%!important;height:100%!important;touch-action:none}
+#diceBoxHost canvas.dice-box-canvas{position:absolute;inset:0;display:block!important;width:100%!important;height:100%!important;touch-action:none}
 #diceBoxHost.dice-engine-fallback{display:grid;place-items:center}
 #diceBoxHost.dice-engine-fallback:before{content:"D20";display:grid;place-items:center;width:78%;height:78%;clip-path:polygon(50% 0,93% 25%,82% 78%,50% 100%,18% 78%,7% 25%);background:linear-gradient(145deg,#f1d39a,#8a6032 60%,#352719);color:#fff0c7;font:18px var(--pixel);text-shadow:0 2px 5px #3b2814;filter:drop-shadow(0 0 18px #ffcb6b88)}
 .dice-stage.rolling #diceBoxHost{filter:drop-shadow(0 0 22px #f6c97899)}
@@ -285,12 +285,12 @@ async function initDiceEngine(){
  if(diceEngineFailed)return false;
  if(diceEnginePromise)return diceEnginePromise;
  diceEnginePromise=(async()=>{
-  const {default:DiceBox}=await import('https://cdn.jsdelivr.net/npm/@3d-dice/dice-box@1.1.4/dist/dice-box.es.js');
+  const {default:DiceBox}=await import('https://unpkg.com/@3d-dice/dice-box@1.1.4/dist/dice-box.es.min.js');
   diceEngine=new DiceBox({
    container:'#diceBoxHost',
    id:'unremembered-dice-canvas',
-   origin:'',
-   assetPath:'https://cdn.jsdelivr.net/npm/@3d-dice/dice-box@1.1.4/dist/assets/',
+   origin:'https://unpkg.com/@3d-dice/dice-box@1.1.4/dist/',
+   assetPath:'assets/',
    theme:'default',
    themeColor:DICE_THEME_COLOR,
    scale:4.5,
