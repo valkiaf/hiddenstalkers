@@ -2,785 +2,139 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10130f">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090d16">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hidden Stalkers">
-<meta name="description" content="Hidden Stalkers: un RPG de fantasía oscura donde cada decisión deja huella.">
-<title>Hidden Stalkers | La tercera campanada</title>
+<meta name="description" content="Hidden Stalkers: un pinball RPG de fantasía oscura.">
+<title>Hidden Stalkers | Dungeon Pinball</title>
 <style>
-:root{color-scheme:dark;--bg:#10130f;--panel:#1a2119;--panel2:#222a20;--line:#46513d;--ink:#eee8d7;--muted:#aaa993;--gold:#dfbd70;--gold2:#a88b4e;--green:#a9c18a;--red:#c77968;--blue:#8daeb0;--shadow:#0009}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);font:15px/1.65 Georgia,serif;background:radial-gradient(ellipse at 50% -15%,#39462e 0,#1a2118 42%,var(--bg) 78%);background-size:160% 160%;animation:worldBreath 28s ease-in-out infinite alternate}
-body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
-body:before{opacity:.22;background-image:radial-gradient(1px 1px at 12% 18%,#fff2 99%,transparent),radial-gradient(1px 1px at 78% 26%,#f1dca0 99%,transparent),radial-gradient(1.5px 1.5px at 43% 72%,#fff2 99%,transparent),radial-gradient(1px 1px at 91% 83%,#f1dca0 99%,transparent);background-size:260px 260px}
-body:after{opacity:.07;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px)}
-button,input{font:inherit}
-button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
-a{color:var(--gold)}
-.wrap{width:min(100% - 26px,850px);margin:auto;padding:20px 0 38px}
-.brand{text-align:center;margin:4px 0 18px}
-.sigil{color:var(--gold);letter-spacing:9px;font-size:21px;text-shadow:0 0 20px #dfbd7044}
-.brand h1{font:normal clamp(27px,7vw,43px)/1.15 Georgia,serif;letter-spacing:clamp(3px,1vw,7px);color:#f2dfb4;margin:0;text-shadow:0 3px 22px #dfbd7022}
-.subtitle,.eyebrow,.micro{font:10px/1.5 system-ui,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-.subtitle{letter-spacing:3px;margin-top:5px}
-#app{animation:fadeUp .45s ease both}
-.panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#242d21ed,#151b15f2);border:1px solid var(--line);border-radius:11px;padding:clamp(15px,3.5vw,23px);margin:13px 0;box-shadow:0 15px 38px #0005,inset 0 1px #ffffff08;backdrop-filter:blur(7px)}
-.panel:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background:linear-gradient(135deg,#fff2,transparent 35% 70%,#dfbd700d)}
-.panel>*{position:relative}
-h2{font:normal clamp(23px,5vw,30px)/1.25 Georgia,serif;color:#f0ddb0;margin:4px 0 12px}
-h3{font:normal 19px Georgia,serif;color:#e7d5a9;margin:8px 0}
-p{margin:9px 0}
-.muted{color:var(--muted)}
-.intro{font-size:clamp(17px,3vw,20px);line-height:1.55;color:#e1dac5}
-.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:17px 0}
-.field{display:block;margin:15px 0 6px;font:12px system-ui;color:#c4b994}
-input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:7px;background:#10150f;color:var(--ink);font:16px system-ui;transition:border-color .2s,box-shadow .2s}
-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #dfbd7018}
-.btn{position:relative;display:inline-flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:47px;padding:11px 15px;margin-top:12px;border:1px solid #a48a53;border-radius:7px;background:linear-gradient(180deg,#927748,#6d5935);color:#fff0c8;font:600 13px system-ui;letter-spacing:.4px;box-shadow:0 4px 0 #43351f,0 9px 20px #0004;overflow:hidden;transition:transform .18s,filter .2s,box-shadow .2s,border-color .2s}
-.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#fff2 48%,transparent 72%);transform:translateX(-130%);transition:transform .65s}
-.btn:hover:after{transform:translateX(130%)}
-.btn:hover{filter:brightness(1.12);transform:translateY(-2px);box-shadow:0 6px 0 #43351f,0 13px 25px #0005}
-.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #43351f}
-.btn.secondary{background:linear-gradient(180deg,#303a2c,#20281f);border-color:#526048;color:#e9e4d4;box-shadow:0 3px 0 #10150f}
-.btn.ghost{background:#10160f88;border-color:var(--line);box-shadow:none;color:#d5cfbd}
-.btn.small{width:auto;min-height:35px;margin:4px 3px 4px 0;padding:7px 11px;font-size:11px}
-.btn.danger{background:linear-gradient(180deg,#77463e,#512d29);border-color:#a56b5e;box-shadow:0 3px 0 #301b19}
-.classes{display:grid;grid-template-columns:1fr;gap:9px}
-.class-option,.choice,.item-card,.map-stop{width:100%;text-align:left;background:linear-gradient(145deg,#283126,#1b221a);color:var(--ink);border:1px solid #48533f;border-radius:8px;padding:13px;transition:transform .18s,border-color .2s,background .2s,box-shadow .2s}
-.class-option:hover,.choice:hover,.item-card:hover{transform:translateY(-2px);border-color:#b49a5b;background:#303a2b;box-shadow:0 8px 18px #0004}
-.class-option.selected{border-color:var(--gold);background:linear-gradient(145deg,#403a27,#25291e);box-shadow:inset 0 0 0 1px #dfbd7055,0 0 20px #dfbd7014}
-.class-top{display:flex;align-items:center;gap:12px}
-.class-icon{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border:1px solid #827044;border-radius:9px;background:#161b13;font-size:24px}
-.class-option strong{display:block;color:#f0ddb0;font-size:16px}
-.class-option small,.choice em{display:block;color:#b9b39f;font:12px/1.5 system-ui;margin-top:3px}
-.class-stats{font:10px system-ui;color:#d4c18e;margin-top:8px;letter-spacing:.5px}
-.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.statbox{min-width:0;background:#10160f;border:1px solid #394431;padding:9px 6px;border-radius:7px;text-align:center}
-.statbox b{display:block;color:var(--gold);font:600 18px system-ui;white-space:nowrap}
-.statbox span{font:9px system-ui;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
-.bar{height:6px;background:#080c08;border-radius:20px;overflow:hidden;margin-top:7px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#78905d,#bbcf8c);box-shadow:0 0 10px #a9c18a77;transition:width .5s}
-.bar.xp i{background:linear-gradient(90deg,#8a7442,#e5c77d)}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:7px 2px}
-.save-state{font:10px system-ui;color:var(--green);letter-spacing:.4px}
-.save-state:before{content:"●";margin-right:6px}
-.hero-hud{display:grid;grid-template-columns:1fr auto;gap:13px;align-items:center}
-.hero-name{font:normal 19px Georgia;color:#f1dfb4}
-.hero-meta{font:10px system-ui;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
-.hud-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.hud-actions .btn{margin:0}
-.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:13px 0}
-.nav button{min-width:0;padding:9px 3px;border:1px solid #3e4938;border-radius:7px;background:#171e17;color:#aaa993;font:10px system-ui;letter-spacing:.2px;transition:all .2s}
-.nav button span{display:block;font-size:17px;margin-bottom:2px}
-.nav button.active{color:#f1dca9;border-color:#a48a53;background:linear-gradient(180deg,#393522,#25271c);box-shadow:inset 0 -2px var(--gold)}
-.scene-art{height:clamp(142px,30vw,205px);border:1px solid #596046;border-radius:8px;margin-bottom:18px;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#a58b4a88,transparent 45%),linear-gradient(180deg,#35432f,#131a14)}
-.scene-art:before{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 50% 50%,#e0bd6928,transparent 50%);animation:glow 8s ease-in-out infinite alternate}
-.scene-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#fff1 6px);opacity:.45}
-.art-symbol{position:relative;z-index:1;font:clamp(58px,15vw,84px)/1 monospace;filter:drop-shadow(0 7px 0 #080b08) drop-shadow(0 0 18px #dfbd7055);animation:float 4s ease-in-out infinite}
-.scene-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;shape-rendering:crispEdges;filter:drop-shadow(0 5px 8px #0006)}
-.enemy-art{animation:enemyBreath 3s ease-in-out infinite}
-@keyframes enemyBreath{0%,100%{transform:translateY(1px);filter:drop-shadow(0 4px 0 #090909)}50%{transform:translateY(-3px);filter:drop-shadow(0 7px 5px #c7796855)}}
-.scene-kicker{font:10px system-ui;letter-spacing:2px;color:#c8b477;text-transform:uppercase}
-.story{white-space:pre-line;font-size:clamp(16px,2.5vw,18px);line-height:1.85;color:#e1dccd}
-.story:first-letter{color:#e3c77f}
-.choices{display:grid;grid-template-columns:1fr;gap:9px;margin-top:18px}
-.choice{position:relative;overflow:hidden;padding:14px 15px}
-.choice .choice-title{display:flex;gap:10px;align-items:flex-start;font:15px Georgia;color:#f0e2c0}
-.choice .choice-index{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid #7f7047;border-radius:50%;color:var(--gold);font:11px system-ui}
-.choice em{margin-left:35px;font-style:normal}
-.choice:active{transform:scale(.99);border-color:var(--gold)}
-.choice.locked{opacity:.38;cursor:not-allowed}
-.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 0 12px}
-.section-title h2{margin:0}
-.tag{display:inline-block;padding:3px 7px;border:1px solid #665a3d;border-radius:20px;color:#dac58d;font:9px system-ui;letter-spacing:.8px;text-transform:uppercase}
-.roll{display:grid;place-items:center;width:92px;height:92px;margin:17px auto;border:1px solid #b59b5d;border-radius:20px;background:linear-gradient(145deg,#413925,#181d15);box-shadow:0 9px 28px #0007,inset 0 0 18px #dfbd7022;color:#f4d68d;font:48px Georgia;text-shadow:0 0 22px #dfbd7088;animation:dice .85s cubic-bezier(.2,.8,.2,1) both}
-.roll-caption{text-align:center;color:var(--gold);font:12px system-ui;letter-spacing:1px}
-.result{border-left:3px solid var(--green);padding:10px 13px;background:#a9c18a0c;border-radius:0 6px 6px 0;margin:13px 0}
-.result.fail{border-color:var(--red);background:#c779680c}
-.result strong{font:11px system-ui;letter-spacing:1px;text-transform:uppercase}
-.enemy-card{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;background:linear-gradient(130deg,#302520,#1b1b17);border:1px solid #795648;border-radius:9px;padding:13px;margin:10px 0 16px}
-.enemy-art{height:82px;display:grid;place-items:center;border:1px solid #6f5140;border-radius:7px;background:radial-gradient(circle,#8d493b66,transparent 70%),#151512;font:49px monospace;filter:drop-shadow(0 5px 0 #090909)}
-.enemy-name{font:normal 18px Georgia;color:#f0c7a3}
-.enemy-desc{font:11px/1.5 system-ui;color:#b6a69b}
-.enemy-hp{font:10px system-ui;color:#d9a18e;display:flex;justify-content:space-between;margin-top:8px}
-.combat-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.combat-actions .btn{margin:0}
-.combat-log{max-height:170px;overflow:auto;background:#0e120e;border:1px solid #313b2c;border-radius:7px;padding:10px;font:11px/1.6 system-ui;color:#b8b29e}
-.combat-log p{margin:3px 0}
-.combat-log p:first-child{color:#e1c989}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.info-tile{background:#111710;border:1px solid #3b4734;border-radius:7px;padding:12px}
-.info-tile b{display:block;color:#e4d3a9;font:normal 18px Georgia}
-.info-tile small{font:10px system-ui;color:var(--muted)}
-.stat-list{display:grid;gap:8px}
-.stat-row{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid #394431;background:#111710;border-radius:7px}
-.stat-code{color:var(--gold);font:12px system-ui;letter-spacing:1px}
-.stat-name{font:13px system-ui}
-.stat-value{display:flex;align-items:center;gap:9px;font:600 17px system-ui;color:#f0dfb7}
-.item-list{display:grid;gap:8px}
-.item-card{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.item-main{display:flex;gap:11px;align-items:center;min-width:0}
-.item-icon{font-size:25px;flex:0 0 34px;text-align:center}
-.item-name{font:14px Georgia;color:#eee0bd}
-.item-desc{font:10px/1.4 system-ui;color:#aaa993}
-.item-actions{text-align:right;flex:0 0 auto}
-.empty{padding:22px 13px;text-align:center;color:var(--muted);border:1px dashed #59634d;border-radius:8px;font:12px system-ui}
-.timeline{position:relative;margin:5px 0 0 8px;padding-left:20px;border-left:1px solid #596246}
-.timeline-entry{position:relative;padding:0 0 15px 8px;color:#c9c4b3;font:12px/1.6 system-ui}
-.timeline-entry:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);left:-24px;top:6px;box-shadow:0 0 10px #dfbd7088}
-.quest{padding:12px;border:1px solid #46513d;background:#111710;border-radius:7px;margin:8px 0}
-.quest strong{display:block;color:#e8d6a9;font:14px Georgia}
-.quest small{display:block;color:var(--muted);font:11px/1.5 system-ui;margin-top:4px}
-.map-path{display:grid;gap:0;margin:16px 0}
-.map-stop{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;border-radius:0;background:#151c15;padding:10px}
-.map-stop:first-child{border-radius:8px 8px 0 0}
-.map-stop:last-child{border-radius:0 0 8px 8px}
-.map-stop+.map-stop{border-top:0}
-.map-dot{width:28px;height:28px;display:grid;place-items:center;border:1px solid #556147;border-radius:50%;color:#9eaa8a;font:11px system-ui}
-.map-stop.visited .map-dot{border-color:var(--gold);background:#dfbd7018;color:var(--gold)}
-.map-stop.current{background:#2c3021;border-color:#a48a53}
-.map-stop strong{font:13px Georgia;color:#e1d5b7}
-.map-stop small{display:block;font:10px system-ui;color:var(--muted)}
-.map-stop .tag{font-size:8px}
-.footer{text-align:center;font:9px system-ui;letter-spacing:2px;color:#737b68;margin:26px 0 0}
-.toast{position:fixed;z-index:10;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:10px 15px;border:1px solid #8c7749;border-radius:8px;background:#20251b;color:#f1dfb4;font:12px system-ui;box-shadow:0 10px 30px #0008;transition:all .25s;max-width:calc(100% - 30px);text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.modal-backdrop{position:fixed;inset:0;z-index:8;background:#050705cc;display:grid;place-items:center;padding:20px}
-.modal{width:min(100%,460px);background:#20271e;border:1px solid #756440;border-radius:10px;padding:22px;box-shadow:0 20px 60px #000b}
-.death{text-align:center;padding:20px 8px}
-.death .symbol{font-size:55px;filter:drop-shadow(0 0 18px #c7796888)}
-.death h2{color:#d49a88}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px);filter:blur(2px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-7px)}}
-@keyframes glow{from{transform:translateX(-8%) scale(.9);opacity:.5}to{transform:translateX(8%) scale(1.15);opacity:1}}
-@keyframes worldBreath{from{background-position:0 20%}to{background-position:100% 80%}}
-@keyframes dice{0%{opacity:0;transform:rotate(-160deg) scale(.2)}65%{opacity:1;transform:rotate(16deg) scale(1.12)}100%{transform:rotate(0) scale(1)}}
-@media(min-width:560px){.classes{grid-template-columns:repeat(3,1fr)}.choices{grid-template-columns:1fr 1fr}.combat-actions{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:390px){.wrap{width:calc(100% - 18px);padding-top:13px}.panel{padding:14px}.nav button{font-size:9px}.nav button span{font-size:15px}.hero-name{font-size:16px}.hud-actions .btn{padding:6px 8px;font-size:10px}}
-@media(hover:none){.btn:hover,.choice:hover,.class-option:hover,.item-card:hover{transform:none;filter:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-
-/* ===== GAME MENU REWORK ===== */
-.brand{margin:8px 0 22px;position:relative}
-.brand .sigil{font-size:17px;letter-spacing:12px;text-shadow:0 0 26px #dfbd7077}
-.brand h1{font-size:clamp(31px,8vw,52px);letter-spacing:clamp(4px,1.4vw,9px);text-shadow:0 4px 35px #dfbd7040}
-.brand .subtitle{font-size:9px;letter-spacing:4px;color:#c5b17e}
-.menu-screen{position:relative;isolation:isolate;min-height:clamp(560px,76vh,760px);margin:0 0 18px;border:1px solid #77623d;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:#111812;box-shadow:0 25px 70px #0009,inset 0 0 70px #0008}
-.menu-backdrop{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#121a14}
-.menu-backdrop .scene-svg{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:menuDrift 25s ease-in-out infinite alternate}
-.menu-screen:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#09100a22 0%,#0b100a22 32%,#0b100aab 65%,#0a0e0a 100%),linear-gradient(90deg,#10181044,#10181000 70%)}
-.menu-screen:after{content:"";position:absolute;inset:12px;border:1px solid #dfbd7030;pointer-events:none}
-.menu-topline{position:absolute;top:25px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:center;color:#e3d2a7;font:9px system-ui;letter-spacing:2px;text-transform:uppercase}
-.menu-version{color:#aaa58e}
-.menu-copy{padding:0 clamp(22px,6vw,52px) 16px;max-width:640px}
-.menu-overline{font:10px system-ui;letter-spacing:4px;text-transform:uppercase;color:#d7bd7d;margin-bottom:12px}
-.menu-title{font:normal clamp(32px,8vw,62px)/.98 Georgia,serif;letter-spacing:1px;text-transform:uppercase;color:#f0dfb7;text-shadow:0 3px 28px #000;max-width:540px;margin:0}
-.menu-description{max-width:430px;color:#d1c9b2;font:14px/1.7 Georgia,serif;margin:17px 0 23px;text-shadow:0 2px 12px #000}
-.menu-actions{display:grid;gap:8px;max-width:390px;padding:0 clamp(22px,6vw,52px) 35px}
-.menu-choice{display:grid;grid-template-columns:34px 1fr 20px;align-items:center;gap:12px;text-align:left;padding:11px 14px;border:1px solid #b39a624a;background:#111810d9;color:#eee3c4;min-height:62px;transition:background .2s,border .2s,transform .2s;backdrop-filter:blur(8px)}
-.menu-choice:hover{background:#3a3928e8;border-color:#e0c27d;transform:translateX(4px)}
-.menu-choice.primary{background:linear-gradient(105deg,#8c7444ed,#51472be8);border-color:#e0c27d}
-.menu-choice-icon{display:grid;place-items:center;width:32px;height:32px;border:1px solid #d7bd7b66;color:#e9d397;font-size:15px}
-.menu-choice-copy strong{display:block;font:15px Georgia;color:#f4e5bf}
-.menu-choice-copy small{display:block;font:10px system-ui;color:#c5bda7;margin-top:2px}
-.menu-choice-arrow{font:24px Georgia;color:#d6bb78;text-align:center}
-.menu-tools{display:flex;gap:18px;align-items:center;padding:0 clamp(22px,6vw,52px) 25px;color:#c4b999;font:10px system-ui}
-.menu-link{padding:0;border:0;background:transparent;color:#c4b999;text-decoration:underline;text-underline-offset:4px;font:inherit}
-.menu-link:hover{color:#f1dba4}
-.menu-save{color:#c7d19c;font:10px system-ui;letter-spacing:.5px}
-.screen-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 16px}
-.screen-heading h2{margin:3px 0 0;font-size:clamp(23px,5vw,34px)}
-.back-link{border:0;background:transparent;color:#cbbb91;font:11px system-ui;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
-.character-screen{position:relative;border:1px solid #71603e;background:linear-gradient(145deg,#222b20,#101610);padding:clamp(16px,4vw,28px);box-shadow:0 20px 55px #0008}
-.character-screen:before{content:"";position:absolute;inset:8px;border:1px solid #dfbd7022;pointer-events:none}
-.character-intro{color:#c5beaa;font:13px/1.6 Georgia;margin:0 0 18px}
-.hero-select-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(76%,1fr);gap:10px;overflow-x:auto;padding:3px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#796744 #171e16}
-.hero-card{position:relative;min-height:255px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:15px;border:1px solid #4b5640;background:linear-gradient(155deg,#2c3929,#131a14 75%);color:#eee3c4;scroll-snap-align:center;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
-.hero-card:before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;top:-68px;right:-65px;background:radial-gradient(circle,#b99b5c35,transparent 70%)}
-.hero-card:after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(0deg,#090d09a8,transparent);pointer-events:none}
-.hero-card.selected{border-color:#e0c27d;background:linear-gradient(155deg,#4c442d,#1c2319 75%);box-shadow:inset 0 0 0 1px #dfbd7066,0 0 24px #dfbd7020;transform:translateY(-3px)}
-.hero-card-art{height:130px;display:grid;place-items:center;position:relative;z-index:1}
-.hero-card-aura{position:absolute;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,#d8bd7650 0%,#d8bd7611 46%,transparent 70%);filter:blur(3px)}
-.hero-card-icon{position:relative;font-size:78px;line-height:1;filter:drop-shadow(0 10px 7px #000b);transform:translateY(5px)}
-.hero-card:nth-child(2) .hero-card-icon{filter:drop-shadow(0 10px 7px #000b) hue-rotate(20deg)}
-.hero-card:nth-child(3) .hero-card-icon{filter:drop-shadow(0 10px 7px #000b) saturate(.7)}
-.hero-card-title{position:relative;z-index:2;font:normal 21px Georgia;color:#f0ddb0;letter-spacing:.6px}
-.hero-card-desc{position:relative;z-index:2;min-height:38px;color:#bcb7a5;font:10px/1.5 system-ui;margin:5px 0 9px}
-.hero-card-stats{position:relative;z-index:2;display:flex;gap:8px;flex-wrap:wrap;color:#d8c28d;font:9px system-ui;letter-spacing:.4px}
-.hero-card-select{position:absolute;right:12px;top:12px;z-index:3;width:21px;height:21px;border:1px solid #a38c58;border-radius:50%;display:grid;place-items:center;color:transparent;font:12px system-ui}
-.hero-card.selected .hero-card-select{background:#dfbd70;color:#1a1c13;border-color:#f1d99e}
-.hero-config{display:grid;grid-template-columns:1fr;gap:14px;align-items:end;margin-top:10px;padding-top:16px;border-top:1px solid #4a503c}
-.name-plaque{position:relative}
-.name-plaque label{display:block;color:#cfbd8c;font:9px system-ui;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
-.name-plaque input{border:0;border-bottom:1px solid #89764c;border-radius:0;background:#0e150f88;padding:11px 12px;color:#f0dfb7;font:18px Georgia;box-shadow:none}
-.name-plaque input:focus{border-color:#efd38d}
-.character-start{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.character-start .btn{margin:0;max-width:280px}
-.character-footnote{color:#908e7b;font:9px system-ui;letter-spacing:.4px}
-.in-game .brand{margin:3px 0 10px}
-.in-game .brand .sigil{font-size:12px}
-.in-game .brand h1{font-size:clamp(21px,5vw,29px);letter-spacing:4px}
-.in-game .brand .subtitle{font-size:8px;margin-top:2px}
-.nav{position:sticky;top:8px;z-index:5;padding:5px;background:#0e140edb;border:1px solid #4b533e;border-radius:9px;backdrop-filter:blur(12px);box-shadow:0 9px 22px #0006}
-.nav button{border:0;background:transparent;padding:7px 2px;color:#938f7d}
-.nav button.active{background:linear-gradient(180deg,#51462d,#28271d);border:1px solid #9d854e;box-shadow:inset 0 -2px #dfbd70;color:#efdda9}
-.topline{padding:0 3px}
-.topline .hero-name{font-size:21px}
-.hud-actions .btn{min-width:38px}
-.panel{border-radius:7px}
-.scene-art{height:clamp(175px,38vw,260px);border-radius:4px;margin:-4px -4px 19px}
-.story{font-size:17px;line-height:1.9}
-.choices{gap:7px}
-.choice{background:linear-gradient(90deg,#222b20,#171e17);border-radius:4px;border-left:2px solid #8d7546;padding:13px 14px}
-.choice .choice-title{font-size:16px}
-.choice .choice-index{border-radius:2px;width:23px;height:23px;flex-basis:23px}
-.footer{font-size:8px;letter-spacing:2.5px}
-@keyframes menuDrift{from{transform:scale(1.04) translateX(-.4%)}to{transform:scale(1.1) translateX(.6%)}}
-@media(min-width:650px){
- .menu-screen{min-height:690px}
- .hero-select-grid{grid-auto-flow:unset;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
- .hero-card{min-height:295px}
- .hero-card-art{height:155px}
- .hero-config{grid-template-columns:minmax(0,1fr) minmax(240px,auto)}
-}
-@media(max-width:420px){
- .menu-screen{min-height:calc(100svh - 175px);min-height:600px}
- .menu-topline{left:20px;right:20px;top:20px;font-size:8px}
- .menu-description{font-size:13px;max-width:310px}
- .menu-actions{padding-bottom:25px}
- .menu-tools{padding-bottom:19px}
- .hero-select-grid{grid-auto-columns:82%}
- .hero-card{min-height:260px}
-}
-@media(prefers-reduced-motion:reduce){.menu-backdrop .scene-svg{animation:none}}
-
-
-/* ===== COMPLETE RPG FRONT-END / SAVE & OPTIONS ===== */
-.menu-screen{min-height:min(780px,calc(100svh - 155px));}
-.menu-actions{gap:7px}
-.menu-choice{min-height:58px}
-.menu-choice.primary{box-shadow:0 0 22px #dfbd7022,inset 0 0 18px #dfbd7010}
-.menu-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:0 26px 24px;color:#aaa58e;font:9px system-ui;letter-spacing:1px}
-.menu-choice .menu-choice-icon{font-size:18px}
-.subscreen{position:relative;border:1px solid #77623d;background:linear-gradient(145deg,#20291e,#101610);padding:clamp(16px,4vw,27px);box-shadow:0 20px 55px #0008}
-.subscreen:before{content:"";position:absolute;inset:8px;border:1px solid #dfbd7022;pointer-events:none}
-.subscreen>*{position:relative}
-.menu-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.menu-heading h2{margin:3px 0 0}
-.slot-list{display:grid;gap:10px}
-.slot-card{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:14px;border:1px solid #46523d;background:linear-gradient(100deg,#273124,#161e16);min-height:88px}
-.slot-card.empty{border-style:dashed;background:#141b14}
-.slot-title{font:16px Georgia;color:#efddb2}
-.slot-meta{font:10px/1.6 system-ui;color:#aaa993;margin-top:4px}
-.slot-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
-.slot-actions .btn{margin:0;min-height:36px}
-.option-group{padding:14px 0;border-bottom:1px solid #46503a}
-.option-group:last-child{border-bottom:0}
-.option-title{font:16px Georgia;color:#e8d6aa;margin:0 0 4px}
-.option-desc{font:10px/1.5 system-ui;color:#aaa993;margin:0 0 11px}
-.option-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0}
-.option-row label{font:12px system-ui;color:#e2ddca}
-.option-row input[type=range]{width:min(55%,210px);accent-color:#d6b66d}
-.option-row input[type=checkbox]{width:21px;height:21px;accent-color:#b99a59}
-.option-row select{background:#10160f;color:#eee3c4;border:1px solid #596346;border-radius:5px;padding:8px;min-width:110px}
-.option-value{min-width:40px;text-align:right;color:#d8bd7d;font:11px system-ui}
-.option-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.option-buttons .btn{width:auto;min-width:130px;margin:0}
-.goblin-portrait{width:100%;height:100%;max-height:160px;overflow:visible;shape-rendering:crispEdges;filter:drop-shadow(0 9px 7px #000a)}
-.character-portrait{width:min(100%,260px);height:190px;margin:8px auto 12px;padding:5px 22px 0;background:radial-gradient(ellipse at 50% 85%,#c7a65a26,transparent 67%);text-align:center}.character-portrait .goblin-portrait{max-height:185px}
-.hero-card-art{height:148px}
-.hero-card-icon{display:block;width:150px;height:145px;font-size:0;transform:none}
-.hero-card-icon svg{width:100%;height:100%;overflow:visible}
-.hero-card:nth-child(1) .hero-card-art{background:radial-gradient(ellipse at 50% 75%,#708b4c2c,transparent 68%)}
-.hero-card:nth-child(2) .hero-card-art{background:radial-gradient(ellipse at 50% 75%,#7c80b82c,transparent 68%)}
-.hero-card:nth-child(3) .hero-card-art{background:radial-gradient(ellipse at 50% 75%,#ad79522c,transparent 68%)}
-.hero-card.selected .hero-card-icon{animation:goblinIdle 3.2s ease-in-out infinite}
-@keyframes goblinIdle{0%,100%{transform:translateY(1px)}50%{transform:translateY(-4px)}}
-body.hs-large-text{font-size:18px}
-body.hs-large-text .story,body.hs-large-text .intro{font-size:1.18em}
-body.hs-high-contrast{--ink:#fff;--muted:#e1ddc9;--line:#8a936f}
-body.hs-high-contrast .panel,body.hs-high-contrast .subscreen{border-color:#c9b477}
-body.hs-reduced-motion *,body.hs-reduced-motion *:before,body.hs-reduced-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-@media(max-width:430px){
- .slot-card{grid-template-columns:1fr}
- .slot-actions{justify-content:flex-start}
- .option-row{gap:8px}
- .hero-card-art{height:140px}
- .hero-card-icon{width:135px;height:135px}
-}
-
+:root{color-scheme:dark;--bg:#090d16;--panel:#131c2b;--panel2:#1c2a3d;--line:#40516b;--gold:#f6c86a;--cyan:#73e3e5;--red:#ff687b;--ink:#f2f2e9;--muted:#aab6c8}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}body{min-height:100dvh;background:radial-gradient(ellipse at 50% 0,#1c3150 0,#0a101d 48%,#070a11 100%);overflow-x:hidden;touch-action:pan-y}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.shell{width:min(100%,720px);margin:auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}.brand{text-align:center;padding:13px 0 15px}.brand-mark{font-size:11px;letter-spacing:8px;color:var(--cyan);text-transform:uppercase}.brand h1{font:900 clamp(32px,9vw,55px)/.95 system-ui;letter-spacing:1px;margin:7px 0;color:#fff0c8;text-shadow:0 3px 0 #77542a,0 0 30px #f6c86a55}.brand p{margin:9px 0 0;color:#aab6c8;font-size:11px;letter-spacing:3px;text-transform:uppercase}.screen{display:none}.screen.active{display:block;animation:appear .25s ease}.panel{background:linear-gradient(150deg,#1b2a40ed,#0e1725f2);border:1px solid #415570;border-radius:15px;padding:17px;box-shadow:0 14px 40px #0006;margin:12px 0}.panel h2{font-size:23px;margin:0 0 8px;color:#ffe2a0}.muted{color:var(--muted)}.menu-art{position:relative;overflow:hidden;height:220px;border:1px solid #64758b;border-radius:13px;background:radial-gradient(ellipse at 50% 100%,#db9c4c55,transparent 48%),linear-gradient(#172c42,#101727 65%,#090e18);display:grid;place-items:center;margin:13px 0}.menu-art:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #f6c86a66;border-radius:50%;box-shadow:0 0 0 18px #f6c86a0b,0 0 0 38px #73e3e508}.sigil{font-size:90px;filter:drop-shadow(0 0 22px #f6c86a88);animation:float 3s ease-in-out infinite}.menu-actions{display:grid;gap:9px}.btn{border:1px solid #bd9852;border-radius:10px;padding:14px 16px;min-height:50px;background:linear-gradient(180deg,#a77937,#65451f);box-shadow:0 4px 0 #392613;color:#fff0cb;font-weight:800;letter-spacing:.4px}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #392613}.btn.secondary{background:linear-gradient(180deg,#293e58,#18283b);border-color:#5d7795;box-shadow:0 4px 0 #0b1522}.btn.ghost{background:#0b1420;border-color:#40516b;box-shadow:none}.btn:disabled{opacity:.4;cursor:not-allowed}.menu-note{text-align:center;font-size:11px;color:#93a2b8;margin:14px 0}.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.hud-cell{background:#0d1725;border:1px solid #354a64;border-radius:9px;padding:8px 4px;text-align:center;min-width:0}.hud-cell b{display:block;font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}.hud-cell small{display:block;font-size:9px;color:#9caec3;letter-spacing:1px;text-transform:uppercase}.table-wrap{position:relative;border:2px solid #b18a4b;border-radius:19px;padding:5px;background:linear-gradient(135deg,#684d2b,#17253a 35%,#0a101d 75%,#826139);box-shadow:0 12px 34px #0009,inset 0 0 20px #000}.table-inner{position:relative;overflow:hidden;border-radius:13px;background:#0b1724;line-height:0}.table-inner:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #e8d29a44;border-radius:12px;box-shadow:inset 0 0 30px #020711aa}canvas{display:block;width:100%;height:auto;aspect-ratio:420/740;touch-action:none}.table-controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.control{min-height:56px;border:1px solid #627c9a;border-radius:11px;background:linear-gradient(180deg,#29445f,#14273b);font-size:12px;font-weight:900;letter-spacing:1px;box-shadow:0 4px 0 #08111d;user-select:none;-webkit-user-select:none}.control:active,.control.down{background:linear-gradient(180deg,#c18a3f,#77501e);border-color:#f7d17c;transform:translateY(2px);box-shadow:0 1px 0 #08111d}.control.launch{background:linear-gradient(180deg,#9b733c,#62431e);border-color:#d9b568}.hint{text-align:center;color:#9babc0;font-size:10px;line-height:1.5;margin:10px 4px}.progress{height:9px;background:#07101a;border-radius:20px;overflow:hidden;border:1px solid #35465a;margin:7px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#53bfc6,#f6c86a);transition:width .2s}.questline{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:#dce7ed}.questline b{color:var(--gold)}.upgrade-grid{display:grid;gap:9px}.upgrade{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#0e1928;border:1px solid #405570;border-radius:10px;padding:12px}.upgrade strong{display:block;color:#ffe1a0}.upgrade small{display:block;color:#aab6c8;font-size:11px;margin-top:3px}.upgrade em{font-style:normal;color:var(--cyan);font-weight:900;white-space:nowrap}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.setting{padding:13px 0;border-bottom:1px solid #34465d}.setting:last-child{border:0}.setting label{font-weight:700}.setting small{display:block;color:#aab6c8;font-size:11px}.setting input{width:100%;accent-color:#f6c86a;margin-top:10px}.modal{position:fixed;inset:0;background:#030710dd;display:none;place-items:center;padding:22px;z-index:5}.modal.show{display:grid}.modal-card{width:min(100%,420px);padding:22px;background:#17253a;border:1px solid #d1a85e;border-radius:15px;text-align:center;box-shadow:0 20px 60px #000b}.modal-card h2{color:#ffe1a0}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#17253a;border:1px solid #d1a85e;border-radius:9px;padding:10px 15px;z-index:9;font-size:12px;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}.footer{text-align:center;color:#667991;font-size:9px;letter-spacing:2px;margin:20px 0 0}@keyframes float{50%{transform:translateY(-8px) rotate(4deg)}}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}@media(min-width:560px){.menu-actions{grid-template-columns:1fr 1fr}.menu-actions .btn:first-child{grid-column:span 2}.upgrade-grid{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap">
-<header class="brand"><div class="sigil">✦ ◈ ✦</div><h1>HIDDEN STALKERS</h1><div class="subtitle">La tercera campanada · Crónicas del umbral</div></header>
-<div id="app" aria-live="polite"></div>
-<div class="footer">TODA DECISIÓN DEJA UNA HUELLA EN LA OSCURIDAD</div>
+<main class="shell">
+<header class="brand"><div class="brand-mark">Una aventura de rebotes</div><h1>HIDDEN<br>STALKERS</h1><p>DUNGEON PINBALL RPG</p></header>
+<section id="menu" class="screen active">
+ <div class="menu-art"><div class="sigil">✦</div></div>
+ <div class="panel"><div class="brand-mark">Crónica del abismo · Temporada I</div><h2>La mazmorra despierta</h2><p class="muted">Una reliquia ha despertado bajo la fortaleza. Tu héroe es una bola de acero, tus enemigos son los guardianes de la mesa y cada rebote puede cambiar tu destino.</p><div class="menu-actions"><button class="btn" id="playBtn">▶ Nueva expedición</button><button class="btn secondary" id="continueBtn">↻ Continuar partida</button><button class="btn secondary" id="upgradeMenuBtn">✧ Forja de reliquias</button><button class="btn ghost" id="optionsBtn">⚙ Opciones</button></div><p class="menu-note" id="saveNote">Tu progreso se guarda en este dispositivo.</p></div>
+</section>
+<section id="game" class="screen">
+ <div class="row"><button class="btn ghost" id="backBtn" style="padding:8px 12px;min-height:38px">← Menú</button><span class="brand-mark">Expedición <b id="runNumber">1</b></span><button class="btn ghost" id="pauseBtn" style="padding:8px 12px;min-height:38px">Ⅱ Pausa</button></div>
+ <div class="hud">
+  <div class="hud-cell"><b id="score">0</b><small>Puntos</small></div><div class="hud-cell"><b id="lives">3</b><small>Vidas</small></div><div class="hud-cell"><b id="level">1</b><small>Nivel</small></div><div class="hud-cell"><b id="gold">0</b><small>Oro</small></div>
+ </div>
+ <div class="panel" style="padding:12px"><div class="questline"><span id="questText">Sella los tres portales</span><b id="questCount">0 / 3</b></div><div class="progress"><i id="questBar"></i></div><div class="questline"><span id="bossText">Guardián: dormido</span><span id="xpText">0 XP</span></div></div>
+ <div class="table-wrap"><div class="table-inner"><canvas id="table" width="420" height="740" aria-label="Mesa de pinball interactiva"></canvas></div></div>
+ <div class="table-controls"><button class="control" id="leftFlipper">◀ PALETA</button><button class="control launch" id="launchBtn">LANZAR<br>●</button><button class="control" id="rightFlipper">PALETA ▶</button></div>
+ <p class="hint">Mantén pulsadas las paletas para golpear la bola. Toca LANZAR para iniciar cada vida. También puedes usar ← → o A / D en teclado.</p>
+</section>
+<section id="upgrades" class="screen"><div class="row"><button class="btn ghost" id="upgradeBack" style="width:auto">← Volver</button><span class="brand-mark">La forja</span></div><div class="panel"><h2>Reliquias del aventurero</h2><p class="muted">Gasta el oro de tus expediciones en mejoras permanentes. Cada reliquia cambia cómo se juega.</p><div class="questline"><span>Oro disponible</span><b id="forgeGold">0</b></div><div class="upgrade-grid" id="upgradeList"></div></div></section>
+<section id="options" class="screen"><div class="row"><button class="btn ghost" id="optionsBack" style="width:auto">← Volver</button><span class="brand-mark">Ajustes</span></div><div class="panel"><h2>Opciones</h2><div class="setting"><label for="soundToggle">Efectos de sonido</label><small>Sonidos arcade al golpear bumpers y objetivos.</small><input id="soundToggle" type="checkbox" checked></div><div class="setting"><label for="vibrationToggle">Vibración</label><small>Respuesta háptica al impactar (si el dispositivo lo permite).</small><input id="vibrationToggle" type="checkbox" checked></div><div class="setting"><label for="motionToggle">Reducir movimiento</label><small>Desactiva destellos y efectos decorativos.</small><input id="motionToggle" type="checkbox"></div><button class="btn secondary" id="resetSaveBtn" style="width:100%;margin-top:15px">Borrar progreso local</button></div></section>
+<div class="footer">HIDDEN STALKERS · EL DESTINO REBOTA</div>
 </main>
-<div id="toast" class="toast" role="status"></div>
+<div class="modal" id="modal"><div class="modal-card"><div class="brand-mark" id="modalKicker">EXPEDICIÓN</div><h2 id="modalTitle">Pausa</h2><p id="modalText" class="muted">La mesa espera.</p><div id="modalActions" class="menu-actions"></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
 (function(){
 'use strict';
-var KEY='hiddenstalkers-save-v1';
-var app=document.getElementById('app');
-var toastTimer=null;
-var activeTab='historia';
-var selectedClass='explorador';
-var classes={
-  explorador:{label:'Explorador',icon:'🏹',desc:'Lee huellas, encuentra rutas y golpea antes de ser visto.',stats:{fue:1,des:3,int:1,car:1},hp:24,skill:'Disparo preciso',skillDesc:'Un ataque certero con bonificación de daño. Una vez por combate.',weapon:'Arco de fresno',weaponStat:'des',weaponBonus:1,armor:'Cuero remendado',defense:1},
-  erudito:{label:'Erudito',icon:'📜',desc:'Conoce lenguas muertas y secretos que deberían seguir enterrados.',stats:{fue:1,des:1,int:3,car:2},hp:22,skill:'Lectura del vacío',skillDesc:'Descifra el punto débil del enemigo y lo aturde. Una vez por combate.',weapon:'Bastón grabado',weaponStat:'int',weaponBonus:1,armor:'Manto de viaje',defense:0},
-  guardian:{label:'Guardián',icon:'🛡️',desc:'Permanece en pie cuando todo lo demás cae.',stats:{fue:3,des:1,int:1,car:1},hp:28,skill:'Muro de hierro',skillDesc:'Reduce el próximo golpe y recupera un poco de vida. Una vez por combate.',weapon:'Espada de guardia',weaponStat:'fue',weaponBonus:1,armor:'Cota de anillas',defense:2}
-};
-var statNames={fue:'Fuerza',des:'Destreza',int:'Intelecto',car:'Carisma'};
-var statShort={fue:'FUE',des:'DES',int:'INT',car:'CAR'};
-var items={
-  copper_sig:{name:'Sello de cobre',icon:'🪙',desc:'Una pieza antigua con el ojo de un cuervo grabado. Vibra cerca de la piedra vieja.',type:'quest'},
-  red_thread:{name:'Hilo rojo',icon:'🧵',desc:'Un hilo atado a la pata del cuervo. Huele a humo y lluvia.',type:'clue'},
-  black_feather:{name:'Pluma negra',icon:'🪶',desc:'Una pluma fría incluso junto al fuego.',type:'clue'},
-  ledger_page:{name:'Página del registro',icon:'📜',desc:'Una página arrancada. Hay nombres tachados y uno escrito dos veces.',type:'clue'},
-  black_coin:{name:'Moneda oscura',icon:'🪙',desc:'Una moneda sin reino ni rostro. El metal está helado.',type:'quest'},
-  seal_key:{name:'Llave del sello',icon:'🗝️',desc:'Abre los cierres de la capilla enterrada.',type:'quest'},
-  old_blade:{name:'Hoja del centinela',icon:'⚔️',desc:'Una espada corta y mellada. Aún conserva un filo peligroso.',type:'weapon',weaponBonus:2,weaponStat:'fue'},
-  raven_cloak:{name:'Capa del cuervo',icon:'🧥',desc:'Plumas oscuras cosidas a una tela que apenas pesa.',type:'armor',defense:2},
-  heather:{name:'Brezo curativo',icon:'🌿',desc:'Una hierba amarga que recupera 7 puntos de vida.',type:'consumable',heal:7}
-};
-var enemies={
-  hound:{name:'Sabueso desollado',icon:'🐺',desc:'Una criatura demasiado larga para ser un lobo. Sus costillas brillan bajo la piel.',hp:18,ac:11,attack:3,min:2,max:5,xp:18,gold:6,drop:'black_feather',win:'chapel',escape:'roots'},
-  sentinel:{name:'Centinela sin rostro',icon:'🪦',desc:'Su armadura lleva el sello de una orden que desapareció hace siglos.',hp:25,ac:12,attack:4,min:3,max:6,xp:27,gold:9,drop:'old_blade',win:'crypt',escape:'chapel'},
-  raven:{name:'El Caballero del Umbral',icon:'🦅',desc:'Una armadura vacía sostiene una espada de luz negra. Bajo el yelmo no hay rostro.',hp:36,ac:14,attack:5,min:3,max:7,xp:48,gold:18,drop:'raven_cloak',win:'ending',escape:null,boss:true}
-};
-var scenes={
-  road:{label:'Camino de los cuervos',art:'🌲',chapter:'I · La llamada',checkpoint:true,text:'La lluvia lleva horas cayendo sobre el sendero. El bosque se cierra a ambos lados y, entre los árboles, distingues una luz cálida: una posada llamada El Ciervo Tuerto.\\n\\nUn cuervo observa desde un poste. Tiene un hilo rojo atado a una pata. Cuando te acercas, deja caer algo en el barro. Por un instante, el ave parece reconocer tu rostro.',choices:[
-    {title:'Examinar el objeto en el barro',hint:'Prueba de INTELECTO · Dificultad 11',test:'int',dc:11,success:'Encuentras un sello de cobre marcado con un ojo. Al tocarlo, escuchas una campana bajo tierra.',fail:'El objeto se hunde en el barro. Algo afilado te corta la mano antes de desaparecer.',next:'inn',onSuccess:{item:'copper_sig',flag:'sello',xp:8},onFail:{hp:-2}},
-    {title:'Acercarte al cuervo',hint:'Prueba de DESTREZA · Dificultad 10',test:'des',dc:10,success:'Te mueves sin hacer ruido. El cuervo deja que tomes el hilo rojo. En el nudo reconoces un símbolo de protección.',fail:'El cuervo grazna y alza el vuelo. Entre los árboles algo responde con el mismo sonido.',next:'inn',onSuccess:{item:'red_thread',flag:'raven_seen',xp:8}},
-    {title:'Ignorarlo y entrar en la posada',hint:'Avanzar sin tirar los dados',next:'inn'}
-  ]},
-  inn:{label:'El Ciervo Tuerto',art:'🏚️',chapter:'I · La llamada',text:'El interior huele a leña húmeda y cerveza especiada. Apenas hay tres personas: la posadera, un viajero encapuchado y una niña que dibuja sobre la mesa.\\n\\nCuando cruzas la puerta, el viajero deja de hablar. La posadera te mira y susurra: «Llegas tarde. La campana ya sonó dos veces».',choices:[
-    {title:'Preguntar por la campana',hint:'Prueba de CARISMA · Dificultad 11',test:'car',dc:11,success:'La posadera baja la voz. «La tercera llamada anuncia que alguien ha desaparecido. Y esta noche falta un nombre en el libro».',fail:'La mujer se encoge de hombros, pero al girarse deja ver una marca negra en su muñeca.',next:'cellar',onSuccess:{flag:'bell_truth',xp:10}},
-    {title:'Jugar una mano con el viajero',hint:'Prueba de CARISMA · Dificultad 12 · Apuesta de 3 monedas',test:'car',dc:12,success:'El viajero sonríe sin mostrar los dientes. Ganas la partida y él te entrega una moneda negra: «No la gastes. Recuerda».',fail:'Pierdes tres monedas. El viajero se guarda las cartas y murmura tu nombre.',next:'cellar',onSuccess:{item:'black_coin',gold:5,flag:'traveler_debt',xp:8},onFail:{gold:-3,flag:'traveler_debt'}},
-    {title:'Revisar el libro de huéspedes',hint:'Prueba de INTELECTO · Dificultad 11',test:'int',dc:11,success:'Bajo una página encuentras una hoja arrancada. Hay nombres tachados y todos desaparecieron después de la tercera campanada.',fail:'La tinta se corre bajo tus dedos. Solo alcanzas a leer tu inicial.',next:'cellar',onSuccess:{item:'ledger_page',flag:'ledger',xp:10}}
-  ]},
-  cellar:{label:'La bodega',art:'🕯️',chapter:'II · Bajo la madera',checkpoint:true,text:'La escalera desciende hacia una oscuridad espesa. Al fondo, una puerta entreabierta deja escapar una luz azul. Desde el otro lado escuchas tu nombre, pronunciado con una voz que reconoces, aunque sabes que no debería estar aquí.\\n\\nLa tercera campanada comienza a sonar. El polvo cae del techo como ceniza.',choices:[
-    {title:'Estudiar el sello de la puerta',hint:'Prueba de INTELECTO · Dificultad 12',test:'int',dc:12,success:'El sello reconoce el cobre que encontraste. Una cerradura se abre dentro del muro y una llave cae a tus pies.',fail:'El símbolo se enciende. Una descarga recorre tus brazos y la puerta se abre de golpe.',nextSuccess:'chapel',nextFail:'roots',onSuccess:{item:'seal_key',flag:'seal_open',xp:14},onFail:{hp:-3}},
-    {title:'Seguir el pasadizo entre las raíces',hint:'Explorar una ruta secundaria',next:'roots'},
-    {title:'Enfrentar lo que se mueve entre los barriles',hint:'Combate · Sabueso desollado',kind:'combat',enemy:'hound'}
-  ]},
-  roots:{label:'El sendero hundido',art:'🌘',chapter:'II · Bajo la madera',text:'El pasadizo desemboca en un bosque subterráneo. Las raíces atraviesan las paredes como venas y el aire tiene olor a tierra recién removida.\\n\\nA lo lejos, una luz dorada parpadea detrás de una capilla derruida. Algo te sigue desde la oscuridad, pero sus pasos no hacen ruido.',choices:[
-    {title:'Seguir las huellas húmedas',hint:'Prueba de DESTREZA · Dificultad 11',test:'des',dc:11,success:'Las huellas te conducen a un altar cubierto de plumas. Entre ellas encuentras una pluma negra que parece absorber la luz.',fail:'Las huellas terminan alrededor de tus pies. El suelo cede y caes contra las raíces.',next:'chapel',onSuccess:{item:'black_feather',flag:'raven_trail',xp:12},onFail:{hp:-2}},
-    {title:'Buscar hierbas entre las raíces',hint:'Prueba de INTELECTO · Dificultad 10',test:'int',dc:10,success:'Reconoces brezo curativo. Preparas un manojo que podría salvarte más adelante.',fail:'La planta que recoges se deshace en polvo negro.',next:'chapel',onSuccess:{item:'heather',xp:8}},
-    {title:'Dar la cara al perseguidor',hint:'Combate · Sabueso desollado',kind:'combat',enemy:'hound'}
-  ]},
-  chapel:{label:'La capilla enterrada',art:'⛪',chapter:'III · Los que esperan',checkpoint:true,text:'La capilla está inclinada, atrapada entre raíces gigantes. Los bancos están cubiertos de polvo y todas las estatuas tienen el rostro borrado. En el altar hay un libro cerrado con una cadena.\\n\\nUna figura armada se incorpora al fondo. No tiene rostro, pero su armadura lleva el mismo símbolo que el sello de cobre.',choices:[
-    {title:'Leer la inscripción del altar',hint:'Prueba de INTELECTO · Dificultad 12',test:'int',dc:12,success:'Descifras la frase: «El guardián no protege la puerta. Protege lo que hay detrás». El libro se abre y revela un nombre: Aster.',fail:'Las letras cambian mientras las lees. Una voz te ordena que no pronuncies ese nombre.',next:'crypt',onSuccess:{flag:'name_aster',xp:14,item:'ledger_page'}},
-    {title:'Hablar con el centinela',hint:'Prueba de CARISMA · Dificultad 13',test:'car',dc:13,success:'La figura inclina la cabeza. «Todavía recuerdas», dice. Durante un instante, su espada deja de apuntarte.',fail:'El centinela golpea el suelo. La capilla entera tiembla.',next:'crypt',onSuccess:{flag:'centinel_spared',xp:12}},
-    {title:'Atacar antes de que se mueva',hint:'Combate · Centinela sin rostro',kind:'combat',enemy:'sentinel'}
-  ]},
-  crypt:{label:'La cripta del umbral',art:'🪬',chapter:'III · Los que esperan',text:'Tras el altar encuentras una escalera que no aparece en ningún plano. Desciende hasta una cripta circular. En el centro hay un espejo negro y frente a él descansa una armadura vacía.\\n\\nLa voz que escuchaste al comienzo vuelve a pronunciar tu nombre. Esta vez sale del espejo. La armadura se levanta.',choices:[
-    {title:'Descifrar las runas del espejo',hint:'Prueba de INTELECTO · Dificultad 13',test:'int',dc:13,success:'Descubres que las runas no invocan al caballero: lo mantienen atado. Una de ellas se rompe y la armadura pierde parte de su fuerza.',fail:'El espejo muestra tu reflejo envejecido. La armadura avanza.',next:'boss',onSuccess:{flag:'boss_weak',xp:16},onFail:{hp:-2}},
-    {title:'Pronunciar el nombre Aster',hint:'Disponible si encontraste el nombre',requiresFlag:'name_aster',test:'car',dc:12,success:'La armadura se detiene. «Hacía siglos que nadie me llamaba así». El espejo se agrieta y una luz tibia atraviesa la cripta.',fail:'El nombre rebota en las paredes y regresa convertido en un susurro hostil.',next:'boss',onSuccess:{flag:'aster_known',xp:18},onFail:{hp:-1}},
-    {title:'Desenvainar y prepararte',hint:'Combate · El Caballero del Umbral',kind:'combat',enemy:'raven'}
-  ]},
-  boss:{label:'El último guardián',art:'🦅',chapter:'IV · El nombre perdido',checkpoint:true,text:'El Caballero del Umbral se incorpora por completo. La espada negra en su mano parece cortar la luz.\\n\\n«Una vida por un nombre», dice. «Eso fue lo que prometieron. ¿Qué estás dispuesto a recordar?»',choices:[
-    {title:'Enfrentarlo y romper el vínculo',hint:'Combate final · El Caballero del Umbral',kind:'combat',enemy:'raven'},
-    {title:'Ofrecerle una verdad a cambio de libertad',hint:'Prueba de CARISMA · Dificultad 14',requiresAnyFlag:['bell_truth','name_aster','ledger'],test:'car',dc:14,success:'Le cuentas lo que descubriste. La armadura se arrodilla. «Entonces el recuerdo aún vive». El espejo se abre y una figura humana sale de la luz.',fail:'El caballero rechaza tu oferta. La espada negra cae con todo su peso.',nextSuccess:'ending',nextFail:'boss',onSuccess:{flag:'peace',xp:35,gold:12},onFail:{hp:-3}},
-    {title:'Usar el sello de cobre',hint:'Disponible si encontraste el sello',requiresFlag:'sello',test:'int',dc:12,success:'El sello absorbe la oscuridad. El caballero cae de rodillas, y por primera vez escuchas una voz humana.',fail:'El cobre se parte en tu mano. La fuerza del espejo te arroja contra el suelo.',next:'ending',onSuccess:{flag:'seal_ending',xp:24},onFail:{hp:-3}}
-  ]},
-  ending:{label:'El nombre escrito',art:'📖',chapter:'Epílogo · La historia continúa',text:'La cámara queda en silencio. El espejo se cierra y la luz azul desaparece. En la cubierta del libro aparece una frase grabada: «Toda historia comienza cuando alguien decide mirar atrás».\\n\\nNo sabes quién escribió tu nombre. Tampoco sabes por qué el cuervo te eligió. Pero ahora tienes una pista, algunas cicatrices y una historia que todavía no termina.',choices:[]}
-};
-var mapOrder=['road','inn','cellar','roots','chapel','crypt','boss','ending'];
-var mapIcons={road:'🌲',inn:'🏚️',cellar:'🕯️',roots:'🌘',chapel:'⛪',crypt:'🪬',boss:'⚔️',ending:'📖'};
-function sceneArtwork(id){
- var base='<svg class="scene-svg" viewBox="0 0 850 230" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#35452f"/><stop offset="1" stop-color="#101711"/></linearGradient><linearGradient id="ground" x2="0" y2="1"><stop stop-color="#4a5035"/><stop offset="1" stop-color="#171d15"/></linearGradient><radialGradient id="moon"><stop stop-color="#f0d99c"/><stop offset="1" stop-color="#b18a4d"/></radialGradient><radialGradient id="portal"><stop stop-color="#e9d28b"/><stop offset=".3" stop-color="#8c9d75"/><stop offset="1" stop-color="#273b32" stop-opacity="0"/></radialGradient></defs><rect width="850" height="230" fill="url(#sky)"/>';
- var art={
- road:'<circle cx="665" cy="58" r="27" fill="url(#moon)" opacity=".9"/><path d="M0 125L110 76 220 119 345 62 475 125 610 66 740 119 850 82V230H0Z" fill="#202d20"/><path d="M0 158L110 111 210 157 345 100 480 158 620 111 750 157 850 120V230H0Z" fill="#182319"/><path d="M0 230Q260 190 390 207T850 230Z" fill="url(#ground)"/><path d="M320 230Q370 190 445 164Q490 143 532 115Q520 160 489 181Q455 205 455 230Z" fill="#9a8050" opacity=".55"/><g fill="#0c150f"><path d="M40 182l28-67 28 67H80l23 40H33l23-40zM112 166l26-63 26 63h-15l20 36h-52l20-36zM733 173l32-78 32 78h-17l24 43h-78l24-43zM790 145l22-54 22 54h-13l17 32h-52l17-32z"/></g><path d="M635 119q18-18 34 0q15-14 27-1q-18-5-28 11q-12-14-33-10z" fill="#080d0a"/><path d="M635 120l-8 5 12 1" fill="#080d0a"/><circle cx="643" cy="115" r="2" fill="#dfbd70"/><g fill="#d8c18a" opacity=".5"><circle cx="153" cy="39" r="2"/><circle cx="355" cy="42" r="2"/><circle cx="550" cy="29" r="2"/><circle cx="784" cy="39" r="2"/></g>',
- inn:'<circle cx="690" cy="50" r="23" fill="url(#moon)" opacity=".7"/><path d="M0 166L150 125 260 150 390 109 520 150 680 105 850 160V230H0Z" fill="#1c291c"/><path d="M258 213V97L422 35 593 97V213Z" fill="#4e4834" stroke="#171d14" stroke-width="9"/><path d="M232 104L421 18 620 104 602 119 420 53 249 120Z" fill="#252b20" stroke="#9b8050" stroke-width="5"/><path d="M304 121h51v66h-51zM486 121h51v66h-51z" fill="#d7a85b" stroke="#171a12" stroke-width="8"/><path d="M313 129h33v48h-33zM495 129h33v48h-33z" fill="#e9bd72"/><path d="M389 145h66v68h-66z" fill="#241e17" stroke="#1a1b13" stroke-width="7"/><circle cx="447" cy="181" r="3" fill="#dfbd70"/><path d="M0 230Q240 190 425 215T850 230Z" fill="url(#ground)"/><path d="M115 190l29-69 29 69h-17l22 40H110l22-40zM671 186l27-63 27 63h-16l21 39h-58l21-39z" fill="#0e160f"/><path d="M275 230h325" stroke="#9a8050" stroke-width="3" opacity=".4"/>',
- cellar:'<path d="M170 230V89Q170 7 255 7H595Q680 7 680 89V230Z" fill="#2c3528" stroke="#647052" stroke-width="8"/><path d="M198 230V95Q198 32 263 32H587Q652 32 652 95V230" fill="#111914" stroke="#87906a" stroke-width="4"/><path d="M245 230V110H605V230Z" fill="#171a15"/><path d="M220 222h405M244 194h362M267 164h315" stroke="#596148" stroke-width="7"/><g fill="#392f24" stroke="#8d7448" stroke-width="5"><path d="M83 145q0-18 42-18t42 18v62q0 15-42 15t-42-15zM683 133q0-18 43-18t43 18v73q0 15-43 15t-43-15z"/></g><g stroke="#8f794d" stroke-width="3"><path d="M89 159h72M89 190h72M690 151h73M690 184h73"/></g><path d="M420 60q36 25 29 73q-3 24-29 44q-25-21-29-44q-7-48 29-73z" fill="url(#portal)" opacity=".9"/><path d="M403 183h35l-17-57z" fill="#dfbd70"/><path d="M415 151h10v29h-10z" fill="#fff1bc"/><path d="M0 230h850" stroke="#5c6246" stroke-width="7"/>',
- roots:'<path d="M0 0h850v230H0z" fill="#111914"/><path d="M0 15Q110 65 120 0Q155 58 222 27Q190 83 120 101Q68 127 0 92ZM850 2Q775 45 742 4Q704 68 646 41Q681 104 750 115Q810 134 850 94Z" fill="#526044"/><g fill="none" stroke="#6d7950" stroke-width="17" stroke-linecap="square"><path d="M65 0Q95 88 180 121T280 230M200 0Q190 75 280 117T352 230M790 0Q734 65 675 106T604 230M650 0Q664 78 580 145T530 230"/></g><path d="M0 230Q190 175 420 211T850 230Z" fill="#1c2c1e"/><path d="M0 230Q315 187 420 220Q600 178 850 230" fill="none" stroke="#9b8855" stroke-width="5" opacity=".6"/><g fill="#d5c47b"><circle cx="282" cy="74" r="4"/><circle cx="562" cy="96" r="3"/><circle cx="390" cy="37" r="3"/><circle cx="710" cy="155" r="5"/></g><g fill="#71855a" opacity=".7"><circle cx="300" cy="164" r="8"/><circle cx="550" cy="52" r="6"/><circle cx="185" cy="143" r="5"/></g>',
- chapel:'<circle cx="687" cy="50" r="24" fill="url(#moon)" opacity=".8"/><path d="M0 170L160 110 270 160 414 91 563 158 718 106 850 157V230H0Z" fill="#202d20"/><path d="M245 213V94L423 30 610 94V213Z" fill="#343a2b" stroke="#111810" stroke-width="9"/><path d="M222 102L423 10 634 102 613 119 423 40 245 119Z" fill="#1b241b" stroke="#9a8151" stroke-width="5"/><path d="M401 33V-4h44v52" fill="#262d23" stroke="#a18b57" stroke-width="5"/><path d="M423 -9v45M403 8h40" stroke="#dfbd70" stroke-width="5"/><path d="M371 115q52-55 104 0v55h-104z" fill="#c2a56b" stroke="#141a13" stroke-width="8"/><path d="M386 120l37-29 37 29v40h-74z" fill="#dfbd70"/><path d="M405 160v-30h36v30" fill="#28382b"/><path d="M0 230Q260 189 430 214T850 230Z" fill="url(#ground)"/><g fill="#0c150f"><path d="M115 188l28-67 28 67h-16l22 40h-60l22-40zM710 188l29-71 29 71h-17l22 40h-60l22-40z"/></g>',
- crypt:'<path d="M120 230V117Q120 0 250 0H600Q730 0 730 117V230Z" fill="#303b2d" stroke="#647052" stroke-width="8"/><path d="M155 230V119Q155 29 253 29H597Q695 29 695 119V230" fill="#111914" stroke="#92916b" stroke-width="4"/><path d="M220 230V137Q220 72 300 72H550Q630 72 630 137V230Z" fill="#19221c" stroke="#515d44" stroke-width="5"/><ellipse cx="425" cy="128" rx="120" ry="105" fill="url(#portal)"/><ellipse cx="425" cy="134" rx="73" ry="90" fill="none" stroke="#c4b277" stroke-width="5"/><ellipse cx="425" cy="134" rx="53" ry="70" fill="#233d36" stroke="#92a083" stroke-width="3"/><path d="M425 76l16 49-16 73-16-73z" fill="#e5d49a"/><path d="M380 203h90l-19-25h-52z" fill="#78633d"/><path d="M0 230h850" stroke="#8c774b" stroke-width="8"/><g fill="#dfbd70"><circle cx="170" cy="183" r="7"/><circle cx="680" cy="183" r="7"/></g>',
- boss:'<circle cx="425" cy="76" r="56" fill="url(#moon)" opacity=".35"/><path d="M0 230Q120 167 245 206T500 200T850 230Z" fill="#172019"/><path d="M235 153Q145 76 90 113Q150 115 186 181Q116 175 74 220Q185 214 272 185Z" fill="#080e0b"/><path d="M615 153Q704 76 760 113Q700 115 664 181Q735 175 777 220Q666 214 579 185Z" fill="#080e0b"/><path d="M359 91l-36-39 8 60-24 38 54-6 8 90h111l8-90 54 6-24-38 8-60-36 39-65-31z" fill="#252c25" stroke="#8c774b" stroke-width="5"/><path d="M373 105l52-42 52 42-15 52h-74z" fill="#111713" stroke="#d0b16b" stroke-width="4"/><path d="M392 119l33 13 33-13" fill="none" stroke="#dfbd70" stroke-width="5"/><path d="M399 157l-17 52 43 25 43-25-17-52z" fill="#343c30" stroke="#8c774b" stroke-width="4"/><path d="M490 82l19-10 28 119-16 8z" fill="#9e8c60"/><path d="M505 73l18-27 12 37z" fill="#dfbd70"/><path d="M0 230h850" stroke="#9d744e" stroke-width="4" opacity=".5"/>',
- ending:'<path d="M425 49Q330 20 238 64V190Q332 157 425 205Q518 157 612 190V64Q520 20 425 49Z" fill="#473c29" stroke="#b4975a" stroke-width="7"/><path d="M425 54Q342 31 257 70V177Q346 151 425 194Z" fill="#d7c28e"/><path d="M425 54Q508 31 593 70V177Q504 151 425 194Z" fill="#e7d7a9"/><path d="M425 56V194" stroke="#806a43" stroke-width="5"/><g stroke="#9e8a5d" stroke-width="3" opacity=".7"><path d="M282 93q65-21 116 2M282 111q65-21 116 2M282 129q65-21 116 2M452 95q60-24 116-2M452 113q60-24 116-2M452 131q60-24 116-2"/></g><path d="M425 49V13m-18 19h36" stroke="#dfbd70" stroke-width="6"/><circle cx="425" cy="115" r="73" fill="none" stroke="#e4c67f" stroke-opacity=".3" stroke-width="3"/><path d="M0 230Q210 193 425 213T850 230Z" fill="#151c14"/>'
- };
- return base+(art[id]||art.road)+'</svg>';
-}
-var state=null;
-function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function clone(o){return JSON.parse(JSON.stringify(o))}
-function toast(message){var el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show')},2300)}
-function freshState(name,role){var cls=classes[role];return {version:2,name:name,role:role,stats:clone(cls.stats),hp:cls.hp,maxHp:cls.hp,xp:0,level:1,statPoints:0,gold:8,potions:2,items:[],weapon:cls.weapon,weaponStat:cls.weaponStat,weaponBonus:cls.weaponBonus,armor:cls.armor,defense:cls.defense,scene:'road',checkpoint:'road',visited:['road'],flags:{},journal:['La aventura comienza bajo la lluvia.'],combat:null,dead:false,ending:false,createdAt:Date.now()}}
-function upgradeSave(raw){
- if(!raw||typeof raw!=='object')return null;
- if(raw.version===2)return raw;
- var role=classes[raw.role]?raw.role:'explorador';
- var upgraded=freshState(String(raw.name||'Viajero').slice(0,18),role);
- upgraded.hp=Math.max(1,Math.min(upgraded.maxHp,Number(raw.hp)||upgraded.maxHp));
- upgraded.xp=Math.max(0,Number(raw.xp)||0);
- var legacyItems={'Llave del ojo':'copper_sig','Hilo rojo':'red_thread','Moneda negra':'black_coin'};
- if(Array.isArray(raw.items))raw.items.forEach(function(it){var mapped=legacyItems[it]||it;if(typeof mapped==='string'&&items[mapped]&&!upgraded.items.includes(mapped))upgraded.items.push(mapped)});
- if(scenes[raw.scene])upgraded.scene=raw.scene;
- upgraded.visited=[upgraded.scene];
- upgraded.journal.push('Tu partida anterior ha sido adaptada al nuevo sistema de aventura.');
- return upgraded;
-}
-var SLOT_KEY='hiddenstalkers-save-slots-v1';
-var SETTINGS_KEY='hiddenstalkers-options-v1';
-var activeSlot=0;
-var settings={music:18,sfx:45,largeText:false,highContrast:false,reducedMotion:false};
-var audioContext=null,musicGain=null,musicOscillators=[];
-function loadSettings(){try{var saved=JSON.parse(localStorage.getItem(SETTINGS_KEY));if(saved&&typeof saved==='object')settings=Object.assign(settings,saved)}catch(e){}applySettings()}
-function applySettings(){
- document.body.classList.toggle('hs-large-text',!!settings.largeText);
- document.body.classList.toggle('hs-high-contrast',!!settings.highContrast);
- document.body.classList.toggle('hs-reduced-motion',!!settings.reducedMotion);
- if(musicGain&&audioContext)musicGain.gain.setTargetAtTime((settings.music/100)*.045,audioContext.currentTime,.15);
-}
-function storeSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));applySettings();return true}catch(e){toast('No se pudieron guardar las opciones.');return false}}
-function ensureAudio(){
- var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
- if(!audioContext){audioContext=new AC();musicGain=audioContext.createGain();musicGain.gain.value=0;musicGain.connect(audioContext.destination);
-  [55,82.41,110.0].forEach(function(freq,i){var osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type=i===1?'triangle':'sine';osc.frequency.value=freq;gain.gain.value=[.45,.16,.08][i];osc.connect(gain);gain.connect(musicGain);osc.start();musicOscillators.push(osc)});
+var $=function(id){return document.getElementById(id)};
+var canvas=$('table'),ctx=canvas.getContext('2d');
+var STORE='hs-pinball-rpg-v1',OPT='hs-pinball-options-v1';
+var saved=readSave(),opts=readOptions();
+var game=null,raf=0,last=0,pressed={left:false,right:false},audio=null;
+var W=420,H=740;
+var bumpers=[{x:112,y:190,r:35,id:0,hits:0},{x:308,y:190,r:35,id:1,hits:0},{x:210,y:285,r:42,id:2,hits:0},{x:115,y:390,r:29,id:3,hits:0},{x:305,y:390,r:29,id:4,hits:0}];
+var targets=[{x:82,y:115,w:54,h:15,hit:false},{x:183,y:92,w:54,h:15,hit:false},{x:284,y:115,w:54,h:15,hit:false}];
+var upgrades=[
+ {id:'life',name:'Corazón de gólem',desc:'+1 vida al comenzar cada expedición.',cost:45,max:3},
+ {id:'magnet',name:'Núcleo magnético',desc:'Atrae suavemente la bola hacia los portales.',cost:60,max:3},
+ {id:'xp',name:'Sello del erudito',desc:'Ganas un 20% más de experiencia por nivel.',cost:55,max:4},
+ {id:'gold',name:'Bolsa del saqueador',desc:'Los impactos entregan más oro.',cost:50,max:4},
+ {id:'wide',name:'Paletas reforzadas',desc:'Paletas un poco más largas y fáciles de dominar.',cost:70,max:2},
+ {id:'shield',name:'Amuleto de retorno',desc:'Una vez por expedición evita perder una vida.',cost:90,max:2}
+];
+function readSave(){try{return JSON.parse(localStorage.getItem(STORE))||{gold:0,best:0,runs:0,upgrades:{}}}catch(e){return {gold:0,best:0,runs:0,upgrades:{}}}}
+function readOptions(){try{return Object.assign({sound:true,vibration:true,motion:false},JSON.parse(localStorage.getItem(OPT)||'{}'))}catch(e){return {sound:true,vibration:true,motion:false}}}
+function persist(){localStorage.setItem(STORE,JSON.stringify(saved))}
+function persistOptions(){localStorage.setItem(OPT,JSON.stringify(opts))}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('active',s.id===id)});if(id==='upgrades')renderUpgrades()}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(function(){$('toast').classList.remove('show')},1700)}
+function vibrate(n){if(opts.vibration&&navigator.vibrate)navigator.vibrate(n||12)}
+function beep(freq,dur,type){if(!opts.sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();var o=audio.createOscillator(),g=audio.createGain();o.type=type||'sine';o.frequency.value=freq;g.gain.setValueAtTime(.055,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch(e){}}
+function newRun(){if(raf)cancelAnimationFrame(raf);saved.runs++;persist();game={score:0,xp:0,level:1,lives:3+(saved.upgrades.life||0),gold:0,portals:0,bossHp:5,bossAwake:false,ball:null,balls:0,launched:false,over:false,paused:false,shieldUsed:false,combo:0,comboTimer:0,particles:[],flash:0,run:saved.runs};bumpers.forEach(function(b){b.hits=0});targets.forEach(function(t){t.hit=false});show('game');$('runNumber').textContent=game.run;spawnBall();updateHud();draw();toast('Expedición iniciada. ¡Lanza la bola!')}
+function spawnBall(){game.ball={x:365,y:635,vx:0,vy:0,r:9,active:false,trail:[]};game.launched=false;$('launchBtn').disabled=false}
+function launch(){if(!game||game.over||game.paused||game.ball.active)return;game.ball.active=true;game.ball.vx=-1.5;game.ball.vy=-13.5;game.launched=true;$('launchBtn').disabled=true;beep(220,.15,'triangle');vibrate(18)}
+function updateHud(){$('score').textContent=game.score.toLocaleString('es-CL');$('lives').textContent=game.lives;$('level').textContent=game.level;$('gold').textContent=game.gold;$('questCount').textContent=game.portals+' / 3';$('questBar').style.width=(game.portals/3*100)+'%';$('bossText').textContent=game.bossAwake?'Guardián: '+game.bossHp+' de vida':'Guardián: dormido';$('xpText').textContent=game.xp+' XP'}
+function addScore(n,x,y){var mult=1+(game.combo>2?Math.min(3,Math.floor(game.combo/3)):0);n=Math.round(n*mult);game.score+=n;game.xp+=Math.max(1,Math.round(n/30*(1+(saved.upgrades.xp||0)*.2)));game.gold+=Math.max(1,Math.round(n/100*(1+(saved.upgrades.gold||0)*.25)));game.combo++;game.comboTimer=2.5;game.particles.push({x:x,y:y,text:'+'+n,life:1,vy:-.7});while(game.xp>=game.level*120){game.xp-=game.level*120;game.level++;game.lives=Math.min(8,game.lives+1);toast('¡Nivel '+game.level+'! +1 vida');beep(680,.24,'sine')}updateHud()}
+function hitBumper(b){b.hits++;addScore(100+game.level*15,b.x,b.y);game.ball.vx+=(game.ball.x-b.x)*.09;game.ball.vy=-Math.abs(game.ball.vy)-7;game.ball.vx*=1.12;game.flash=.18;beep(360+b.id*75,.11,'square');vibrate(9);if(b.id<3&&b.hits===1){game.portals=Math.min(3,game.portals+1);toast('¡Sello del portal activado!');if(game.portals===3){game.bossAwake=true;toast('¡El guardián ha despertado!');beep(110,.5,'sawtooth')}}if(game.bossAwake&&b.id===2){game.bossHp--;game.score+=250;updateHud();if(game.bossHp<=0)winBoss()}}
+function hitTarget(t){if(t.hit)return;t.hit=true;game.portals=Math.min(3,game.portals+1);addScore(250,t.x,t.y);beep(540,.16,'triangle');if(game.portals>=3&&!game.bossAwake){game.bossAwake=true;toast('¡Los sellos abren la cámara del guardián!')}if(game.bossAwake){game.bossHp--;if(game.bossHp<=0)winBoss()}updateHud()}
+function winBoss(){if(game.over)return;game.bossHp=0;game.score+=2500;game.gold+=25;game.xp+=80;game.bossAwake=false;game.particles.push({x:210,y:265,text:'GUARDIÁN DERROTADO',life:2,vy:-.35});beep(880,.5,'sawtooth');vibrate([40,30,80]);updateHud();toast('¡Jefe derrotado! La expedición continúa.');game.bossDefeated=true}
+function loseBall(){if(!game||game.over)return;if(saved.upgrades.shield&&!game.shieldUsed){game.shieldUsed=true;toast('El amuleto te salvó. ¡Una oportunidad más!');spawnBall();vibrate(30);return}game.lives--;game.combo=0;game.comboTimer=0;beep(95,.35,'sawtooth');vibrate(45);if(game.lives<=0){endRun()}else{spawnBall();updateHud();toast('Bola perdida. Te quedan '+game.lives+' vidas.')}}
+function endRun(){game.over=true;game.ball=null;saved.gold+=game.gold;saved.best=Math.max(saved.best,game.score);persist();updateHud();modal('EXPEDICIÓN FINALIZADA',game.bossDefeated?'¡El guardián ha caído!':'La mazmorra te ha vencido.','Puntuación: '+game.score.toLocaleString('es-CL')+' · Oro conseguido: '+game.gold+' · Nivel alcanzado: '+game.level,[['Volver a jugar',function(){closeModal();newRun()}],['Forja de reliquias',function(){closeModal();show('upgrades')}],['Menú principal',function(){closeModal();show('menu');refreshMenu()}]])}
+function modal(k,t,d,actions){$('modalKicker').textContent=k;$('modalTitle').textContent=t;$('modalText').textContent=d;var box=$('modalActions');box.innerHTML='';actions.forEach(function(a){var b=document.createElement('button');b.className='btn'+(box.children.length?' secondary':'');b.textContent=a[0];b.onclick=a[1];box.appendChild(b)});$('modal').classList.add('show')}
+function closeModal(){$('modal').classList.remove('show')}
+function pause(){if(!game||game.over)return;game.paused=!game.paused;if(game.paused){if(raf)cancelAnimationFrame(raf);modal('PAUSA','La bola espera.','Tu expedición está pausada.',[['Continuar',function(){closeModal();game.paused=false;last=0;raf=requestAnimationFrame(loop)}],['Abandonar expedición',function(){closeModal();game.over=true;show('menu');refreshMenu()}]])}else closeModal()}
+function circleHit(ball,b){var dx=ball.x-b.x,dy=ball.y-b.y,d=Math.hypot(dx,dy),min=ball.r+b.r;if(d<min){var nx=dx/(d||1),ny=dy/(d||1),dot=ball.vx*nx+ball.vy*ny;if(dot<0){ball.vx-=2*dot*nx;ball.vy-=2*dot*ny}ball.x=b.x+nx*(min+1);ball.y=b.y+ny*(min+1);hitBumper(b)}}
+function segmentHit(ball,a,b,boost){var dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy,t=Math.max(0,Math.min(1,((ball.x-a.x)*dx+(ball.y-a.y)*dy)/(l2||1))),px=a.x+t*dx,py=a.y+t*dy,nx=ball.x-px,ny=ball.y-py,d=Math.hypot(nx,ny),min=ball.r+2;if(d<min){nx/=d||1;ny/=d||1;var dot=ball.vx*nx+ball.vy*ny;if(dot<0){ball.vx-=2*dot*nx;ball.vy-=2*dot*ny}ball.vx+=boost*nx;ball.vy+=boost*ny;ball.x=px+nx*(min+1);ball.y=py+ny*(min+1);return true}return false}
+function flippers(){var wide= saved.upgrades.wide||0;var L={a:{x:88,y:626},b:{x:190+wide*9,y:655}},R={a:{x:332,y:626},b:{x:230-wide*9,y:655}};if(pressed.left){L.b={x:175+wide*8,y:602}}if(pressed.right){R.b={x:245-wide*8,y:602}}return [L,R]}
+function physics(dt){if(!game||!game.ball||!game.ball.active)return;var b=game.ball,steps=Math.max(1,Math.ceil(dt*60));for(var s=0;s<steps;s++){var d=1/steps;b.vy+=.24*d*60;b.vx*=Math.pow(.999,d*60);if(saved.upgrades.magnet){var nearest=bumpers[2],dx=nearest.x-b.x,dy=nearest.y-b.y,dist=Math.hypot(dx,dy);if(dist<190){b.vx+=dx/dist*.012*saved.upgrades.magnet;b.vy+=dy/dist*.012*saved.upgrades.magnet}}b.x+=b.vx*d*60;b.y+=b.vy*d*60;
+ if(b.x-b.r<17){b.x=17+b.r;b.vx=Math.abs(b.vx)*.83}if(b.x+b.r>403){b.x=403-b.r;b.vx=-Math.abs(b.vx)*.83}if(b.y-b.r<16){b.y=16+b.r;b.vy=Math.abs(b.vy)*.83}
+ bumpers.forEach(function(q){circleHit(b,q)});
+ targets.forEach(function(t){if(!t.hit&&b.x+b.r>t.x-t.w/2&&b.x-b.r<t.x+t.w/2&&b.y+b.r>t.y-t.h/2&&b.y-b.r<t.y+t.h/2){hitTarget(t);b.vy=Math.abs(b.vy)+3;b.vx+=(b.x-t.x)*.04}});
+ var fs=flippers();segmentHit(b,fs[0].a,fs[0].b,pressed.left?5.5:1.2);segmentHit(b,fs[1].a,fs[1].b,pressed.right?5.5:1.2);
+ // Guías inclinadas, postes y canal de lanzamiento.
+ segmentHit(b,{x:18,y:490},{x:95,y:625},.1);segmentHit(b,{x:402,y:490},{x:325,y:625},.1);segmentHit(b,{x:350,y:625},{x:403,y:680},.1);
+ if(b.y>690&&b.x>195&&b.x<225){loseBall();return}
+ if(b.y>755||b.x<-30||b.x>450){loseBall();return}
+ b.trail.push({x:b.x,y:b.y});if(b.trail.length>9)b.trail.shift();
  }
- if(audioContext.state==='suspended')audioContext.resume();
- musicGain.gain.setTargetAtTime((settings.music/100)*.045,audioContext.currentTime,.5);
+ if(game.comboTimer>0){game.comboTimer-=dt;if(game.comboTimer<=0)game.combo=0}
+ if(game.flash>0)game.flash-=dt;
 }
-function playUiSound(kind){
- if(!settings.sfx)return;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
- try{if(!audioContext)ensureAudio();if(audioContext.state==='suspended')audioContext.resume();
- var osc=audioContext.createOscillator(),gain=audioContext.createGain(),now=audioContext.currentTime;
- osc.type='sine';osc.frequency.setValueAtTime(kind==='confirm'?660:kind==='back'?260:420,now);osc.frequency.exponentialRampToValueAtTime(kind==='confirm'?880:kind==='back'?190:520,now+.075);
- gain.gain.setValueAtTime(Math.max(.0001,settings.sfx/100*.035),now);gain.gain.exponentialRampToValueAtTime(.0001,now+.09);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.1);
- }catch(e){}
+function draw(){ctx.clearRect(0,0,W,H);var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#172c43');g.addColorStop(.6,'#102033');g.addColorStop(1,'#091321');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // Marco y runas
+ ctx.strokeStyle='#c99b55';ctx.lineWidth=4;ctx.strokeRect(9,9,402,722);ctx.strokeStyle='#476783';ctx.lineWidth=1;ctx.strokeRect(17,17,386,706);
+ ctx.fillStyle='#d6b36b';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText('CRIPTA DE LOS ECOS',210,43);
+ ctx.fillStyle='#6c8eaa';ctx.font='10px system-ui';ctx.fillText('✦',210,65);
+ // rampas y canales
+ ctx.strokeStyle='#55738d';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(18,480);ctx.lineTo(95,625);ctx.moveTo(402,480);ctx.lineTo(325,625);ctx.stroke();
+ ctx.strokeStyle='#a77a40';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(18,480);ctx.lineTo(95,625);ctx.moveTo(402,480);ctx.lineTo(325,625);ctx.stroke();
+ // objetivos superiores
+ targets.forEach(function(t,i){ctx.save();ctx.translate(t.x,t.y);ctx.fillStyle=t.hit?'#36504d':'#7c512f';ctx.strokeStyle=t.hit?'#76d8bd':'#f3c56a';ctx.lineWidth=2;ctx.fillRect(-t.w/2,-t.h/2,t.w,t.h);ctx.strokeRect(-t.w/2,-t.h/2,t.w,t.h);ctx.fillStyle='#fff0c7';ctx.font='bold 9px system-ui';ctx.fillText(t.hit?'SELLADO':'SIGILO '+(i+1),0,3);ctx.restore()});
+ // boss chamber
+ ctx.beginPath();ctx.arc(210,285,57,0,Math.PI*2);ctx.fillStyle=game&&game.bossAwake?'#572b38':'#1a3444';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=game&&game.bossAwake?'#ff7184':'#6cbac1';ctx.stroke();ctx.fillStyle=game&&game.bossAwake?'#ffb1a9':'#8ce3dc';ctx.font='30px serif';ctx.fillText(game&&game.bossAwake?'♛':'✧',210,295);ctx.font='9px system-ui';ctx.fillStyle='#f6dba0';ctx.fillText(game&&game.bossAwake?'GUARDIÁN':'CÁMARA',210,355);
+ bumpers.forEach(function(b,i){var glow=ctx.createRadialGradient(b.x,b.y,4,b.x,b.y,b.r+13);glow.addColorStop(0,'#f8d78b88');glow.addColorStop(1,'#58b6c500');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(b.x,b.y,b.r+13,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fillStyle=i===2?'#4c3549':'#28465a';ctx.fill();ctx.strokeStyle=b.hits?'#f5d27b':'#78c8cb';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#f6e2ac';ctx.font='bold 21px serif';ctx.fillText(i===2?'♜':'✦',b.x,b.y+7);ctx.font='9px system-ui';ctx.fillStyle='#d8e3df';ctx.fillText(b.hits?'+'+b.hits:'',b.x,b.y+22)});
+ // side runes
+ ctx.fillStyle='#f3ce82';ctx.font='bold 10px system-ui';ctx.fillText('✧',40,275);ctx.fillText('✧',380,275);ctx.fillText('✧',40,350);ctx.fillText('✧',380,350);
+ // flippers
+ var fs=flippers();fs.forEach(function(f,i){ctx.lineCap='round';ctx.strokeStyle='#5e4026';ctx.lineWidth=19;ctx.beginPath();ctx.moveTo(f.a.x,f.a.y);ctx.lineTo(f.b.x,f.b.y);ctx.stroke();ctx.strokeStyle=pressed[i===0?'left':'right']?'#ffe09a':'#d7b66e';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(f.a.x,f.a.y);ctx.lineTo(f.b.x,f.b.y);ctx.stroke();ctx.fillStyle='#fff0c4';ctx.beginPath();ctx.arc(f.a.x,f.a.y,8,0,Math.PI*2);ctx.fill()});
+ // drain and shooter
+ ctx.fillStyle='#07101b';ctx.fillRect(190,680,40,43);ctx.strokeStyle='#8b6b42';ctx.strokeRect(190,680,40,43);ctx.fillStyle='#b18a4b';ctx.font='9px system-ui';ctx.fillText('VACÍO',210,714);
+ ctx.fillStyle='#263f53';ctx.fillRect(365,80,30,590);ctx.strokeStyle='#8c9c9d';ctx.strokeRect(365,80,30,590);ctx.fillStyle='#f2c96f';ctx.font='9px system-ui';ctx.fillText('LANZADOR',380,98);
+ if(game&&game.ball){var b=game.ball;b.trail.forEach(function(p,i){ctx.globalAlpha=(i+1)/b.trail.length*.22;ctx.beginPath();ctx.arc(p.x,p.y,3+i*.45,0,Math.PI*2);ctx.fillStyle='#f8d987';ctx.fill()});ctx.globalAlpha=1;var rg=ctx.createRadialGradient(b.x-3,b.y-4,1,b.x,b.y,b.r+3);rg.addColorStop(0,'#fff');rg.addColorStop(.45,'#e9e8d9');rg.addColorStop(1,'#8194a5');ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fillStyle=rg;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke();if(!b.active){ctx.fillStyle='#f4d48a';ctx.font='bold 11px system-ui';ctx.fillText('LANZA',365,660)}}
+ if(game){game.particles.forEach(function(p){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle='#ffe5a1';ctx.font='bold 13px system-ui';ctx.fillText(p.text,p.x,p.y);ctx.globalAlpha=1})}
+ if(game&&game.flash>0&&!opts.motion){ctx.fillStyle='rgba(255,224,150,'+(game.flash*.4)+')';ctx.fillRect(0,0,W,H)}
 }
-function loadSlots(){
- var slots=[];try{var parsed=JSON.parse(localStorage.getItem(SLOT_KEY));if(Array.isArray(parsed))slots=parsed}catch(e){}
- while(slots.length<3)slots.push(null);
- if(!slots.some(Boolean)){
-  var legacy=loadLegacyState();if(legacy){slots[0]=legacy;try{localStorage.setItem(SLOT_KEY,JSON.stringify(slots))}catch(e){}}
- }
- return slots.slice(0,3);
-}
-function loadLegacyState(){try{return upgradeSave(JSON.parse(localStorage.getItem(KEY)))}catch(e){return null}}
-function loadState(){var slots=loadSlots();return slots[activeSlot]||slots.find(Boolean)||null}
-function save(){
- try{
-  state.updatedAt=Date.now();var slots=loadSlots();slots[activeSlot]=JSON.parse(JSON.stringify(state));
-  localStorage.setItem(SLOT_KEY,JSON.stringify(slots));localStorage.setItem(KEY,JSON.stringify(state));return true;
- }catch(e){toast('No se pudo guardar. Revisa el espacio del navegador.');return false}
-}
-function slotDate(data){if(!data)return 'Sin datos';var d=new Date(data.updatedAt||data.createdAt||Date.now());return d.toLocaleDateString('es-CL',{day:'2-digit',month:'short',year:'numeric'})}
-function slotSummary(data){return data?esc(data.name)+' · Nivel '+data.level+' · '+(scenes[data.scene]?scenes[data.scene].label:'Aventura')+' · '+slotDate(data):'Espacio vacío';}
-function loadSlot(index){var slots=loadSlots(),candidate=slots[index];if(!candidate){toast('Este espacio está vacío.');return}activeSlot=index;state=upgradeSave(candidate);if(state.combat)state.combat=null;activeTab='historia';save();render();toast('Partida cargada.');}
-function deleteSlot(index){if(!confirm('¿Borrar definitivamente esta partida?'))return;var slots=loadSlots();slots[index]=null;localStorage.setItem(SLOT_KEY,JSON.stringify(slots));if(index===activeSlot){state=null;localStorage.removeItem(KEY)}if(!slots.some(Boolean))localStorage.removeItem(KEY);loadMenuScreen();toast('Partida eliminada.');}
-function chooseNewSlot(index){
- var slots=loadSlots();if(slots[index]&&!confirm('Este espacio contiene a '+slots[index].name+'. ¿Sobrescribirlo con una nueva aventura?'))return;
- activeSlot=index;selectedClass='explorador';newCharacterScreen();
-}
-function classGoblin(role){
- var palettes={explorador:{skin:'#8da75a',shadow:'#526d39',cloth:'#6c7745',accent:'#c2a35c',metal:'#9b9b75'},erudito:{skin:'#91a85f',shadow:'#536d3d',cloth:'#55547b',accent:'#b4a6d6',metal:'#b7b7a0'},guardian:{skin:'#829b52',shadow:'#4b6136',cloth:'#754a37',accent:'#c49a58',metal:'#9a9a83'}};
- var p=palettes[role]||palettes.explorador;
- var gear=role==='explorador'
- ?'<path d="M53 76L145 76 164 90 143 99 54 99 35 89Z" fill="#54402b" stroke="#241e17" stroke-width="4"/><path d="M56 76L101 61 149 78 133 87 63 87Z" fill="#6b5834"/><path d="M135 82L174 55 181 61 146 94Z" fill="#a88c53"/><path d="M170 52L182 45 190 54 181 63Z" fill="#d6bd80"/><path d="M46 112L18 142 29 150 61 128" fill="'+p.skin+'" stroke="#26321f" stroke-width="5"/><path d="M24 142L11 134 7 141 22 154Z" fill="#8c7547"/>'
- :role==='erudito'
- ?'<path d="M50 82L151 82 171 151 32 151Z" fill="#4a496e" stroke="#25243b" stroke-width="5"/><path d="M53 89L100 112 149 88 133 151H67Z" fill="#69668f"/><path d="M100 110L100 157" stroke="#c7b9e5" stroke-width="5"/><path d="M152 70L170 35 178 27 185 40 169 80Z" fill="#786b9b" stroke="#28243a" stroke-width="4"/><path d="M180 29L187 14 194 29 189 43Z" fill="#d9d3e6"/><circle cx="185" cy="16" r="8" fill="#b9c9e2"/><path d="M55 115L28 143 38 151 68 128" fill="'+p.skin+'" stroke="#26321f" stroke-width="5"/>'
- :'<path d="M45 78L150 78 164 148 30 148Z" fill="#744b37" stroke="#2b211a" stroke-width="5"/><path d="M57 89L100 111 145 88 137 148H61Z" fill="#9a6845"/><path d="M48 80L42 57 63 49 81 78M148 80L157 55 175 66 165 89" fill="#a4a18a" stroke="#34372c" stroke-width="5"/><path d="M148 111L180 125 173 139 140 127" fill="'+p.skin+'" stroke="#26321f" stroke-width="5"/><path d="M173 118L183 103 192 109 186 128Z" fill="#b6b5a0"/><path d="M181 102L198 89 201 98 188 116Z" fill="#aaa98f"/><path d="M43 111L18 134 29 146 59 128" fill="'+p.skin+'" stroke="#26321f" stroke-width="5"/>';
- return '<svg class="goblin-portrait" viewBox="0 0 210 190" role="img" aria-label="Goblin '+(role==='explorador'?'explorador':role==='erudito'?'erudito':'guardián')+'" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gskin'+role+'" x2="0" y2="1"><stop stop-color="'+p.skin+'"/><stop offset="1" stop-color="'+p.shadow+'"/></linearGradient></defs><ellipse cx="105" cy="177" rx="62" ry="8" fill="#0008"/><path d="M72 122L53 165 85 172 101 139 123 172 155 165 135 119Z" fill="#4b3c2c" stroke="#25251b" stroke-width="6"/><path d="M76 117Q100 103 130 117L151 164 106 177 57 160Z" fill="'+p.cloth+'" stroke="#28261d" stroke-width="6"/>'+gear+'<path d="M70 67L23 31Q13 24 17 47L55 91Z" fill="url(#gskin'+role+')" stroke="#29351f" stroke-width="6"/><path d="M139 67L187 31Q198 24 193 49L154 92Z" fill="url(#gskin'+role+')" stroke="#29351f" stroke-width="6"/><path d="M18 36L46 55 28 50Z" fill="#bd9b83"/><path d="M191 36L164 55 181 49Z" fill="#bd9b83"/><path d="M61 51Q67 20 105 22Q146 19 151 58L145 103Q137 131 104 133Q70 128 62 101Z" fill="url(#gskin'+role+')" stroke="#29351f" stroke-width="6"/><path d="M67 58Q101 37 146 57L140 76Q103 63 66 80Z" fill="'+p.cloth+'" stroke="#2d3323" stroke-width="4"/><path d="M74 83Q86 72 99 83L96 99 77 98Z" fill="#eee1a9" stroke="#313522" stroke-width="3"/><path d="M112 82Q126 72 139 83L136 99 116 98Z" fill="#eee1a9" stroke="#313522" stroke-width="3"/><ellipse cx="87" cy="89" rx="4" ry="7" fill="#24271b"/><ellipse cx="125" cy="89" rx="4" ry="7" fill="#24271b"/><path d="M96 106L108 105 103 116Z" fill="#4d5e35"/><path d="M86 119Q104 128 123 117L117 129Q102 137 91 128Z" fill="#3b2921" stroke="#29351f" stroke-width="3"/><path d="M91 121L99 122 96 128M106 122L114 120 112 128" stroke="#e6d9ad" stroke-width="3"/><path d="M82 105L94 103M113 103L129 105" stroke="#364329" stroke-width="4"/><path d="M74 146L99 156 125 145" fill="none" stroke="'+p.accent+'" stroke-width="5"/><circle cx="103" cy="153" r="7" fill="'+p.metal+'" stroke="#3a3425" stroke-width="3"/><path d="M71 165L66 184M139 165L145 184" stroke="#a68b62" stroke-width="7" stroke-linecap="square"/></svg>';
-}
-
-function addJournal(text){state.journal.push(text);if(state.journal.length>80)state.journal=state.journal.slice(-80)}
-function addItem(id){if(items[id]&&!state.items.includes(id)){state.items.push(id);addJournal('Objeto obtenido: '+items[id].name+'.')}}
-function hasItem(id){return state.items.indexOf(id)!==-1}
-function hasFlag(id){return !!state.flags[id]}
-function applyEffect(effect){
- if(!effect)return;
- if(effect.item)addItem(effect.item);
- if(effect.flag){state.flags[effect.flag]=true;addJournal('Descubrimiento: '+effect.flag.replace(/_/g,' ')+'.')}
- if(effect.gold){state.gold=Math.max(0,state.gold+effect.gold);if(effect.gold>0)addJournal('Monedas obtenidas: '+effect.gold+'.')}
- if(effect.xp)gainXp(effect.xp);
- if(effect.hp){state.hp=Math.max(1,Math.min(state.maxHp,state.hp+effect.hp));if(effect.hp<0)addJournal('Has perdido '+Math.abs(effect.hp)+' puntos de vida.')}
-}
-function xpNeeded(){return state.level*30}
-function gainXp(amount){
- state.xp+=amount;addJournal('Experiencia obtenida: '+amount+' XP.');
- while(state.xp>=xpNeeded()){
-  state.xp-=xpNeeded();state.level++;state.statPoints++;state.maxHp+=2;state.hp=Math.min(state.maxHp,state.hp+2);
-  addJournal('¡Nivel '+state.level+'! Has ganado 1 punto de atributo y 2 puntos de vida máxima.');
-  toast('¡Nivel '+state.level+' alcanzado!');
- }
-}
-function goScene(id){
- if(!scenes[id])id='road';
- state.scene=id;state.combat=null;state.dead=false;
- if(scenes[id].checkpoint)state.checkpoint=id;
- if(state.visited.indexOf(id)===-1)state.visited.push(id);
- activeTab='historia';save();render();
-}
-function menuScreen(){loadMenuScreen();}
-function loadMenuScreen(){
- var slots=loadSlots(),latest=slots.map(function(v,i){return v?{v:v,i:i}:null}).filter(Boolean).sort(function(a,b){return (b.v.updatedAt||b.v.createdAt||0)-(a.v.updatedAt||a.v.createdAt||0)})[0];
- var html='<section class="menu-screen"><div class="menu-backdrop">'+sceneArtwork('road')+'</div><div class="menu-topline"><span>✦ Crónicas del umbral</span><span class="menu-version">Edición de aventurero · 02</span></div><div class="menu-copy"><div class="menu-overline">Una historia de oscuridad y destino</div><h2 class="menu-title">La tercera<br>campanada</h2><p class="menu-description">Cuando la última campana suene, alguien desaparecerá. Esta noche, el bosque ha pronunciado tu nombre.</p></div><div class="menu-actions">';
- if(latest)html+='<button class="menu-choice primary" id="continueBtn"><span class="menu-choice-icon">▶</span><span class="menu-choice-copy"><strong>Continuar</strong><small>'+esc(latest.v.name)+' · Nivel '+latest.v.level+' · '+(scenes[latest.v.scene]?scenes[latest.v.scene].label:'Aventura')+'</small></span><span class="menu-choice-arrow">›</span></button>';
- html+='<button class="menu-choice '+(!latest?'primary':'')+'" id="newGameBtn"><span class="menu-choice-icon">✦</span><span class="menu-choice-copy"><strong>Nueva partida</strong><small>Comienza una historia desde el principio</small></span><span class="menu-choice-arrow">›</span></button><button class="menu-choice" id="loadGameBtn"><span class="menu-choice-icon">▤</span><span class="menu-choice-copy"><strong>Cargar partida</strong><small>Administrar tus tres espacios de guardado</small></span><span class="menu-choice-arrow">›</span></button><button class="menu-choice" id="optionsBtn"><span class="menu-choice-icon">⚙</span><span class="menu-choice-copy"><strong>Opciones</strong><small>Audio, pantalla y accesibilidad</small></span><span class="menu-choice-arrow">›</span></button></div><div class="menu-footer"><span>HIDDEN STALKERS · CRÓNICAS DEL UMBRAL</span><span>PROGRESO LOCAL · '+slots.filter(Boolean).length+'/3 PARTIDAS</span></div></section>';
- app.innerHTML=html;document.body.classList.remove('in-game');applySettings();
- var cb=document.getElementById('continueBtn');if(cb)cb.addEventListener('click',function(){var latestNow=loadSlots().map(function(v,i){return v?{v:v,i:i}:null}).filter(Boolean).sort(function(a,b){return (b.v.updatedAt||b.v.createdAt||0)-(a.v.updatedAt||a.v.createdAt||0)})[0];if(latestNow)loadSlot(latestNow.i);playUiSound('confirm')});
- document.getElementById('newGameBtn').addEventListener('click',function(){newGameScreen();playUiSound('confirm')});
- document.getElementById('loadGameBtn').addEventListener('click',function(){loadGameScreen();playUiSound('confirm')});
- document.getElementById('optionsBtn').addEventListener('click',function(){optionsScreen();playUiSound('confirm')});
-}
-function newGameScreen(){
- var slots=loadSlots(),html='<section class="subscreen"><div class="menu-heading"><div><div class="eyebrow">Nueva aventura · Elige un destino</div><h2>Espacio de partida</h2></div><button class="back-link" id="menuBack">← Menú</button></div><p class="muted">Cada espacio conserva una aventura independiente. Si eliges uno ocupado, te pediremos confirmación antes de reemplazarlo.</p><div class="slot-list">';
- slots.forEach(function(slot,i){html+='<div class="slot-card '+(!slot?'empty':'')+'"><div><div class="slot-title">Partida '+(i+1)+' · '+(slot?esc(slot.name):'Espacio vacío')+'</div><div class="slot-meta">'+slotSummary(slot)+'</div></div><div class="slot-actions"><button class="btn small '+(slot?'secondary':'')+'" data-new-slot="'+i+'">'+(slot?'Reemplazar':'Elegir espacio')+'</button></div></div>'});
- html+='</div></section>';app.innerHTML=html;
- document.getElementById('menuBack').addEventListener('click',menuScreen);
- app.querySelectorAll('[data-new-slot]').forEach(function(btn){btn.addEventListener('click',function(){chooseNewSlot(Number(btn.getAttribute('data-new-slot')));playUiSound('confirm')})});
-}
-function loadGameScreen(){
- var slots=loadSlots(),html='<section class="subscreen"><div class="menu-heading"><div><div class="eyebrow">Archivo de aventureros</div><h2>Cargar partida</h2></div><button class="back-link" id="menuBack">← Menú</button></div><div class="slot-list">';
- slots.forEach(function(slot,i){html+='<div class="slot-card '+(!slot?'empty':'')+'"><div><div class="slot-title">Partida '+(i+1)+' · '+(slot?esc(slot.name):'Espacio vacío')+'</div><div class="slot-meta">'+slotSummary(slot)+'</div></div><div class="slot-actions">'+(slot?'<button class="btn small" data-load-slot="'+i+'">Cargar</button><button class="btn small danger" data-delete-slot="'+i+'">Borrar</button>':'<span class="micro">Sin datos</span>')+'</div></div>'});
- html+='</div><div class="rule"></div><button class="btn secondary" id="importBtn">Importar archivo de partida</button><input id="importFile" type="file" accept="application/json,.json" hidden></section>';
- app.innerHTML=html;document.getElementById('menuBack').addEventListener('click',menuScreen);
- app.querySelectorAll('[data-load-slot]').forEach(function(btn){btn.addEventListener('click',function(){loadSlot(Number(btn.getAttribute('data-load-slot')));playUiSound('confirm')})});
- app.querySelectorAll('[data-delete-slot]').forEach(function(btn){btn.addEventListener('click',function(){deleteSlot(Number(btn.getAttribute('data-delete-slot')));playUiSound('back')})});
- document.getElementById('importBtn').addEventListener('click',function(){document.getElementById('importFile').click()});
- document.getElementById('importFile').addEventListener('change',function(){var file=this.files&&this.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){try{var candidate=upgradeSave(JSON.parse(reader.result));if(!candidate||!classes[candidate.role]||!scenes[candidate.scene]||!candidate.stats||!Array.isArray(candidate.items)||!Array.isArray(candidate.journal))throw new Error('invalid');var slots=loadSlots(),free=slots.findIndex(function(v){return !v});if(free<0)free=0;if(slots[free]&&!confirm('Los tres espacios están ocupados. ¿Reemplazar la partida 1?'))return;activeSlot=free;state=candidate;state.combat=null;state.dead=false;save();loadMenuScreen();toast('Partida importada en el espacio '+(free+1)+'.')}catch(e){toast('El archivo no es una partida válida de Hidden Stalkers.')}};reader.readAsText(file)});
-}
-function optionsScreen(){
- var html='<section class="subscreen"><div class="menu-heading"><div><div class="eyebrow">Configuración del juego</div><h2>Opciones</h2></div><button class="back-link" id="menuBack">← Menú</button></div><div class="option-group"><div class="option-title">Sonido</div><p class="option-desc">Ajusta la atmósfera y las respuestas de la interfaz. El audio comienza después de tu primera interacción.</p><div class="option-row"><label for="musicVolume">Música ambiental</label><input id="musicVolume" type="range" min="0" max="100" step="5" value="'+settings.music+'"><span class="option-value" id="musicValue">'+settings.music+'%</span></div><div class="option-row"><label for="sfxVolume">Efectos de interfaz</label><input id="sfxVolume" type="range" min="0" max="100" step="5" value="'+settings.sfx+'"><span class="option-value" id="sfxValue">'+settings.sfx+'%</span></div></div><div class="option-group"><div class="option-title">Presentación</div><p class="option-desc">Adapta la lectura y el movimiento a tu preferencia.</p><div class="option-row"><label for="largeText">Texto grande</label><input id="largeText" type="checkbox" '+(settings.largeText?'checked':'')+'></div><div class="option-row"><label for="highContrast">Alto contraste</label><input id="highContrast" type="checkbox" '+(settings.highContrast?'checked':'')+'></div><div class="option-row"><label for="reducedMotion">Reducir animaciones</label><input id="reducedMotion" type="checkbox" '+(settings.reducedMotion?'checked':'')+'></div></div><div class="option-buttons"><button class="btn" id="saveOptions">Guardar opciones</button><button class="btn secondary" id="resetOptions">Restaurar valores</button></div><p class="micro" id="optionsStatus" aria-live="polite">Los cambios se guardan en este dispositivo.</p></section>';
- app.innerHTML=html;document.getElementById('menuBack').addEventListener('click',menuScreen);
- function bindRange(id,key,valueId){var input=document.getElementById(id),label=document.getElementById(valueId);input.addEventListener('input',function(){settings[key]=Number(input.value);label.textContent=input.value+'%';if(key==='music'){ensureAudio();applySettings()} });}
- bindRange('musicVolume','music','musicValue');bindRange('sfxVolume','sfx','sfxValue');
- ['largeText','highContrast','reducedMotion'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){settings[id]=this.checked;applySettings()})});
- document.getElementById('saveOptions').addEventListener('click',function(){storeSettings();document.getElementById('optionsStatus').textContent='Preferencias guardadas correctamente.';playUiSound('confirm')});
- document.getElementById('resetOptions').addEventListener('click',function(){settings={music:18,sfx:45,largeText:false,highContrast:false,reducedMotion:false};storeSettings();optionsScreen();toast('Opciones restauradas.')});
-}
-function newCharacterScreen(){
- var html='<section class="character-screen"><div class="screen-heading"><div><div class="eyebrow">Creación de personaje · Paso 01</div><h2>Elige tu camino</h2></div><button class="back-link" id="menuBack">← Volver</button></div><p class="character-intro">No eliges solo un oficio. Eliges cómo sobrevivirás a lo que acecha en la oscuridad.</p><div class="hero-select-grid">';
- Object.keys(classes).forEach(function(key){var cl=classes[key];html+='<button class="hero-card '+(selectedClass===key?'selected':'')+'" data-class="'+key+'"><span class="hero-card-select">✓</span><span class="hero-card-art"><span class="hero-card-aura"></span><span class="hero-card-icon">'+classGoblin(key)+'</span></span><span class="hero-card-title">'+cl.label+'</span><span class="hero-card-desc">'+cl.desc+'</span><span class="hero-card-stats">FUE '+cl.stats.fue+'　DES '+cl.stats.des+'　INT '+cl.stats.int+'　CAR '+cl.stats.car+'</span></button>'});
- html+='</div><div class="hero-config"><div class="name-plaque"><label for="heroName">Nombre del aventurero</label><input id="heroName" maxlength="18" autocomplete="off" placeholder="Escribe tu nombre..." value=""></div><div class="character-start"><button class="btn" id="beginBtn">Comenzar aventura　›</button><span class="character-footnote">'+classes[selectedClass].hp+' puntos de vida · '+classes[selectedClass].skill+'</span></div></div></section>';
- app.innerHTML=html;
- app.querySelectorAll('[data-class]').forEach(function(btn){btn.addEventListener('click',function(){var input=document.getElementById('heroName');var name=input?input.value:'';selectedClass=btn.getAttribute('data-class');newCharacterScreen();var next=document.getElementById('heroName');if(next)next.value=name;playUiSound('confirm')})});
- document.getElementById('menuBack').addEventListener('click',newGameScreen);
- document.getElementById('beginBtn').addEventListener('click',beginGame);
- document.body.classList.remove('in-game');
-}
-function beginGame(){
- var name=(document.getElementById('heroName').value||'').trim().slice(0,18)||'Viajero';
- state=freshState(name,selectedClass);state.updatedAt=Date.now();activeTab='historia';save();render();playUiSound('confirm');
-}
-function startScreen(){loadSettings();menuScreen();}
-function header(){
- var cls=classes[state.role],percent=Math.max(0,state.hp/state.maxHp*100),xpPercent=Math.max(0,state.xp/xpNeeded()*100);
- return '<div class="topline"><div><div class="hero-name">'+esc(state.name)+'</div><div class="hero-meta">'+cls.label+' · Nivel '+state.level+' · '+(state.gold)+' monedas</div></div><div class="hud-actions"><span class="save-state">Guardado</span><button class="btn small ghost" id="exportBtn" title="Exportar partida">⇩ Guardar</button><button class="btn small ghost" id="newBtn" title="Menú principal">☰</button></div></div>'+
- '<section class="panel"><div class="hero-hud"><div><div class="eyebrow">Vitalidad</div><div class="bar" style="height:8px;margin-top:6px"><i style="width:'+percent+'%;background:linear-gradient(90deg,#8e493e,#d58b70)"></i></div><div class="micro" style="margin-top:4px">'+state.hp+' / '+state.maxHp+' PV</div></div><div class="statbox"><span>Experiencia</span><b>'+state.xp+' / '+xpNeeded()+'</b></div></div><div class="bar xp" style="margin-top:11px"><i style="width:'+xpPercent+'%"></i></div></section>'+
- '<nav class="nav" aria-label="Menú de aventura">'+navButton('historia','📜','Historia')+navButton('personaje','🧙','Héroe')+navButton('bolsa','🎒','Bolsa')+navButton('diario','📖','Diario')+navButton('mapa','🗺️','Mapa')+'</nav>';
-}
-function navButton(id,icon,label){return '<button data-tab="'+id+'" class="'+(activeTab===id?'active':'')+'"><span>'+icon+'</span>'+label+'</button>'}
-function render(){
- if(!state){startScreen();return}
- document.body.classList.add('in-game');
- document.body.classList.add('in-game');
- if(state.dead){renderDeath();return}
- if(state.combat){activeTab='historia';}
- var html=header();
- if(activeTab==='historia')html+=state.combat?renderCombat():renderStory();
- if(activeTab==='personaje')html+=renderCharacter();
- if(activeTab==='bolsa')html+=renderBag();
- if(activeTab==='diario')html+=renderJournal();
- if(activeTab==='mapa')html+=renderMap();
- app.innerHTML=html;
- app.querySelectorAll('[data-tab]').forEach(function(btn){btn.addEventListener('click',function(){if(state.combat&&btn.getAttribute('data-tab')!=='historia'){toast('Termina el combate para consultar tus otras páginas.');return}activeTab=btn.getAttribute('data-tab');render()})});
- bindHeader();
- bindCurrent();
-}
-function bindHeader(){
- var n=document.getElementById('newBtn');if(n)n.addEventListener('click',function(){pauseToMenu()});
- var ex=document.getElementById('exportBtn');if(ex)ex.addEventListener('click',exportSave);
-}
-function pauseToMenu(){if(state)save();loadMenuScreen();}
-function renderStory(){
- var scene=scenes[state.scene];
- if(!scene)return '<section class="panel"><h2>El camino se ha perdido</h2><button class="btn" id="returnRoad">Volver al sendero</button></section>';
- var html='<section class="panel"><div class="scene-art">'+sceneArtwork(state.scene)+'</div><div class="section-title"><div><div class="scene-kicker">'+scene.chapter+'</div><h2>'+scene.label+'</h2></div><span class="tag">Exploración</span></div><div class="story">'+esc(scene.text)+'</div>';
- if(state.combat)return html;
- if(scene.choices.length){
-  html+='<div class="rule"></div><div class="eyebrow">¿Qué harás?</div><div class="choices">';
-  scene.choices.forEach(function(choice,i){
-   var allowed=true;if(choice.requiresFlag&&!hasFlag(choice.requiresFlag))allowed=false;
-   if(choice.requiresAnyFlag&& !choice.requiresAnyFlag.some(hasFlag))allowed=false;
-   if(choice.requiresItem&&!hasItem(choice.requiresItem))allowed=false;
-   var alreadyDefeated=choice.kind==='combat'&&hasFlag('defeated_'+choice.enemy);if(alreadyDefeated)allowed=false;
-   var hint=alreadyDefeated?'Enemigo derrotado · el camino está despejado':choice.hint;
-   html+='<button class="choice '+(!allowed?'locked':'')+'" data-choice="'+i+'" '+(!allowed?'disabled':'')+'><span class="choice-title"><span class="choice-index">'+(i+1)+'</span><span>'+esc(choice.title)+'</span></span><em>'+esc(hint)+'</em></button>';
-  });
-  html+='</div>';
- }else{
-  var peace=hasFlag('peace')||hasFlag('seal_ending')||hasFlag('centinel_spared');
-  html+='<div class="result"><strong>Capítulo completado</strong><p>'+(peace?'Esta vez la historia terminó sin destruir todo lo que encontró.':'Has sobrevivido a la primera historia de Hidden Stalkers.')+'</p><p class="muted">Nivel '+state.level+' · '+state.xp+' XP · '+state.items.length+' hallazgos</p></div><button class="btn" id="againBtn">Comenzar una nueva crónica</button>';
- }
- html+='</section>';return html;
-}
-function bindCurrent(){
- var choices=app.querySelectorAll('[data-choice]');choices.forEach(function(btn){btn.addEventListener('click',function(){var scene=scenes[state.scene],choice=scene.choices[Number(btn.getAttribute('data-choice'))];if(choice)choose(choice)})});
- var again=document.getElementById('againBtn');if(again)again.addEventListener('click',function(){if(confirm('¿Comenzar una nueva crónica desde el principio?')){state=null;localStorage.removeItem(KEY);startScreen()}});
- var go=document.getElementById('returnRoad');if(go)go.addEventListener('click',function(){goScene('road')});
- var alloc=app.querySelectorAll('[data-allocate]');alloc.forEach(function(btn){btn.addEventListener('click',function(){allocate(btn.getAttribute('data-allocate'))})});
- var use=app.querySelectorAll('[data-use]');use.forEach(function(btn){btn.addEventListener('click',function(){useItem(btn.getAttribute('data-use'))})});
- var equip=app.querySelectorAll('[data-equip]');equip.forEach(function(btn){btn.addEventListener('click',function(){equipItem(btn.getAttribute('data-equip'))})});
- var actions=app.querySelectorAll('[data-action]');actions.forEach(function(btn){btn.addEventListener('click',function(){combatAction(btn.getAttribute('data-action'))})});
-}
-function choose(choice){
- if(choice.kind==='combat'){startCombat(choice.enemy);return}
- var bonus=state.stats[choice.test]||0,die=0,total=0,success=true;
- if(choice.test){die=1+Math.floor(Math.random()*20);total=die+bonus;success=die===20|| (die!==1&&total>=choice.dc);var crit=die===20||die===1;var resultText=success?choice.success:choice.fail;var effect=success?choice.onSuccess:choice.onFail;
-  if(effect)applyEffect(effect);else if(!success&&choice.onFail)applyEffect(choice.onFail);
-  var outcome='D20 '+die+' + '+bonus+' = '+total+' · Dificultad '+choice.dc;
-  if(crit)outcome+=die===20?' · ÉXITO CRÍTICO':' · PIFIA';
-  addJournal(outcome+'. '+(success?'Éxito. ':'Fallo. ')+resultText);
-  state.lastRoll={die:die,total:total,dc:choice.dc,success:success,text:resultText,outcome:outcome};
- }else{
-  resultText='Avanzas sin poner a prueba tu suerte.';
-  if(choice.onSuccess)applyEffect(choice.onSuccess);
-  addJournal('Decisión: '+choice.title+'.');
- }
- var next=success&&choice.nextSuccess?choice.nextSuccess:(!success&&choice.nextFail?choice.nextFail:choice.next);
- if(next&&scenes[next])state.scene=next;
- if(scenes[state.scene].checkpoint)state.checkpoint=state.scene;
- if(state.visited.indexOf(state.scene)===-1)state.visited.push(state.scene);
- save();if(choice.test)renderRollResult(resultText,success,die,total,choice.dc);else render();
-}
-function renderRollResult(text,success,die,total,dc){
- app.innerHTML='<section class="panel"><div class="eyebrow">Prueba de destino</div><h2 style="text-align:center">El dado ha hablado</h2><div class="roll">'+die+'</div><div class="roll-caption">D20 + atributo = '+total+' · Dificultad '+dc+'</div><div class="result '+(success?'':'fail')+'"><strong>'+(success?'Éxito':'Fallo')+'</strong><p>'+esc(text)+'</p></div><button class="btn" id="rollContinue">Continuar</button></section>';
- document.getElementById('rollContinue').addEventListener('click',render);
-}
-function startCombat(enemyId){
- var enemy=enemies[enemyId];if(!enemy)return;if(hasFlag('defeated_'+enemyId)){toast('Ya has derrotado a esta criatura.');return}
- var weakened=enemyId==='raven'&&hasFlag('boss_weak');
- state.combat={enemyId:enemyId,enemyHp:Math.max(1,enemy.hp-(weakened?9:0)),enemyMax:enemy.hp,guard:false,skillUsed:false,stunned:false,log:['¡'+enemy.name+' bloquea tu camino!'],round:1};
- addJournal('Comienza el combate contra '+enemy.name+'.');save();activeTab='historia';render();
-}
-function combatLog(message){state.combat.log.unshift(message);if(state.combat.log.length>12)state.combat.log.pop();addJournal(message)}
-function renderCombat(){
- var c=state.combat,e=enemies[c.enemyId],hpPct=Math.max(0,c.enemyHp/(c.enemyMax-(c.enemyId==='raven'&&hasFlag('boss_weak')?9:0))*100);
- var playerPct=state.hp/state.maxHp*100;
- var html='<section class="panel"><div class="eyebrow">Combate · Ronda '+c.round+'</div><h2>Tu turno</h2><div class="enemy-card"><div class="enemy-art">'+e.icon+'</div><div><div class="enemy-name">'+e.name+'</div><div class="enemy-desc">'+e.desc+'</div><div class="enemy-hp"><span>Vitalidad enemiga</span><b>'+c.enemyHp+' PV</b></div><div class="bar"><i style="width:'+hpPct+'%;background:linear-gradient(90deg,#8a473d,#cf8068)"></i></div></div></div><div class="two-col"><div class="info-tile"><small>TU VIDA</small><b>'+state.hp+' / '+state.maxHp+'</b><div class="bar"><i style="width:'+playerPct+'%;background:linear-gradient(90deg,#8a473d,#cf8068)"></i></div></div><div class="info-tile"><small>DEFENSA</small><b>'+(state.defense+(c.guard?4:0))+'</b><small>'+(c.guard?'Guardia elevada':'Armadura equipada')+'</small></div></div><div class="rule"></div><div class="eyebrow">Elige una acción</div><div class="combat-actions"><button class="btn" data-action="attack">⚔ Atacar</button><button class="btn secondary" data-action="skill" '+(c.skillUsed?'disabled':'')+'>✦ Habilidad</button><button class="btn secondary" data-action="defend">🛡 Defender</button><button class="btn secondary" data-action="potion" '+(state.potions<=0||state.hp>=state.maxHp?'disabled':'')+'>♥ Poción ('+state.potions+')</button><button class="btn ghost" data-action="flee" '+(e.boss?'disabled':'')+'>↩ Huir</button></div><p class="muted" style="font:10px system-ui;margin-top:10px">'+esc(classes[state.role].skill)+': '+esc(classes[state.role].skillDesc)+'</p><div class="rule"></div><div class="eyebrow">Registro del combate</div><div class="combat-log">'+c.log.map(function(line){return '<p>› '+esc(line)+'</p>'}).join('')+'</div></section>';
- return html;
-}
-function combatAction(action){
- if(!state.combat)return;
- var c=state.combat,e=enemies[c.enemyId],cls=classes[state.role],stat=state.weaponStat||'fue',roll,bonus,damage,message;
- if(action==='attack'){
-  roll=1+Math.floor(Math.random()*20);bonus=state.stats[stat]+(state.weaponBonus||0);var total=roll+bonus;
-  if(roll===20|| (roll!==1&&total>=e.ac)){
-   damage=2+Math.max(0,Math.floor((total-e.ac)/4))+(roll===20?4:0);c.enemyHp-=damage;combatLog((roll===20?'¡Golpe crítico! ':'Impacto. ')+'D20 '+roll+' + '+bonus+' = '+total+'. Causas '+damage+' de daño.');
-  }else{combatLog((roll===1?'Pifia. ':'El golpe falla. ')+'D20 '+roll+' + '+bonus+' = '+total+'.')}
- }else if(action==='skill'){
-  if(c.skillUsed){toast('Ya usaste esa habilidad en este combate.');return}
-  c.skillUsed=true;
-  if(state.role==='explorador'){
-   roll=1+Math.floor(Math.random()*20);bonus=state.stats.des+4;var total2=roll+bonus;
-   if(roll===20||(roll!==1&&total2>=e.ac)){damage=5+state.weaponBonus+(roll===20?4:0);c.enemyHp-=damage;combatLog('Disparo preciso: D20 '+roll+' + '+bonus+' = '+total2+'. Daño: '+damage+'.')}else combatLog('Disparo preciso: la flecha golpea la piedra. D20 '+roll+' + '+bonus+' = '+total2+'.');
-  }else if(state.role==='erudito'){
-   roll=1+Math.floor(Math.random()*20);bonus=state.stats.int+3;var total3=roll+bonus;
-   if(roll===20||(roll!==1&&total3>=e.ac)){damage=4+state.stats.int;c.enemyHp-=damage;c.stunned=true;combatLog('Lectura del vacío: descubres una grieta y aturdes al enemigo. Daño: '+damage+'.')}else combatLog('Lectura del vacío: no logras descifrar su patrón.');
-  }else{
-   var healed=Math.min(4,state.maxHp-state.hp);state.hp+=healed;c.guard=true;combatLog('Muro de hierro: recuperas '+healed+' PV y reduces el próximo golpe.');
-  }
- }else if(action==='defend'){c.guard=true;combatLog('Adoptas una postura defensiva. Preparas el cuerpo para el impacto.')}
- else if(action==='potion'){
-  if(state.potions<=0||state.hp>=state.maxHp)return;
-  state.potions--;var heal=Math.min(8,state.maxHp-state.hp);state.hp+=heal;combatLog('Bebes una poción y recuperas '+heal+' PV.');
- }else if(action==='flee'){
-  if(e.boss)return;
-  roll=1+Math.floor(Math.random()*20);bonus=state.stats.des;var escapeTotal=roll+bonus;
-  if(roll===20|| (roll!==1&&escapeTotal>=12)){combatLog('Consigues escapar. D20 '+roll+' + '+bonus+' = '+escapeTotal+'.');var dest=e.escape||state.checkpoint;state.combat=null;goScene(dest);toast('Has escapado del combate.');return}
-  combatLog('No encuentras una salida. D20 '+roll+' + '+bonus+' = '+escapeTotal+'.');
- }else return;
- if(c.enemyHp<=0){victory();return}
- enemyTurn();
- if(state.hp<=0){state.hp=0;state.dead=true;save();renderDeath();return}
- c.round++;save();render();
-}
-function enemyTurn(){
- var c=state.combat,e=enemies[c.enemyId];if(!c||!e)return;
- if(c.stunned){c.stunned=false;combatLog(e.name+' pierde su turno, aturdido por tu habilidad.');return}
- var die=1+Math.floor(Math.random()*6),incoming=die+e.attack,protection=state.defense+(c.guard?4:0),damage=Math.max(0,incoming-protection);
- c.guard=false;state.hp=Math.max(0,state.hp-damage);
- combatLog(e.name+' ataca: '+die+' + '+e.attack+' = '+incoming+'. Tu defensa reduce el golpe a '+damage+' de daño.');
-}
-function victory(){
- var c=state.combat,e=enemies[c.enemyId];state.flags['defeated_'+c.enemyId]=true;state.combat=null;
- gainXp(e.xp);state.gold+=e.gold;addJournal('Victoria contra '+e.name+'. Recompensa: '+e.xp+' XP y '+e.gold+' monedas.');
- if(e.drop)addItem(e.drop);
- var next=e.win||'ending';if(state.visited.indexOf(next)===-1)state.visited.push(next);
- state.scene=next;if(scenes[next].checkpoint)state.checkpoint=next;
- save();renderVictory(e);
-}
-function renderVictory(enemy){
- app.innerHTML='<section class="panel"><div class="eyebrow">Combate finalizado</div><h2 style="text-align:center">Victoria</h2><div class="roll" style="font-size:40px">✦</div><div class="result"><strong>'+esc(enemy.name)+' derrotado</strong><p>Has conseguido '+enemy.xp+' XP y '+enemy.gold+' monedas.</p>'+(enemy.drop?'<p>Hallazgo: '+esc(items[enemy.drop].name)+'.</p>':'')+'</div><button class="btn" id="victoryContinue">Continuar</button></section>';
- document.getElementById('victoryContinue').addEventListener('click',render);
-}
-function renderDeath(){
- app.innerHTML='<section class="panel death"><div class="symbol">☠</div><div class="eyebrow">La oscuridad te alcanza</div><h2>Has caído en combate</h2><p class="muted">La historia no termina aquí. El último refugio que encontraste todavía conserva una chispa de vida.</p><p>Volverás al último punto de descanso, con la mitad de tu vitalidad y algunas monedas menos.</p><button class="btn" id="reviveBtn">Regresar al último refugio</button><button class="btn ghost" id="titleBtn">Volver al título</button></section>';
- document.getElementById('reviveBtn').addEventListener('click',function(){state.dead=false;state.combat=null;state.hp=Math.max(1,Math.ceil(state.maxHp*.55));state.gold=Math.max(0,state.gold-5);state.scene=state.checkpoint||'road';addJournal('Regresaste al refugio. Perdiste 5 monedas y recuperaste parte de tu vitalidad.');save();activeTab='historia';render()});
- document.getElementById('titleBtn').addEventListener('click',function(){state.dead=false;state.combat=null;save();startScreen()});
-}
-function renderCharacter(){
- var c=classes[state.role];
- var html='<section class="panel"><div class="eyebrow">Hoja de personaje</div><h2>'+esc(state.name)+'</h2><div class="character-portrait">'+classGoblin(state.role)+'</div><p class="intro">'+c.label+' · Nivel '+state.level+'</p><div class="two-col"><div class="info-tile"><small>VIDA MÁXIMA</small><b>'+state.maxHp+' PV</b></div><div class="info-tile"><small>PUNTOS SIN ASIGNAR</small><b>'+state.statPoints+'</b></div></div><div class="rule"></div><div class="section-title"><h3>Atributos</h3><span class="tag">'+(state.statPoints?'Puedes mejorar':'Sin puntos libres')+'</span></div><div class="stat-list">';
- Object.keys(statNames).forEach(function(key){html+='<div class="stat-row"><span class="stat-code">'+statShort[key]+'</span><span class="stat-name">'+statNames[key]+'</span><span class="stat-value">'+state.stats[key]+' '+(state.statPoints?'<button class="btn small" data-allocate="'+key+'">+</button>':'')+'</span></div>'});
- html+='</div><div class="rule"></div><h3>Talento de clase</h3><div class="info-tile"><b>'+c.skill+'</b><small>'+c.skillDesc+'</small></div><div class="rule"></div><h3>Equipo</h3><div class="two-col"><div class="info-tile"><small>ARMA</small><b>'+esc(state.weapon)+'</b><small>+ '+state.weaponBonus+' · '+statNames[state.weaponStat]+'</small></div><div class="info-tile"><small>ARMADURA</small><b>'+esc(state.armor)+'</b><small>Defensa '+state.defense+'</small></div></div></section>';
- return html;
-}
-function allocate(stat){
- if(!state.statPoints||!state.stats.hasOwnProperty(stat))return;
- state.stats[stat]++;state.statPoints--;addJournal('Mejoraste '+statNames[stat]+' a '+state.stats[stat]+'.');save();render();toast(statNames[stat]+' mejorado.');
-}
-function renderBag(){
- var html='<section class="panel"><div class="section-title"><div><div class="eyebrow">Tus pertenencias</div><h2>Inventario</h2></div><span class="tag">'+state.items.length+' objetos</span></div><div class="two-col"><div class="info-tile"><small>MONEDAS</small><b>🪙 '+state.gold+'</b></div><div class="info-tile"><small>POCIONES</small><b>♥ '+state.potions+'</b><button class="btn small secondary" data-use="potion" '+(state.potions<=0||state.hp>=state.maxHp?'disabled':'')+'>Usar una</button></div></div><div class="rule"></div>';
- if(!state.items.length)html+='<div class="empty">Tu bolsa está vacía. Los caminos esconden más de lo que parece.</div>';
- else{html+='<div class="item-list">';state.items.forEach(function(id){var it=items[id];if(!it)return;var action='';if(it.type==='weapon')action='<button class="btn small secondary" data-equip="'+id+'">Equipar</button>';else if(it.type==='armor')action='<button class="btn small secondary" data-equip="'+id+'">Equipar</button>';else if(it.type==='consumable')action='<button class="btn small secondary" data-use="'+id+'">Usar</button>';html+='<div class="item-card"><div class="item-main"><span class="item-icon">'+it.icon+'</span><span><span class="item-name">'+it.name+'</span><span class="item-desc">'+it.desc+'</span></span></div><div class="item-actions">'+action+'</div></div>'});html+='</div>'}
- html+='<p class="muted" style="font:10px system-ui;margin-top:15px">Los objetos importantes se conservan durante toda la aventura.</p></section>';return html;
-}
-function useItem(id){
- if(id==='potion'){if(state.potions<=0||state.hp>=state.maxHp)return;state.potions--;var h=Math.min(8,state.maxHp-state.hp);state.hp+=h;addJournal('Usaste una poción y recuperaste '+h+' PV.');}
- else{var it=items[id];if(!it||it.type!=='consumable'||!hasItem(id))return;var heal=Math.min(it.heal,state.maxHp-state.hp);if(heal<=0){toast('Tu vitalidad ya está al máximo.');return}state.hp+=heal;state.items.splice(state.items.indexOf(id),1);addJournal('Usaste '+it.name+' y recuperaste '+heal+' PV.')}
- save();render();toast('Vitalidad recuperada.');
-}
-function equipItem(id){
- var it=items[id];if(!it||!hasItem(id))return;
- if(it.type==='weapon'){state.weapon=it.name;state.weaponBonus=it.weaponBonus;state.weaponStat=it.weaponStat}
- else if(it.type==='armor'){state.armor=it.name;state.defense=it.defense}
- addJournal('Equipaste '+it.name+'.');save();render();toast(it.name+' equipado.');
-}
-function renderJournal(){
- var quests=[
-  {title:'La tercera campanada',desc:'Descubre qué anuncia la campana y por qué tu nombre aparece en la historia.',done:hasFlag('bell_truth')||hasFlag('name_aster')||hasFlag('peace')||state.scene==='ending'},
-  {title:'El rastro del cuervo',desc:'Sigue las señales del ave y averigua quién dejó el hilo rojo.',done:hasFlag('raven_seen')||hasFlag('raven_trail')||hasFlag('sello')},
-  {title:'El nombre olvidado',desc:'Descubre la identidad del guardián de la cripta.',done:hasFlag('name_aster')||hasFlag('aster_known')||hasFlag('peace')},
-  {title:'Romper el vínculo',desc:'Decide qué hacer con el Caballero del Umbral.',done:state.scene==='ending'}
- ];
- var html='<section class="panel"><div class="eyebrow">Notas de viaje</div><h2>Diario de aventura</h2><h3>Misiones</h3>';
- quests.forEach(function(q){html+='<div class="quest"><strong>'+(q.done?'✓ ':'◇ ')+q.title+'</strong><small>'+q.desc+'</small><span class="tag">'+(q.done?'Completada':'En curso')+'</span></div>'});
- html+='<div class="rule"></div><h3>Memorias</h3>';
- if(!state.journal.length)html+='<div class="empty">Todavía no hay anotaciones.</div>';
- else html+='<div class="timeline">'+state.journal.slice().reverse().map(function(entry){return '<div class="timeline-entry">'+esc(entry)+'</div>'}).join('')+'</div>';
- html+='</section>';return html;
-}
-function renderMap(){
- var html='<section class="panel"><div class="eyebrow">Cartografía del umbral</div><h2>El camino recorrido</h2><p class="muted">Los lugares que has descubierto quedan marcados en el mapa. Algunas rutas solo aparecen cuando encuentras las pistas adecuadas.</p><div class="map-path">';
- mapOrder.forEach(function(id,index){var unlocked=state.visited.indexOf(id)!==-1||id===state.scene;var current=id===state.scene;var seen=state.visited.indexOf(id)!==-1;html+='<div class="map-stop '+(seen?'visited ':'')+(current?'current':'')+'"><span class="map-dot">'+(seen?mapIcons[id]:'?')+'</span><span><strong>'+ (unlocked?scenes[id].label:'Lugar desconocido')+'</strong><small>'+(unlocked?scenes[id].chapter:'Aún no descubierto')+'</small></span><span class="tag">'+(current?'Aquí':seen?'Visitado':'Oculto')+'</span></div>'});
- html+='</div><div class="info-tile"><small>PROGRESO DE LA CRÓNICA</small><b>'+state.visited.length+' / '+mapOrder.length+' lugares</b><div class="bar xp"><i style="width:'+(state.visited.length/mapOrder.length*100)+'%"></i></div></div></section>';return html;
-}
-function exportSave(){
- try{var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hidden-stalkers-partida.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast('Partida exportada. Guarda el archivo en un lugar seguro.')}catch(e){toast('No se pudo exportar la partida en este navegador.')}
-}
-startScreen();
+function loop(t){if(!game||game.paused||game.over)return;var dt=Math.min(.032,(t-last)/1000||.016);last=t;physics(dt);if(game){game.particles.forEach(function(p){p.y+=p.vy;p.life-=dt*.7});game.particles=game.particles.filter(function(p){return p.life>0})}draw();raf=requestAnimationFrame(loop)}
+function beginLoop(){if(raf)cancelAnimationFrame(raf);last=0;raf=requestAnimationFrame(loop)}
+function refreshMenu(){$('continueBtn').disabled=!saved.runs;$('continueBtn').textContent=saved.runs?'↻ Continuar partida · Expedición '+saved.runs:'↻ No hay expedición anterior';$('saveNote').textContent='Récord: '+saved.best.toLocaleString('es-CL')+' puntos · Oro: '+saved.gold+' · Reliquias: '+Object.values(saved.upgrades).reduce(function(a,b){return a+b},0)}
+function renderUpgrades(){$('forgeGold').textContent=saved.gold;$('upgradeList').innerHTML='';upgrades.forEach(function(u){var lv=saved.upgrades[u.id]||0,cost=u.cost*(lv+1),b=document.createElement('button');b.className='upgrade';b.innerHTML='<span><strong>'+u.name+' · '+lv+'/'+u.max+'</strong><small>'+u.desc+'</small></span><em>'+(lv>=u.max?'MÁX':cost+' oro')+'</em>';b.disabled=lv>=u.max||saved.gold<cost;b.onclick=function(){if(saved.gold<cost||lv>=u.max)return;saved.gold-=cost;saved.upgrades[u.id]=lv+1;persist();renderUpgrades();beep(520,.2);toast('Reliquia mejorada.')};$('upgradeList').appendChild(b)})}
+function resetProgress(){if(!confirm('¿Borrar récord, oro y todas las reliquias de este dispositivo?'))return;saved={gold:0,best:0,runs:0,upgrades:{}};persist();refreshMenu();toast('Progreso borrado.')}
+function bindHold(btn,key){var el=$(btn);function down(e){e.preventDefault();pressed[key]=true;el.classList.add('down')}function up(e){e.preventDefault();pressed[key]=false;el.classList.remove('down')}el.addEventListener('pointerdown',down);['pointerup','pointercancel','pointerleave'].forEach(function(ev){el.addEventListener(ev,up)});window.addEventListener('blur',function(){pressed[key]=false;el.classList.remove('down')})}
+$('playBtn').onclick=newRun;$('continueBtn').onclick=function(){if(saved.runs)newRun()};$('upgradeMenuBtn').onclick=function(){show('upgrades')};$('optionsBtn').onclick=function(){show('options')};$('upgradeBack').onclick=function(){show('menu');refreshMenu()};$('optionsBack').onclick=function(){show('menu')};$('launchBtn').onclick=launch;$('pauseBtn').onclick=pause;$('backBtn').onclick=function(){if(game&&!game.over){modal('ABANDONAR','¿Dejar esta expedición?','El resultado de esta partida no se guardará.',[['Seguir jugando',closeModal],['Abandonar',function(){closeModal();if(raf)cancelAnimationFrame(raf);game.over=true;show('menu');refreshMenu()}]])}else show('menu')};
+$('soundToggle').checked=opts.sound;$('vibrationToggle').checked=opts.vibration;$('motionToggle').checked=opts.motion;
+$('soundToggle').onchange=function(){opts.sound=this.checked;persistOptions()};$('vibrationToggle').onchange=function(){opts.vibration=this.checked;persistOptions()};$('motionToggle').onchange=function(){opts.motion=this.checked;persistOptions()};
+$('resetSaveBtn').onclick=resetProgress;
+bindHold('leftFlipper','left');bindHold('rightFlipper','right');
+window.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a'){pressed.left=true;e.preventDefault()}if(e.key==='ArrowRight'||e.key.toLowerCase()==='d'){pressed.right=true;e.preventDefault()}if(e.code==='Space'){launch();e.preventDefault()}});
+window.addEventListener('keyup',function(e){if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')pressed.left=false;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')pressed.right=false});
+$('modal').addEventListener('click',function(e){if(e.target===$('modal')&&game&&game.paused){closeModal();game.paused=false;beginLoop()}});
+refreshMenu();draw();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 })();
 </script>
