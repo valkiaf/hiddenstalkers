@@ -1,14 +1,14 @@
 {
-  "name": "Hidden Stalkers: La tercera campanada",
+  "name": "Hidden Stalkers: Dungeon Pinball Roguelike",
   "short_name": "Hidden Stalkers",
-  "description": "Un RPG narrativo de fantasía oscura donde cada decisión deja huella.",
+  "description": "Un pinball roguelike RPG de fantasía oscura: cinco mesas, jefes, reliquias y expediciones únicas.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#10130f",
-  "theme_color": "#10130f",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
   "icons": [
     {
       "src": "./icon.svg",
