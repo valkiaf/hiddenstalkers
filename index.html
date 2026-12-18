@@ -575,7 +575,7 @@ function exportSave(){
  try{
   const game=JSON.parse(raw),backup={format:'the-unremembered-save',version:1,exportedAt:new Date().toISOString(),game};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');
-  link.href=url;link.download='the-unremembered-partida.json';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  link.href=url;link.download='the-unremembered-partida.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   showSaveMessage('COPIA EXPORTADA','Tu archivo de respaldo está listo. Guárdalo en un lugar seguro para poder restaurar esta expedición.');
  }catch(error){console.error('No se pudo exportar la partida:',error);showSaveMessage('ERROR AL EXPORTAR','No se pudo preparar la copia de seguridad. La partida guardada no se ha modificado.');}
 }
