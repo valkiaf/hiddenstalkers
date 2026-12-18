@@ -226,6 +226,12 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
       <div class="frame"><h2 class="section-title">OPCIONES</h2><p class="story">La aventura se adapta a tu ritmo.</p>
         <div class="inventory-row"><span>Velocidad de animación</span><select id="speedSelect" style="background:#0c141d;color:#e8e2d3;border:1px solid #526071;padding:7px"><option value="1">Normal</option><option value=".7">Lenta</option><option value="1.4">Rápida</option></select></div>
         <div class="inventory-row"><span>Reducir movimiento</span><input type="checkbox" id="motionToggle"></div>
+        <div class="divider"></div>
+        <h2 class="section-title">COPIA DE SEGURIDAD</h2>
+        <p class="story">Guarda tu expedición en un archivo para conservarla o trasladarla a otro dispositivo. Importar una copia reemplazará la partida guardada en este navegador.</p>
+        <button class="btn secondary" id="exportSaveBtn" type="button">EXPORTAR PARTIDA</button>
+        <button class="btn ghost" id="importSaveBtn" type="button" style="margin-top:8px">IMPORTAR PARTIDA</button>
+        <input id="importSaveFile" type="file" accept=".json,application/json" hidden>
         <button class="btn primary" id="optionsBack" style="margin-top:15px">VOLVER</button>
       </div>
     </section>
@@ -276,7 +282,7 @@ const EVENTS={
 };
 const state={screen:'menuScreen',stage:0,region:'EL UMBRAL',hp:24,maxHp:24,stamina:10,maxStamina:10,xp:0,level:1,skillPoints:0,coins:5,stats:{FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0},question:0,inventory:['Venda sencilla'],equipment:{weapon:'Cuchillo mellado',armor:'Ropa de viaje'},statusEffects:[],memories:[],time:6*60+13,enemy:null,mode:'intro',event:null,log:[],busy:false,visited:[],lastRoll:null};
 const MEMORY_FRAGMENTS={'Fragmento del Vigía':{id:'vigia-eco',type:'personal',title:'Una voz detrás de la niebla',text:'Una voz pronuncia algo que podría ser tu nombre.\n\nNo ves un rostro. Solo una mano extendida al otro lado de una niebla espesa. Los dedos tiemblan, como si llevaran mucho tiempo esperando.\n\nSientes que deberías reconocerla. El pecho se te cierra con una tristeza que no parece nueva.\n\nLa imagen se rompe antes de que puedas alcanzarla.'}};
-let options={speed:1,reduceMotion:false},currentTab='story';
+let options={speed:1,reduceMotion:false},currentTab='story',pendingImport=null;
 let activeQuestions=[];
 let pendingDiceAction=null;
 let diceEngine=null,diceEngineReady=false,diceEngineFailed=false,diceEnginePromise=null;
@@ -564,6 +570,52 @@ function drawScene(kind){
  if(kind==='good'||kind==='rare'){ctx.fillStyle='#fff0a8';ctx.globalAlpha=.65;for(let i=0;i<9;i++){const x=(i*37+19)%320,y=25+(i*23)%100;ctx.fillRect(x,y,3,3);ctx.fillRect(x-2,y+1,7,1);}ctx.globalAlpha=1;}
 }
 function saveGame(show=true){const data={...state,screen:'gameScreen',busy:false,pendingAction:pendingDiceAction,currentEvent:{kicker:$('currentEventKicker').textContent,title:$('currentEventTitle').textContent,body:$('currentEventText').textContent}};const ok=writeStorage('unremembered-save',JSON.stringify(data));$('continueBtn').disabled=!ok;if(show)$('actionHint').textContent=ok?'Partida guardada en este dispositivo.':'No se pudo guardar la partida en este dispositivo.';return ok;}
+function exportSave(){
+ const raw=readStorage('unremembered-save');if(!raw){showSaveMessage('SIN PARTIDA GUARDADA','Todavía no existe una expedición guardada que puedas exportar.');return;}
+ try{
+  const game=JSON.parse(raw),backup={format:'the-unremembered-save',version:1,exportedAt:new Date().toISOString(),game};
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='the-unremembered-partida.json';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+  showSaveMessage('COPIA EXPORTADA','Tu archivo de respaldo está listo. Guárdalo en un lugar seguro para poder restaurar esta expedición.');
+ }catch(error){console.error('No se pudo exportar la partida:',error);showSaveMessage('ERROR AL EXPORTAR','No se pudo preparar la copia de seguridad. La partida guardada no se ha modificado.');}
+}
+function showSaveMessage(title,message,actions='<button class="btn primary" id="saveMessageClose">ENTENDIDO</button>'){
+ $('modalTitle').textContent=title;$('modalBody').textContent=message;$('modalActions').innerHTML=actions;$('modalBack').classList.add('show');
+ const close=$('saveMessageClose');if(close)close.onclick=()=>$('modalBack').classList.remove('show');
+}
+function validateImportedSave(data){
+ if(!data||typeof data!=='object'||Array.isArray(data))return false;
+ if(!data.stats||!['FUE','DES','VIT','INT','SAB','CAR'].every(key=>Number.isFinite(data.stats[key])))return false;
+ if(!Array.isArray(data.inventory)||!data.equipment||typeof data.equipment.weapon!=='string'||typeof data.equipment.armor!=='string')return false;
+ if(!['stage','hp','maxHp','level','coins'].every(key=>Number.isFinite(data[key])))return false;
+ if(data.stage<0||data.hp<0||data.maxHp<1||data.hp>data.maxHp||data.level<1||data.coins<0)return false;
+ return true;
+}
+function importSaveFile(file){
+ if(!file)return;
+ if(file.size>1024*1024){showSaveMessage('ARCHIVO DEMASIADO GRANDE','La copia supera el tamaño permitido de 1 MB.');return;}
+ const reader=new FileReader();
+ reader.onerror=()=>showSaveMessage('NO SE PUDO LEER','El navegador no pudo leer el archivo seleccionado.');
+ reader.onload=()=>{
+  try{
+   const parsed=JSON.parse(String(reader.result)),data=parsed?.format==='the-unremembered-save'?parsed.game:parsed;
+   if(parsed?.format&&parsed.format!=='the-unremembered-save')throw new Error('Formato de copia desconocido.');
+   if(!validateImportedSave(data))throw new Error('La estructura de la partida no es válida.');
+   pendingImport=data;
+   showSaveMessage('RESTAURAR EXPEDICIÓN','Se ha encontrado una partida válida. Si continúas, reemplazará la partida guardada actualmente en este navegador. ¿Quieres restaurarla?','<button class="btn primary" id="confirmImportBtn">RESTAURAR PARTIDA</button><button class="btn ghost" id="cancelImportBtn">CANCELAR</button>');
+   $('confirmImportBtn').onclick=confirmImportSave;$('cancelImportBtn').onclick=()=>{pendingImport=null;$('modalBack').classList.remove('show');};
+  }catch(error){console.warn('Copia de seguridad rechazada:',error);pendingImport=null;showSaveMessage('COPIA NO VÁLIDA','El archivo no contiene una partida compatible. No se ha modificado tu guardado actual.');}
+ };
+ reader.readAsText(file);
+}
+function confirmImportSave(){
+ if(!pendingImport)return;
+ const previous=readStorage('unremembered-save'),serialized=JSON.stringify({...pendingImport,screen:'gameScreen',busy:false});
+ if(!writeStorage('unremembered-save',serialized)){pendingImport=null;showSaveMessage('NO SE PUDO RESTAURAR','El navegador no permitió guardar la copia. Tu partida anterior permanece intacta.');return;}
+ const loaded=loadGame();pendingImport=null;
+ if(!loaded){if(previous===null)removeStorage('unremembered-save');else writeStorage('unremembered-save',previous);showSaveMessage('ERROR AL RESTAURAR','La copia superó la primera validación, pero no pudo cargarse. Se restauró el guardado anterior.');return;}
+ $('modalBack').classList.remove('show');currentTab='story';setTab('story');showSaveMessage('EXPEDICIÓN RESTAURADA','La copia se ha cargado correctamente. Puedes continuar desde donde quedó guardada.');
+}
 function loadGame(){try{
  const raw=readStorage('unremembered-save');if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.stats)return false;
  Object.assign(state,d);pendingDiceAction=d.pendingAction||null;
@@ -590,6 +642,8 @@ $('optionsBtn').addEventListener('click',()=>showScreen('optionsScreen'));$('cre
 $('speedSelect').addEventListener('change',e=>{options.speed=Number(e.target.value);writeStorage('unremembered-options',JSON.stringify(options));});$('motionToggle').addEventListener('change',e=>{options.reduceMotion=e.target.checked;writeStorage('unremembered-options',JSON.stringify(options));});
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setTab(t.dataset.tab)));$('rollDiceButton').addEventListener('click',onDiceTap);$('expeditionTopBtn').addEventListener('click',()=>$('storyLog').scrollIntoView({behavior:'smooth',block:'start'}));
 $('saveBtn').addEventListener('click',()=>saveGame(true));$('menuReturnBtn').addEventListener('click',()=>{saveGame(false);showScreen('menuScreen');});
+$('exportSaveBtn').addEventListener('click',exportSave);$('importSaveBtn').addEventListener('click',()=>$('importSaveFile').click());
+$('importSaveFile').addEventListener('change',event=>{importSaveFile(event.target.files?.[0]);event.target.value='';});
 try{const saved=JSON.parse(readStorage('unremembered-options','{}'));options={...options,...saved};$('speedSelect').value=String(options.speed);$('motionToggle').checked=!!options.reduceMotion;}catch(e){}
 if('serviceWorker'in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 updateHud();renderTab();renderStoryLog();drawExpeditionDice();setDicePrompt('EL D20 TE ESPERA','Tu aventura comienza con una tirada.','TOCA EL DADO PARA COMENZAR');$('continueBtn').disabled=!readStorage('unremembered-save');
