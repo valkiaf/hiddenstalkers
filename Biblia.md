@@ -91,6 +91,10 @@ Esta sección describe el estado observado del código, no una promesa de que to
 - Las respuestas inicializan atributos del personaje.
 - La partida se desarrolla mediante etapas, regiones, encuentros y decisiones.
 - Existe guardado local y recuperación de partida mediante almacenamiento del navegador.
+- El menú de opciones permite exportar el guardado actual como un archivo JSON de respaldo e importar una copia compatible.
+- Las copias exportadas usan el formato `the-unremembered-save`, versión 1, con la partida dentro de `game`. La importación también admite el objeto de partida sin envoltorio para compatibilidad.
+- Antes de reemplazar el guardado, la importación comprueba la estructura y los campos esenciales. Si la escritura o la carga fallan, intenta conservar o restaurar el guardado anterior.
+- La copia de seguridad es manual y local: no existe sincronización en la nube ni transferencia automática entre dispositivos.
 
 ### Dado
 - El D20 es el núcleo visual y funcional de la expedición.
