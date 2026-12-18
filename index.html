@@ -74,12 +74,12 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
 .dice-stage{position:relative;display:flex;align-items:center;gap:12px;min-height:116px;margin:12px 0;padding:10px 14px;border:1px solid #65758b;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 18% 50%,#bd96552b,transparent 42%),linear-gradient(125deg,#26394d,#151e2d 70%);box-shadow:0 12px 26px #0006,inset 0 1px #ffffff14}
 .dice-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#ffffff08 48%,transparent 72%)}
 .dice-stage-visual{position:relative;width:104px;height:104px;flex:0 0 104px;display:grid;place-items:center;perspective:650px}
-#expeditionDiceCanvas{position:relative;z-index:1;width:100%;height:100%;filter:drop-shadow(0 12px 9px #0009);transform-style:preserve-3d}
+#diceBoxHost{position:relative;z-index:1;width:100%;height:100%;filter:drop-shadow(0 12px 9px #0009);transform-style:preserve-3d}
 .dice-stage-glow{position:absolute;width:70px;height:70px;border-radius:50%;background:#f6c97830;filter:blur(22px)}
 .dice-stage-copy{position:relative;z-index:1;flex:1;min-width:0}.dice-overline{display:block;color:#8edacb;font:7px var(--pixel);letter-spacing:.6px;margin-bottom:8px}
 .dice-stage-copy strong{display:block;color:#ffe1a1;font:8px/1.8 var(--pixel)}.dice-stage-copy p{margin:5px 0 0;color:#aebdc8;font-size:9px;line-height:1.6}
 .dice-stage-result{position:relative;z-index:1;min-width:30px;text-align:center;color:#fff0bd;font:17px var(--pixel);text-shadow:0 0 16px #ffc86c99}
-.dice-stage.rolling #expeditionDiceCanvas{animation:diceToss .72s cubic-bezier(.2,.8,.25,1) infinite alternate}
+.dice-stage.rolling #diceBoxHost{filter:drop-shadow(0 0 22px #f6c97899)}
 @keyframes diceToss{from{transform:translateY(3px) rotate(-8deg) scale(.96)}to{transform:translateY(-7px) rotate(9deg) scale(1.04)}}
 .tabs{gap:4px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#172438f2,#090f1afc);border-top:1px solid #71839a;box-shadow:0 -12px 34px #000b}
 .tab{position:relative;min-height:58px;border:1px solid transparent;border-radius:10px;background:transparent;color:#8194a6;font:7px var(--pixel);letter-spacing:-.5px;gap:6px;transition:background .18s,border-color .18s,transform .14s,color .18s}
@@ -94,7 +94,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
 .continue-expedition:not(:disabled){animation:continuePulse 2.8s ease-in-out infinite}
 @keyframes continuePulse{50%{box-shadow:0 4px #342719,0 0 25px #e4ad5b55}}
 @media(max-width:380px){.dice-stage{gap:7px;padding:8px}.dice-stage-visual{width:86px;height:86px;flex-basis:86px}.dice-stage-copy strong{font-size:7px}.dice-stage-result{font-size:14px}.tab{font-size:6px}}
-@media(prefers-reduced-motion:reduce){.dice-stage.rolling #expeditionDiceCanvas,.continue-expedition:not(:disabled){animation:none}}
+@media(prefers-reduced-motion:reduce){.dice-stage.rolling #diceBoxHost,.continue-expedition:not(:disabled){animation:none}}
 
 
 /* D20 como control principal: centrado e inmóvil en reposo */
@@ -106,14 +106,14 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
 .dice-roll-button:not(:disabled):active{transform:scale(.985);border-color:#f3d39b;box-shadow:0 7px 18px #0008,inset 0 2px 8px #0005}
 .dice-roll-button:disabled{cursor:default;opacity:.82}
 .dice-stage-visual{position:relative;z-index:1;width:min(66vw,230px);height:min(66vw,230px);flex:0 0 auto;display:grid;place-items:center;perspective:900px}
-#expeditionDiceCanvas{position:relative;z-index:1;width:100%;height:100%;filter:drop-shadow(0 18px 13px #000b);transform-style:preserve-3d}
+#diceBoxHost{position:relative;z-index:1;width:100%;height:100%;filter:drop-shadow(0 18px 13px #000b);transform-style:preserve-3d}
 .dice-stage-glow{position:absolute;width:125px;height:125px;border-radius:50%;background:#f6c97832;filter:blur(32px)}
 .dice-stage-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;text-align:center}
 .dice-stage-copy strong{color:#ffe2a2;font:9px/1.8 var(--pixel);letter-spacing:.5px}
 .dice-stage-prompt{color:#8ee0c5;font:7px var(--pixel);letter-spacing:.7px}
 .dice-stage-copy p{max-width:260px;margin:0;color:#b6c3ce;font-size:10px;line-height:1.6}
 .dice-stage-result{position:absolute;z-index:3;right:15px;top:15px;min-width:28px;color:#fff0bd;font:16px var(--pixel);text-shadow:0 0 15px #ffc86c99}
-.dice-stage.rolling #expeditionDiceCanvas{animation:diceToss .72s cubic-bezier(.2,.8,.25,1) infinite alternate}
+.dice-stage.rolling #diceBoxHost{filter:drop-shadow(0 0 22px #f6c97899)}
 .current-event{margin:0 0 12px;padding:15px;border-color:#64758a;background:linear-gradient(145deg,#202e40,#111b29);box-shadow:0 10px 25px #0006,inset 0 1px #ffffff0b}
 .current-event-kicker{display:block;margin-bottom:8px;color:#91d9c3;font:7px var(--pixel);letter-spacing:.5px}
 .current-event .section-title{margin:0 0 9px;color:#f4d59a;font-size:13px;line-height:1.7}
@@ -122,8 +122,14 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
 .expedition-actions:has(.choices:empty){display:none}
 .expedition-log{margin-top:12px}
 @media(max-width:380px){.dice-roll-button{min-height:265px;padding:14px 10px 17px}.dice-stage-visual{width:min(62vw,205px);height:min(62vw,205px)}.current-event-text{font-size:11px}}
-@media(prefers-reduced-motion:reduce){.dice-stage.rolling #expeditionDiceCanvas{animation:none}.dice-roll-button{transition:none}}
+@media(prefers-reduced-motion:reduce){.dice-stage.rolling #diceBoxHost{filter:drop-shadow(0 0 22px #f6c97899)}.dice-roll-button{transition:none}}
 
+
+#diceBoxHost{position:relative;z-index:2;width:100%;height:100%;overflow:hidden;border-radius:50%;pointer-events:none;filter:drop-shadow(0 16px 13px #000b)}
+#diceBoxHost canvas.dice-box-canvas{display:block!important;width:100%!important;height:100%!important;touch-action:none}
+#diceBoxHost.dice-engine-fallback{display:grid;place-items:center}
+#diceBoxHost.dice-engine-fallback:before{content:"D20";display:grid;place-items:center;width:78%;height:78%;clip-path:polygon(50% 0,93% 25%,82% 78%,50% 100%,18% 78%,7% 25%);background:linear-gradient(145deg,#f1d39a,#8a6032 60%,#352719);color:#fff0c7;font:18px var(--pixel);text-shadow:0 2px 5px #3b2814;filter:drop-shadow(0 0 18px #ffcb6b88)}
+.dice-stage.rolling #diceBoxHost{filter:drop-shadow(0 0 22px #f6c97899)}
 </style>
 </head>
 <body>
@@ -186,7 +192,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
         <section class="dice-stage" aria-label="Dado de veinte caras">
           <button class="dice-roll-button" id="rollDiceButton" type="button" aria-label="Tocar para lanzar el dado de veinte caras">
             <span class="dice-overline">EL AZAR ESTÁ EN TUS MANOS</span>
-            <span class="dice-stage-visual"><canvas id="expeditionDiceCanvas" width="440" height="440" aria-label="Dado D20 tridimensional"></canvas><span class="dice-stage-glow"></span></span>
+            <span class="dice-stage-visual"><span id="diceBoxHost" role="img" aria-label="Dado D20 tridimensional"></span><span class="dice-stage-glow"></span></span>
             <span class="dice-stage-copy"><strong id="expeditionDiceHeading">EL D20 TE ESPERA</strong><span class="dice-stage-prompt" id="expeditionDicePrompt">TOCA EL DADO PARA COMENZAR</span><p id="expeditionDiceSub">Tu aventura comienza con una tirada.</p></span>
             <span class="dice-stage-result" id="expeditionDiceResult">20</span>
           </button>
@@ -272,8 +278,43 @@ const state={screen:'menuScreen',stage:0,region:'EL UMBRAL',hp:24,maxHp:24,stami
 let options={speed:1,reduceMotion:false},currentTab='story';
 let activeQuestions=[];
 let pendingDiceAction=null;
+let diceEngine=null,diceEngineReady=false,diceEngineFailed=false,diceEnginePromise=null;
+const DICE_THEME_COLOR='#bd8e4e';
+async function initDiceEngine(){
+ if(diceEngineReady)return true;
+ if(diceEngineFailed)return false;
+ if(diceEnginePromise)return diceEnginePromise;
+ diceEnginePromise=(async()=>{
+  const {default:DiceBox}=await import('https://cdn.jsdelivr.net/npm/@3d-dice/dice-box@1.1.4/dist/dice-box.es.js');
+  diceEngine=new DiceBox({
+   container:'#diceBoxHost',
+   id:'unremembered-dice-canvas',
+   origin:'',
+   assetPath:'https://cdn.jsdelivr.net/npm/@3d-dice/dice-box@1.1.4/dist/assets/',
+   theme:'default',
+   themeColor:DICE_THEME_COLOR,
+   scale:4.5,
+   lightIntensity:1.15,
+   enableShadows:true,
+   offscreen:true,
+   delay:12
+  });
+  await diceEngine.init();
+  diceEngineReady=true;
+  $('diceBoxHost').classList.remove('dice-engine-fallback');
+  return true;
+ })().catch(error=>{
+  console.error('No se pudo inicializar Dice Box:',error);
+  diceEngineFailed=true;
+  const host=$('diceBoxHost');
+  if(host){host.classList.add('dice-engine-fallback');host.setAttribute('aria-label','Dado D20 alternativo. El motor 3D no está disponible.');}
+  $('expeditionDiceSub').textContent='El motor 3D no está disponible. Se usará una tirada alternativa.';
+  return false;
+ });
+ return diceEnginePromise;
+}
 const wait=ms=>new Promise(r=>setTimeout(r,options.reduceMotion?30:ms/options.speed));
-function showScreen(id){const target=$(id);if(!target)return;document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));target.classList.add('active');document.querySelector('.app').classList.toggle('playing',id==='gameScreen');state.screen=id;if(id==='gameScreen'){drawExpeditionDice();setTab(currentTab||'story');}window.scrollTo({top:0,behavior:'smooth'});}
+function showScreen(id){const target=$(id);if(!target)return;document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));target.classList.add('active');document.querySelector('.app').classList.toggle('playing',id==='gameScreen');state.screen=id;if(id==='gameScreen'){drawExpeditionDice();setTab(currentTab||'story');initDiceEngine();}window.scrollTo({top:0,behavior:'smooth'});}
 function diceSvg(){return $('rollDice');}
 function log(msg,type){const text=String(msg),lower=text.toLowerCase();if(!type){const positive=['éxito','recuper','ganaste','obtuviste','encontraste','derrotaste','escapaste','bloqueaste','golpeaste','parada perfecta','descansaste','subiste','botín','recompensa','parada perfecta','vida +','experiencia +'];const negative=['fallo','fallaste','pierdes','perdiste','daño','herida','hemorragia','agotamiento','agotado','golpe enemigo','te alcanza','infligió','fracaso','herido','veneno','mueres'];type=positive.some(x=>lower.includes(x))?'positive':negative.some(x=>lower.includes(x))?'negative':'neutral';}state.log=Array.isArray(state.log)?state.log:[];state.log.push({text,type});state.log=state.log.slice(-60);renderStoryLog();}function renderStoryLog(){const entries=(state.log||[]).map(x=>typeof x==='string'?{text:x,type:'neutral'}:x);$('storyLog').innerHTML=entries.map(x=>'<p class="log-entry '+(x.type==='positive'?'positive':x.type==='negative'?'negative':'neutral')+'">› '+escapeHtml(x.text)+'</p>').join('');$('storyLog').scrollTop=$('storyLog').scrollHeight;}function narrate(text,type){String(text||'').split(String.fromCharCode(10)).map(x=>x.trim()).filter(Boolean).forEach(x=>type?log(x,type):log(x));}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -304,81 +345,31 @@ function answerQuestion(i){
  renderChoices([]);state.awaitingAdvance=true;setDicePrompt('UNA VIDA SIN RECUERDOS','Tus respuestas han dejado una huella en quien eres.','TOCA EL DADO PARA COMENZAR');
  log('Despertaste sin nombre ni recuerdos.');saveGame(false);
 }
-function diceGeometry(){
- const t=(1+Math.sqrt(5))/2,raw=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]];
- const vertices=raw.map(v=>{const n=Math.hypot(...v);return v.map(x=>x/n);}),faces=[];
- for(let a=0;a<12;a++)for(let b=a+1;b<12;b++)for(let c=b+1;c<12;c++){
-  const A=vertices[a],B=vertices[b],C=vertices[c],u=B.map((v,i)=>v-A[i]),v=C.map((x,i)=>x-A[i]),normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],side=vertices.map((p,i)=>i===a||i===b||i===c?0:normal.reduce((sum,n,j)=>sum+n*(p[j]-A[j]),0)),positive=side.some(x=>x>1e-5),negative=side.some(x=>x< -1e-5);
-  if(!(positive&&negative))faces.push([a,b,c]);
- }
- return{vertices,faces};
-}
-const DICE_GEOMETRY=diceGeometry();
-function drawExpeditionDice(rx=0.38,ry=0.62){
- const canvas=$('expeditionDiceCanvas');if(!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;
- const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,scale=Math.min(w,h)*.405;
- const light=[-.48,.68,.95],ln=Math.hypot(...light),L=light.map(v=>v/ln);
- const points=DICE_GEOMETRY.vertices.map(([x,y,z])=>{
-  const cy0=Math.cos(ry),sy=Math.sin(ry),cxr=Math.cos(rx),sx=Math.sin(rx);
-  const x1=x*cy0+z*sy,z1=-x*sy+z*cy0,y2=y*cxr-z1*sx,z2=y*sx+z1*cxr;
-  const p=4.5/(4.5-z2*.72);return{x:cx+x1*scale*p,y:cy-y2*scale*p,z:z2};
- });
- ctx.clearRect(0,0,w,h);
- ctx.save();
- ctx.shadowColor='rgba(0,0,0,.68)';ctx.shadowBlur=24;ctx.shadowOffsetY=15;
- const faces=DICE_GEOMETRY.faces.map((f,i)=>{
-  const A=points[f[0]],B=points[f[1]],C=points[f[2]];
-  const u=[B.x-A.x,B.y-A.y,B.z-A.z],v=[C.x-A.x,C.y-A.y,C.z-A.z];
-  let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
-  const mag=Math.hypot(...n)||1;n=n.map(x=>x/mag);
-  const center=[0,1,2].map(k=>(DICE_GEOMETRY.vertices[f[0]][k]+DICE_GEOMETRY.vertices[f[1]][k]+DICE_GEOMETRY.vertices[f[2]][k])/3);
-  if(n[0]*center[0]+n[1]*center[1]+n[2]*center[2]<0)n=n.map(x=>-x);
-  const nz=n[0]*0+ n[1]*Math.sin(rx)+n[2]*Math.cos(rx);
-  const lightAmount=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
-  return{f,i,n,nz,lightAmount,z:f.reduce((sum,k)=>sum+points[k].z,0)/3};
- }).sort((x,y)=>x.z-y.z);
- for(const face of faces){
-  const p=face.f.map(i=>points[i]),depth=Math.max(0,Math.min(1,(face.nz+1)/2));
-  if(face.nz<-.08)continue;
-  const shade=Math.round(17+face.lightAmount*24+depth*8);
-  ctx.beginPath();ctx.moveTo(p[0].x,p[0].y);ctx.lineTo(p[1].x,p[1].y);ctx.lineTo(p[2].x,p[2].y);ctx.closePath();
-  const grad=ctx.createLinearGradient(p[0].x,p[0].y,p[2].x,p[2].y);
-  grad.addColorStop(0,'hsl(39 55% '+Math.min(66,shade+16)+'%)');
-  grad.addColorStop(.48,'hsl(37 48% '+shade+'%)');
-  grad.addColorStop(1,'hsl(31 52% '+Math.max(9,shade-12)+'%)');
-  ctx.fillStyle=grad;ctx.fill();
-  ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-  ctx.strokeStyle='rgba(16,12,9,.92)';ctx.lineWidth=7;ctx.lineJoin='round';ctx.stroke();
-  ctx.strokeStyle='rgba(255,224,167,.8)';ctx.lineWidth=2.4;ctx.stroke();
-  const center={x:(p[0].x+p[1].x+p[2].x)/3,y:(p[0].y+p[1].y+p[2].y)/3};
-  const inset=p.map(q=>({x:center.x+(q.x-center.x)*.88,y:center.y+(q.y-center.y)*.88}));
-  ctx.beginPath();ctx.moveTo(inset[0].x,inset[0].y);ctx.lineTo(inset[1].x,inset[1].y);ctx.lineTo(inset[2].x,inset[2].y);ctx.closePath();
-  const bevel=ctx.createLinearGradient(inset[0].x,inset[0].y,inset[2].x,inset[2].y);
-  bevel.addColorStop(0,'rgba(255,238,199,.32)');bevel.addColorStop(.55,'rgba(255,221,165,.05)');bevel.addColorStop(1,'rgba(22,12,5,.28)');
-  ctx.strokeStyle=bevel;ctx.lineWidth=2;ctx.stroke();
-  ctx.save();ctx.translate(center.x,center.y);
-  const fontSize=Math.max(17,Math.min(25,scale*.145));
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 '+fontSize+'px Georgia,serif';
-  ctx.shadowColor='rgba(0,0,0,.95)';ctx.shadowBlur=5;ctx.shadowOffsetY=2;
-  ctx.fillStyle='#21150d';ctx.fillText(String(face.i+1),1,2);
-  ctx.shadowColor='rgba(255,245,218,.65)';ctx.shadowBlur=0;ctx.shadowOffsetY=-1;
-  ctx.fillStyle='#fff0c7';ctx.fillText(String(face.i+1),0,0);
-  ctx.restore();
- }
- ctx.restore();
- // Reflejo especular suave sobre el volumen, como resina pulida.
- const sheen=ctx.createRadialGradient(cx-scale*.35,cy-scale*.38,2,cx-scale*.2,cy-scale*.2,scale*.8);
- sheen.addColorStop(0,'rgba(255,246,220,.18)');sheen.addColorStop(.42,'rgba(255,230,186,.045)');sheen.addColorStop(1,'rgba(255,230,186,0)');
- ctx.globalCompositeOperation='screen';ctx.fillStyle=sheen;ctx.beginPath();ctx.arc(cx,cy,scale*1.08,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over';
-}
+function drawExpeditionDice(){return;}
 async function animateRoll(value,heading,sub){
  state.busy=true;$('rollDiceButton').disabled=true;$('expeditionDicePrompt').textContent='EL DADO ESTÁ GIRANDO';$('diceHeading').textContent=heading;$('diceSub').textContent=sub;$('rollResult').textContent='…';$('diceFace').textContent='?';
  $('expeditionDiceHeading').textContent=heading;$('expeditionDiceSub').textContent=sub;$('expeditionDiceResult').textContent='…';$('storyView').querySelector('.dice-stage')?.classList.add('rolling');
- diceSvg().classList.remove('rolling');void diceSvg().offsetWidth;diceSvg().classList.add('rolling');
- const duration=1900,frames=18;for(let i=0;i<frames;i++){ $('diceFace').textContent=String(1+Math.floor(Math.random()*20));drawExpeditionDice(.25+i*.29,.35+i*.43);await wait(duration/frames);}
- $('diceFace').textContent=value;$('rollResult').textContent=value;$('expeditionDiceResult').textContent=value;drawExpeditionDice(.38,.62);
- $('expeditionDiceHeading').textContent=heading;$('expeditionDiceSub').textContent='Resultado de la tirada';$('storyView').querySelector('.dice-stage')?.classList.remove('rolling');
- diceSvg().classList.remove('rolling');await wait(350);state.busy=false;state.lastRoll=value;setDicePrompt(heading,'Resultado: '+value+'. '+sub,'TIRADA COMPLETADA');return value;
+ let result=Number.isInteger(value)&&value>=1&&value<=20?value:null;
+ try{
+  const ready=await initDiceEngine();
+  if(ready){
+   const groups=await diceEngine.roll('1d20',{themeColor:DICE_THEME_COLOR});
+   const actual=Number(groups?.[0]?.rolls?.[0]?.value??groups?.[0]?.value);
+   if(!Number.isInteger(actual)||actual<1||actual>20)throw new Error('Dice Box no devolvió un resultado D20 válido.');
+   result=actual;
+  }else{
+   if(result===null)result=1+Math.floor(Math.random()*20);
+   await wait(650);
+  }
+ }catch(error){
+  console.error('No se pudo completar la tirada 3D:',error);
+  if(result===null)result=1+Math.floor(Math.random()*20);
+ }
+ $('diceFace').textContent=result;$('rollResult').textContent=result;$('expeditionDiceResult').textContent=result;
+ $('expeditionDiceHeading').textContent=heading;$('expeditionDiceSub').textContent=diceEngineReady?'Resultado de la tirada física':'Resultado de la tirada alternativa';
+ $('storyView').querySelector('.dice-stage')?.classList.remove('rolling');
+ await wait(250);state.busy=false;state.lastRoll=result;
+ setDicePrompt(heading,'Resultado: '+result+'. '+sub,'TIRADA COMPLETADA');return result;
 }
 function setDicePrompt(heading,sub,prompt='TOCA EL DADO PARA LANZAR'){
  $('expeditionDiceHeading').textContent=heading;$('expeditionDiceSub').textContent=sub;$('expeditionDicePrompt').textContent=prompt;
@@ -411,8 +402,8 @@ async function onDiceTap(){
  await startNextStage();
 }
 async function actionRoll(o){
- const raw=1+Math.floor(Math.random()*20),mod=modifier(o.key),total=raw+mod,need=o.dc-mod;
- await animateRoll(raw,'TIRADA DE '+o.key,'Necesitas '+Math.max(1,need)+' o más · Modificador +'+mod);
+ const mod=modifier(o.key),need=o.dc-mod;
+ const raw=await animateRoll(null,'TIRADA DE '+o.key,'Necesitas '+Math.max(1,need)+' o más · Modificador +'+mod),total=raw+mod;
  const success=raw===20||raw!==1&&total>=o.dc,partial=!success&&raw!==1&&total>=o.dc-3;
  let result='';
  if(raw===20){result='ÉXITO CRÍTICO';}
@@ -433,16 +424,15 @@ async function startNextStage(){
  if(state.busy||state.enemy||pendingDiceAction||$('choices').children.length&&!state.awaitingAdvance)return;
  $('choices').innerHTML='';state.awaitingAdvance=false;state.stage++;if(!tickStatuses())return;
  state.stamina=Math.min(state.maxStamina,state.stamina+(state.statusEffects.some(x=>x.id==='fatigue')?1:2));state.time+=18+Math.floor(Math.random()*25);
- const roll=1+Math.floor(Math.random()*20);
- if(state.stage%5===0){await animateRoll(roll,'TIRADA DE GUARDIÁN','El D20 anuncia un encuentro decisivo.');showSpecial('boss');saveGame();return;}
- if(state.stage%4===0){await animateRoll(roll,'TIRADA DE REFUGIO','El D20 decide qué lugar aparece.');showSpecial('city');saveGame();return;}
- if(state.stage%3===0){await animateRoll(roll,'TIRADA DE COMERCIO','El D20 marca el encuentro con el mercader.');showSpecial('merchant');saveGame();return;}
- await resolveEventRoll(roll);
+ if(state.stage%5===0){await animateRoll(null,'TIRADA DE GUARDIÁN','El D20 anuncia un encuentro decisivo.');showSpecial('boss');saveGame();return;}
+ if(state.stage%4===0){await animateRoll(null,'TIRADA DE REFUGIO','El D20 decide qué lugar aparece.');showSpecial('city');saveGame();return;}
+ if(state.stage%3===0){await animateRoll(null,'TIRADA DE COMERCIO','El D20 marca el encuentro con el mercader.');showSpecial('merchant');saveGame();return;}
+ await resolveEventRoll();
 }
-async function resolveEventRoll(roll){
+async function resolveEventRoll(){
+ const roll=await animateRoll(null,'TIRADA DE ACONTECIMIENTO','El D20 decide qué aparece en tu camino.');
  const band=roll===1?'bad':roll<=5?'bad':roll<=9?'complication':roll<=14?'neutral':roll<=19?'good':'rare';
  const list=EVENTS[band],event=list[Math.floor(Math.random()*list.length)];state.event=event;state.mode='event';state.region=({bad:'SENDERO QUEBRADO',complication:'BOSQUE DE NIEBLA',neutral:'CLARO ANTIGUO',good:'TIERRAS VERDES',rare:'UMBRAL VELADO'})[band];state.visited.push({stage:state.stage,region:state.region,title:event.title,kind:band});state.visited=state.visited.slice(-12);drawScene(band);
- await animateRoll(roll,'TIRADA DE ACONTECIMIENTO','El D20 decide qué aparece en tu camino.');
  $('eventKicker').textContent=event.tag+' · ETAPA '+state.stage;$('eventTitle').textContent=event.title;$('storyText').textContent=event.text;setCurrentEvent(event.tag+' · ETAPA '+state.stage,event.title,event.text);
  $('actionHint').textContent='La tirada '+roll+' ha determinado este encuentro.';narrate('ETAPA '+state.stage+' · '+event.title,band==='good'||band==='rare'?'positive':band==='bad'?'negative':'neutral');narrate(event.text,band==='good'||band==='rare'?'positive':band==='bad'?'negative':'neutral');
  renderChoices(event.choices.map(([label,key,dc])=>({label,desc:'Enfrentar la situación con '+key.toLowerCase()+'.',key,dc})));
@@ -487,8 +477,7 @@ async function battleAction(type){
  const enemyName=state.enemy.name;
  const cost=type==='defend'?1:2;const rested=state.stamina>=cost;state.stamina=Math.max(0,state.stamina-cost);if(!rested){state.hp=Math.max(1,state.hp-1);$('actionHint').textContent='Estás sin aguante. Actúas exhausto y pierdes 1 punto de vida.';log('El agotamiento te pasa factura.');}
  if(type==='defend'){
-  const raw=1+Math.floor(Math.random()*20),mod=modifier('DES')+(rested?0:-2),total=raw+mod;
-  await animateRoll(raw,'DEFENSA','D20 + Destreza contra CD 12.');
+  const mod=modifier('DES')+(rested?0:-2),raw=await animateRoll(null,'DEFENSA','D20 + Destreza contra CD 12.'),total=raw+mod;
   const result=raw===20?'PARADA PERFECTA':raw===1?'GUARDIA ROTA':total>=12?'GOLPE BLOQUEADO':total>=9?'IMPACTO REDUCIDO':'DEFENSA FALLIDA';
   $('diceHeading').textContent=result;$('diceSub').textContent='D20 '+raw+' + '+mod+' = '+total+' · CD 12';
   if(raw===20){$('storyText').textContent='Lees el movimiento antes de que ocurra. Desvías el golpe y encuentras una abertura en la guardia del enemigo.';state.enemy.hp-=3;log('Parada perfecta: 3 de daño al guardián.');}
@@ -497,8 +486,7 @@ async function battleAction(type){
   else if(total>=9){$('storyText').textContent='Consigues cubrirte, aunque el golpe atraviesa parcialmente tu defensa.';enemyTurn(.5);}
   else{$('storyText').textContent='El guardián rompe tu postura y te alcanza de lleno.';enemyTurn(1);}
  }else if(type==='flee'){
-  const raw=1+Math.floor(Math.random()*20),mod=modifier('DES')+(rested?0:-2),total=raw+mod;
-  await animateRoll(raw,'HUIDA','D20 + Destreza contra CD 12.');
+  const mod=modifier('DES')+(rested?0:-2),raw=await animateRoll(null,'HUIDA','D20 + Destreza contra CD 12.'),total=raw+mod;
   $('diceSub').textContent='D20 '+raw+' + '+mod+' = '+total+' · CD 12';
   if(raw===20||raw!==1&&total>=12){
    state.enemy=null;$('storyText').textContent='Encuentras una abertura entre las rocas y desapareces entre la niebla. La voz del guardián te sigue, cada vez más lejos.';log('Escapaste de '+enemyName+'.','positive');narrate($('storyText').textContent,'positive');renderChoices([{label:'Continuar el viaje',desc:'Dejar atrás el encuentro.',action:'advance'}]);
@@ -507,8 +495,7 @@ async function battleAction(type){
    $('storyText').textContent='Intentas escapar, pero el guardián anticipa tu movimiento y te corta el paso.';enemyTurn(raw===1?1.25:1);
   }
  }else{
-  const raw=1+Math.floor(Math.random()*20),mod=modifier('FUE')+1+(rested?0:-2),dc=12,total=raw+mod;
-  await animateRoll(raw,'ATAQUE','D20 + Fuerza + arma contra defensa 12.');
+  const mod=modifier('FUE')+1+(rested?0:-2),dc=12,raw=await animateRoll(null,'ATAQUE','D20 + Fuerza + arma contra defensa 12.'),total=raw+mod;
   $('diceSub').textContent='D20 '+raw+' + '+mod+' = '+total+' · DEF 12';
   if(raw===20||raw!==1&&total>=dc){
    const dmg=raw===20?12+weaponBonus():Math.max(3,5+mod);
