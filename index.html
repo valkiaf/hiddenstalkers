@@ -99,7 +99,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
 
 /* D20 como control principal: centrado e inmóvil en reposo */
 .dice-stage{display:block;margin:10px auto 14px;padding:0;min-height:0;border:0;border-radius:18px;overflow:visible;background:transparent;box-shadow:none}
-.dice-roll-button{position:relative;display:flex;width:100%;min-height:300px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:18px 12px 20px;border:1px solid #806a49;border-radius:18px;color:inherit;background:radial-gradient(ellipse at 50% 38%,#c59a5125,transparent 48%),linear-gradient(160deg,#25374a,#111b29 72%);box-shadow:0 15px 35px #0008,inset 0 1px #fff2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .2s,box-shadow .2s,transform .15s}
+.dice-roll-button{position:relative;display:flex;width:100%;min-height:300px;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:18px 12px 20px;border:1px solid #806a49;border-radius:18px;color:inherit;background:radial-gradient(ellipse at 50% 38%,#c59a5125,transparent 48%),linear-gradient(160deg,#25374a,#111b29 72%);box-shadow:0 15px 35px #0008,inset 0 1px #fff2;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .2s,box-shadow .2s,transform .15s;font-family:inherit;text-align:center}
 .dice-roll-button:before{content:"";position:absolute;inset:7px;border:1px solid #d8b77a22;border-radius:13px;pointer-events:none}
 .dice-roll-button:after{content:"";position:absolute;left:50%;top:42%;width:145px;height:145px;transform:translate(-50%,-50%);border-radius:50%;background:#e0ad5720;filter:blur(40px);pointer-events:none}
 .dice-roll-button:not(:disabled){border-color:#b49360;box-shadow:0 15px 35px #0008,inset 0 1px #fff2,0 0 22px #d4a65c20}
@@ -328,7 +328,7 @@ function drawExpeditionDice(rx=0.38,ry=0.62){
  ctx.restore();
 }
 async function animateRoll(value,heading,sub){
- state.busy=true;$('diceHeading').textContent=heading;$('diceSub').textContent=sub;$('rollResult').textContent='…';$('diceFace').textContent='?';
+ state.busy=true;$('rollDiceButton').disabled=true;$('expeditionDicePrompt').textContent='EL DADO ESTÁ GIRANDO';$('diceHeading').textContent=heading;$('diceSub').textContent=sub;$('rollResult').textContent='…';$('diceFace').textContent='?';
  $('expeditionDiceHeading').textContent=heading;$('expeditionDiceSub').textContent=sub;$('expeditionDiceResult').textContent='…';$('storyView').querySelector('.dice-stage')?.classList.add('rolling');
  diceSvg().classList.remove('rolling');void diceSvg().offsetWidth;diceSvg().classList.add('rolling');
  const duration=1900,frames=18;for(let i=0;i<frames;i++){ $('diceFace').textContent=String(1+Math.floor(Math.random()*20));drawExpeditionDice(.25+i*.29,.35+i*.43);await wait(duration/frames);}
@@ -338,7 +338,7 @@ async function animateRoll(value,heading,sub){
 }
 function setDicePrompt(heading,sub,prompt='TOCA EL DADO PARA LANZAR'){
  $('expeditionDiceHeading').textContent=heading;$('expeditionDiceSub').textContent=sub;$('expeditionDicePrompt').textContent=prompt;
- const blocked=state.busy||!!state.enemy&&!pendingDiceAction||$('choices').children.length>0&&!pendingDiceAction;
+ const blocked=state.busy||!!state.enemy&&!pendingDiceAction||$('choices').children.length>0&&!pendingDiceAction&&!state.awaitingAdvance;
  $('rollDiceButton').disabled=blocked;
  $('rollDiceButton').setAttribute('aria-label',blocked?'Elige una decisión para continuar':'Tocar para lanzar el dado de veinte caras');
 }
@@ -347,8 +347,8 @@ function renderChoices(items){
  const decisions=items.filter(o=>o.action!=='advance');state.awaitingAdvance=items.some(o=>o.action==='advance');pendingDiceAction=null;
  $('choices').innerHTML=decisions.map((o,i)=>{const p=o.key?Math.round(probability(o.dc,o.key)*100):null;return '<button class="choice" data-choice="'+i+'"><span><strong>'+o.label+'</strong><small>'+o.desc+(o.key?' · D20 + '+o.key+' contra CD '+o.dc:'')+'</small></span><span class="chance">'+(p===null?'—':p+'%')+'</span></button>';}).join('');
  $('choices').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(decisions[Number(b.dataset.choice)])));
- if(decisions.length)setDicePrompt('TU DECISIÓN','Elige una acción. Después toca el dado para resolverla.','ELIGE TU CAMINO');
- else setDicePrompt(state.awaitingAdvance?'EL CAMINO TE ESPERA':'EL D20 TE ESPERA',state.awaitingAdvance?'El siguiente encuentro aguarda.':'Cada tirada cambia la historia.','TOCA EL DADO PARA CONTINUAR');
+ if(decisions.length&&!state.awaitingAdvance)setDicePrompt('TU DECISIÓN','Elige una acción. Después toca el dado para resolverla.','ELIGE TU CAMINO');
+ else setDicePrompt(state.awaitingAdvance?'EL CAMINO TE ESPERA':'EL D20 TE ESPERA',state.awaitingAdvance?'Puedes explorar o tocar el dado para seguir.':'Cada tirada cambia la historia.','TOCA EL DADO PARA CONTINUAR');
 }
 async function choose(o){
  if(state.busy)return;
@@ -363,7 +363,7 @@ async function choose(o){
 async function onDiceTap(){
  if(state.busy)return;
  if(pendingDiceAction){const action=pendingDiceAction;pendingDiceAction=null;if(action.action==='attack'||action.action==='defend'||action.action==='flee'){await battleAction(action.action);return;}await actionRoll(action);return;}
- if(state.enemy||$('choices').children.length)return;
+ if(state.enemy||$('choices').children.length&&!state.awaitingAdvance)return;
  await startNextStage();
 }
 async function actionRoll(o){
@@ -386,8 +386,8 @@ async function actionRoll(o){
  setCurrentEvent($('eventKicker').textContent,$('eventTitle').textContent,$('storyText').textContent);log(result+': '+o.label+'.',success?'positive':partial?'neutral':'negative');log(success?'La acción deja una oportunidad a tu favor.':partial?'Lo consigues, aunque el esfuerzo deja una marca.':'La acción falla y sufres las consecuencias.',success?'positive':partial?'neutral':'negative');updateHud();renderChoices([{label:'Continuar el viaje',desc:'El mundo no se detiene.',action:'advance'}]);saveGame();
 }
 async function startNextStage(){
- if(state.busy||state.enemy||pendingDiceAction||$('choices').children.length)return;
- state.awaitingAdvance=false;state.stage++;if(!tickStatuses())return;
+ if(state.busy||state.enemy||pendingDiceAction||$('choices').children.length&&!state.awaitingAdvance)return;
+ $('choices').innerHTML='';state.awaitingAdvance=false;state.stage++;if(!tickStatuses())return;
  state.stamina=Math.min(state.maxStamina,state.stamina+(state.statusEffects.some(x=>x.id==='fatigue')?1:2));state.time+=18+Math.floor(Math.random()*25);
  const roll=1+Math.floor(Math.random()*20);
  if(state.stage%5===0){await animateRoll(roll,'TIRADA DE GUARDIÁN','El D20 anuncia un encuentro decisivo.');showSpecial('boss');saveGame();return;}
