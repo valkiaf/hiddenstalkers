@@ -130,6 +130,38 @@ Los valores, fórmulas, costes y probabilidades deben verificarse directamente e
 
 No asumir que esta lista es exhaustiva. Antes de añadir o alterar contenido, inspeccionar los datos y funciones existentes en `index.html`.
 
+### Fragmentos de memoria
+
+**Decisiones confirmadas**
+- Los fragmentos pueden revelar recuerdos personales del protagonista o ecos del mundo.
+- Escuchar un fragmento lo consume de forma irreversible.
+- Los recuerdos escuchados quedan registrados en la Crónica del Camino y pueden releerse sin consumir otro objeto.
+- Conservar un fragmento sin escucharlo equivale a mantenerlo en la mochila.
+- Intercambiar un fragmento conserva la recompensa económica que ya tenía el Fragmento del Vigía: 8 monedas y 5 XP.
+- Los recuerdos pertenecen a la expedición actual; una partida nueva comienza sin ellos. No existe metaprogresión de recuerdos entre expediciones.
+
+**Primera implementación en `index.html`**
+- El catálogo `MEMORY_FRAGMENTS` asocia el nombre del objeto con el tipo y contenido del eco.
+- La mochila presenta las acciones ESCUCHAR e INTERCAMBIAR para el Fragmento del Vigía.
+- ESCUCHAR consume el objeto, registra el recuerdo y lo revela en el modal existente.
+- INTERCAMBIAR consume el objeto y entrega 8 monedas y 5 XP.
+- La pestaña existente de mapa/Crónica muestra la sección «RECUERDOS RECUPERADOS».
+- Los recuerdos forman parte de `state` y del guardado local existente.
+- Las partidas guardadas anteriores que no tengan el campo `memories` se inicializan con una lista vacía al cargarse. No se cambia la clave de guardado `unremembered-save`.
+
+**Primer eco confirmado**
+- Objeto: `Fragmento del Vigía`.
+- Tipo: personal.
+- Título: «Una voz detrás de la niebla».
+- Texto: «Una voz pronuncia algo que podría ser tu nombre. No ves un rostro. Solo una mano extendida al otro lado de una niebla espesa. Los dedos tiemblan, como si llevaran mucho tiempo esperando. Sientes que deberías reconocerla. El pecho se te cierra con una tristeza que no parece nueva. La imagen se rompe antes de que puedas alcanzarla».
+- El eco no identifica a la persona ni explica el acontecimiento. Su identidad y contexto permanecen abiertos.
+
+**Alcance pendiente**
+- Incorporar fragmentos adicionales y ecos del mundo cuando se diseñen y aprueben sus contenidos.
+- Evitar asumir que el primer recuerdo revela una relación, persona o acontecimiento concretos: el texto solo establece una voz, una mano y una emoción de reconocimiento y pérdida.
+
+---
+ 
 ## 6. Identidad visual y experiencia
 
 La interfaz actual combina:
@@ -271,6 +303,8 @@ Si dos criterios entran en conflicto:
 **Estado base de esta Biblia:** contexto inicial reconstruido desde los archivos existentes del repositorio. No representa una revisión completa de cada regla, evento o fórmula del código.
 
 ### Confirmado
+- El sistema inicial de fragmentos de memoria está implementado en `index.html`: escuchar consume el Fragmento del Vigía y registra un eco personal en la Crónica; intercambiar conserva la recompensa de 8 monedas y 5 XP.
+- Los recuerdos se guardan dentro de la partida actual, se restauran al continuar y se reinician al comenzar una expedición nueva.
 - `Biblia.md` es la fuente compartida y canónica de contexto para cualquier IA o colaborador.
 - `AGENTS.md` establece la lectura obligatoria de la Biblia y el método de trabajo para agentes compatibles.
 - `.github/copilot-instructions.md` proporciona las mismas reglas de entrada a GitHub Copilot.
