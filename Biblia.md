@@ -198,7 +198,7 @@ Orden obligatorio:
 
 ### Arquitectura actual conocida
 - `index.html`: aplicación, estilos, interfaz, datos y lógica principal.
-- `sw.js`: service worker y estrategia de caché.
+- `sw.js`: service worker y estrategia de caché. La versión de caché del shell se incrementa al actualizar la aplicación para renovar los recursos instalados.
 - `manifest.webmanifest`: metadatos de instalación PWA.
 - `icon.svg`: icono de la aplicación.
 - `AGENTS.md`: instrucciones generales de entrada para agentes de código compatibles.
