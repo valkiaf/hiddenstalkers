@@ -96,7 +96,7 @@
 
     <section id="optionsScreen" class="screen">
       <div class="frame"><h2 class="section-title">OPCIONES</h2><p class="story">La aventura se adapta a tu ritmo.</p>
-        <div class="inventory-row"><span>Velocidad de animación</span><select id="speedSelect" style="background:#0c141d;color:#e8e2d3;border:1px solid #526071;padding:7px"><option value="1">Normal</option><option value="1.4">Lenta</option><option value=".7">Rápida</option></select></div>
+        <div class="inventory-row"><span>Velocidad de animación</span><select id="speedSelect" style="background:#0c141d;color:#e8e2d3;border:1px solid #526071;padding:7px"><option value="1">Normal</option><option value=".7">Lenta</option><option value="1.4">Rápida</option></select></div>
         <div class="inventory-row"><span>Reducir movimiento</span><input type="checkbox" id="motionToggle"></div>
         <button class="btn primary" id="optionsBack" style="margin-top:15px">VOLVER</button>
       </div>
@@ -153,7 +153,7 @@ function answerQuestion(i){
 }
 async function animateRoll(value,heading,sub){
  state.busy=true;$('diceHeading').textContent=heading;$('diceSub').textContent=sub;$('rollResult').textContent='…';$('diceFace').textContent='?';diceSvg().classList.remove('rolling');void diceSvg().offsetWidth;diceSvg().classList.add('rolling');
- const duration=1900/options.speed,frames=12;for(let i=0;i<frames;i++){ $('diceFace').textContent=String(1+Math.floor(Math.random()*20));await wait(duration/frames);}
+ const duration=1900,frames=12;for(let i=0;i<frames;i++){ $('diceFace').textContent=String(1+Math.floor(Math.random()*20));await wait(duration/frames);}
  $('diceFace').textContent=value;$('rollResult').textContent=value;diceSvg().classList.remove('rolling');await wait(350);state.busy=false;state.lastRoll=value;return value;
 }
 function renderChoices(items){
@@ -187,6 +187,7 @@ async function actionRoll(o){
  else if(partial){state.hp=Math.max(1,state.hp-2);state.xp+=2;}
  else{state.hp=Math.max(0,state.hp-4);if(state.hp===0){gameOver();return;}}
  if(o.onResult)o.onResult(success,partial);
+ $('storyText').textContent+='\\n\\n'+(raw===20?'El resultado supera tus expectativas. El mundo parece contener el aliento.':success?'Tu acción funciona. Encuentras una oportunidad donde antes solo había peligro.':partial?'Lo consigues a medias, pero el esfuerzo deja una marca.':'La acción falla. El precio de intentarlo se hace sentir.');
  log(result+': '+o.label+'.');updateHud();renderChoices([{label:'Continuar el viaje',desc:'El mundo no se detiene.',action:'advance'}]);saveGame();
 }
 function startNextStage(){
@@ -254,7 +255,7 @@ function drawScene(kind){
 }
 function saveGame(show=true){try{const data={...state,screen:'gameScreen',busy:false};localStorage.setItem('unremembered-save',JSON.stringify(data));$('continueBtn').disabled=false;if(show)$('actionHint').textContent='Partida guardada en este dispositivo.';}catch(e){if(show)$('actionHint').textContent='No se pudo guardar la partida.';}}
 function loadGame(){try{const raw=localStorage.getItem('unremembered-save');if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.stats)return false;Object.assign(state,d);state.busy=false;state.screen='gameScreen';showScreen('gameScreen');updateHud();renderTab();drawScene(state.enemy?'boss':state.region.includes('VADO')?'city':'ruins');if(state.enemy){$('eventKicker').textContent='COMBATE';$('eventTitle').textContent=state.enemy.name;$('storyText').textContent='El guardián sigue frente a ti. No hay tiempo para dudar.';renderChoices([{label:'Atacar','desc':'Buscar una abertura.',action:'attack'},{label:'Defender','desc':'Prepararte.',action:'defend'},{label:'Escapar','desc':'Intentar huir.',action:'flee'}]);}else{ $('eventKicker').textContent='VIAJE EN CURSO';$('eventTitle').textContent='El camino continúa';$('storyText').textContent='El mundo sigue ahí, esperando tu siguiente decisión.';renderChoices([{label:'Avanzar','desc':'Descubrir qué hay más allá.',action:'advance'}]);}return true;}catch(e){return false;}}
-function newGame(){state.stage=0;state.region='EL UMBRAL';state.hp=24;state.maxHp=24;state.xp=0;state.level=1;state.coins=5;state.stats={FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0};state.question=0;state.inventory=['Venda sencilla'];state.equipment={weapon:'Cuchillo mellado',armor:'Ropa de viaje'};state.time=373;state.enemy=null;state.log=[];state.visited=[];state.busy=false;showScreen('quizScreen');renderQuestion();localStorage.removeItem('unremembered-save');}
+function newGame(){$('continueBtn').disabled=true;state.stage=0;state.region='EL UMBRAL';state.hp=24;state.maxHp=24;state.xp=0;state.level=1;state.coins=5;state.stats={FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0};state.question=0;state.inventory=['Venda sencilla'];state.equipment={weapon:'Cuchillo mellado',armor:'Ropa de viaje'};state.time=373;state.enemy=null;state.log=[];state.visited=[];state.busy=false;showScreen('quizScreen');renderQuestion();localStorage.removeItem('unremembered-save');}
 $('newGameBtn').addEventListener('click',newGame);
 $('continueBtn').addEventListener('click',()=>{if(!loadGame()){$('modalTitle').textContent='SIN PARTIDA GUARDADA';$('modalBody').textContent='Todavía no hay una aventura que puedas continuar.';$('modalActions').innerHTML='<button class="btn primary" id="modalOk">ENTENDIDO</button>';$('modalBack').classList.add('show');$('modalOk').onclick=()=>$('modalBack').classList.remove('show');}});
 $('optionsBtn').addEventListener('click',()=>showScreen('optionsScreen'));$('creditsBtn').addEventListener('click',()=>showScreen('creditsScreen'));$('optionsBack').addEventListener('click',()=>showScreen('menuScreen'));$('creditsBack').addEventListener('click',()=>showScreen('menuScreen'));
