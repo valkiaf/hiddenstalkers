@@ -64,13 +64,45 @@ canvas{width:100%;aspect-ratio:420/740;touch-action:none}
 @media(min-width:560px){.menu-actions{grid-template-columns:1fr 1fr}.menu-actions .btn:first-child{grid-column:span 2}}
 
 /* STABLE 1.0 ARCADE PRESENTATION */:root{--bg:#070b14;--gold:#f4c879;--cyan:#7de8dc;--muted:#aab8ca}body{background:radial-gradient(ellipse at 50% -8%,#304768 0,#121d30 37%,#080d18 76%,#04060d 100%);overscroll-behavior-y:none}.shell{width:min(100%,650px);padding:10px 12px calc(20px + env(safe-area-inset-bottom))}.brand h1{font:1000 clamp(38px,11vw,66px)/.82 Impact,Haettenschweiler,"Arial Narrow Bold",sans-serif;letter-spacing:3px;background:linear-gradient(#fff9e7 0,#f8d38d 40%,#c17b3e 85%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 0 #39251b) drop-shadow(0 0 22px #f6c86a55)}.panel{background:linear-gradient(145deg,#1b2a41f2,#0b1422f7 72%);border-color:#796244;box-shadow:0 18px 42px #0009,inset 0 1px #ffffff12}.panel h2{font:700 25px Georgia,serif;text-shadow:0 2px 14px #f5bd5a30}.menu-art{height:clamp(225px,62vw,330px);border-color:#b58c52;background:radial-gradient(ellipse at 50% 83%,#ffb34a44,transparent 34%),radial-gradient(ellipse at 50% 43%,#344e78 0,transparent 55%),linear-gradient(155deg,#1c304f,#0b1120 72%);box-shadow:inset 0 0 65px #02040c,0 18px 42px #0009}.menu-art:before{width:175px;height:175px;border-color:#f4ca7a99;box-shadow:0 0 0 13px #f4ca7a0b,0 0 0 30px #f4ca7a08,0 0 70px #e5a34b55,inset 0 0 50px #e5a34b24}.sigil{font-size:clamp(105px,28vw,155px);color:#ffe2a0;filter:drop-shadow(0 0 11px #ffd36e) drop-shadow(0 0 40px #f18c45);text-shadow:0 5px #8d4f28;animation:stableFloat 3.5s ease-in-out infinite}@keyframes stableFloat{50%{transform:translateY(-10px) rotate(6deg) scale(1.04)}}.btn{border-radius:8px;border-color:#f1c978;background:linear-gradient(180deg,#d89b4b,#86502c 58%,#56301f);box-shadow:0 5px 0 #321b16,0 9px 22px #0005,inset 0 1px #fff5;color:#fff3d6;text-transform:uppercase;font-size:11px;letter-spacing:1.25px;font-weight:900}.btn.secondary{background:linear-gradient(180deg,#46617a,#20334e 58%,#142238);border-color:#8ba8bd;box-shadow:0 5px 0 #091321,0 9px 22px #0005}.btn.ghost{background:linear-gradient(180deg,#202b40,#101827);border-color:#53657c}.menu-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.menu-stat{padding:9px 5px;text-align:center;background:linear-gradient(180deg,#18243a,#0a1120);border:1px solid #66563f;border-radius:8px}.menu-stat b{display:block;font:700 20px Georgia,serif;color:var(--gold)}.menu-stat small{font-size:8px;letter-spacing:1.2px;color:#9cacc0;text-transform:uppercase}.run-panel{padding:11px 12px}.questline{font-size:10px;letter-spacing:.6px;text-transform:uppercase}.questline b{color:var(--gold)}.boss-health{height:9px;background:#080d16;border:1px solid #70404a;border-radius:20px;overflow:hidden;margin:7px 0 3px}.boss-health i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#a83f55,#ff7585);box-shadow:0 0 12px #f35d7b88}.relic-strip{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.relic-chip{padding:4px 7px;border:1px solid #766143;border-radius:20px;background:#172238;color:#f2d99f;font-size:8px}.table-wrap{border:2px solid #c49a58;background:linear-gradient(135deg,#f0cb7b,#634326 25%,#17243b 45%,#8e683d 78%,#f2cf86);box-shadow:0 16px 36px #000b,0 0 28px #e5a74a22}.table-inner{border-radius:9px;background:#080f1b}.table-controls{grid-template-columns:1fr .78fr 1fr 1fr;gap:7px}.control{min-height:59px;padding:7px 2px;border-radius:8px;font-size:9px;letter-spacing:.8px;font-weight:900}.control.nudge{background:linear-gradient(180deg,#3b6370,#183542);border-color:#72b9b7}.control.launch{background:linear-gradient(180deg,#f0bd61,#a96734 60%,#693b24);border-color:#ffdf93;color:#fff4d5}.control:disabled{opacity:.35}.modal{backdrop-filter:blur(8px)}.modal-card{background:radial-gradient(ellipse at 50% 0,#293e5c,#10192a 70%);border-color:#d8ad62;box-shadow:0 25px 70px #000d}.toast{background:linear-gradient(135deg,#273b54,#111a2b);border-color:#d6ad67;color:#ffedc2;font-weight:800}.footer{font-size:8px;letter-spacing:3px;color:#52647c}.version{text-align:center;color:#8b9bb1;font-size:8px;letter-spacing:1px;margin-top:5px}@media(min-width:560px){.menu-actions{grid-template-columns:1fr 1fr}.menu-actions .btn:first-child{grid-column:span 2}.upgrade-grid{grid-template-columns:1fr 1fr}}@media(max-width:360px){.table-controls{gap:5px}.control{font-size:8px;letter-spacing:0}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.menu-table-art{position:absolute;inset:0;width:100%;height:100%;z-index:1;filter:drop-shadow(0 0 16px #f0c36b22)}
 </style>
 </head>
 <body>
 <main class="shell">
 <header class="brand"><div class="brand-mark">Una aventura de rebotes</div><h1>HIDDEN<br>STALKERS</h1><p>DUNGEON PINBALL RPG</p></header>
 <section id="menu" class="screen active">
- <div class="menu-art"><div class="sigil">✦</div></div>
+ <div class="menu-art" aria-label="Ilustración de una mesa de pinball fantástica">
+<svg class="menu-table-art" viewBox="0 0 420 300" role="img" aria-label="Mesa arcana de pinball con bumpers, bola y paletas">
+<defs>
+ <linearGradient id="hsBoard" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263f5c"/><stop offset=".55" stop-color="#111d31"/><stop offset="1" stop-color="#090f1c"/></linearGradient>
+ <radialGradient id="hsOrb" cx=".3" cy=".25" r=".8"><stop stop-color="#fff9df"/><stop offset=".35" stop-color="#f8d78e"/><stop offset=".75" stop-color="#c17a3d"/><stop offset="1" stop-color="#60341f"/></radialGradient>
+ <linearGradient id="hsMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b4"/><stop offset=".48" stop-color="#d3a45a"/><stop offset="1" stop-color="#68462b"/></linearGradient>
+ <filter id="hsGlow"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<path d="M96 16H324L369 266Q210 298 51 266Z" fill="url(#hsBoard)" stroke="#c69b5b" stroke-width="5"/>
+<path d="M109 29H311L348 251Q210 278 72 251Z" fill="none" stroke="#688ba3" stroke-width="2" opacity=".8"/>
+<path d="M123 45L160 223M297 45L260 223" fill="none" stroke="#54738b" stroke-width="8" stroke-linecap="round"/>
+<path d="M123 45L160 223M297 45L260 223" fill="none" stroke="#d6ad68" stroke-width="2"/>
+<circle cx="210" cy="117" r="47" fill="#edb85c" opacity=".18" filter="url(#hsGlow)"/>
+<circle cx="210" cy="117" r="35" fill="#142c3e" stroke="#80d6d0" stroke-width="4"/>
+<circle cx="210" cy="117" r="25" fill="none" stroke="#e9c47c" stroke-width="2" opacity=".8"/>
+<path d="M210 89L218 106L237 109L223 122L226 141L210 132L194 141L197 122L183 109L202 106Z" fill="#f5d58e"/>
+<g fill="#24465b" stroke="#f1cb7a" stroke-width="4">
+ <circle cx="151" cy="74" r="18"/><circle cx="269" cy="74" r="18"/>
+ <circle cx="140" cy="164" r="16"/><circle cx="280" cy="164" r="16"/>
+ <circle cx="169" cy="207" r="13"/><circle cx="251" cy="207" r="13"/>
+</g>
+<g fill="#fff0c8" font-size="17" text-anchor="middle"><text x="151" y="80">✦</text><text x="269" y="80">✦</text><text x="140" y="170">✧</text><text x="280" y="170">✧</text></g>
+<path d="M137 235L192 253M283 235L228 253" stroke="#38271e" stroke-width="17" stroke-linecap="round"/>
+<path d="M137 235L192 253M283 235L228 253" stroke="url(#hsMetal)" stroke-width="11" stroke-linecap="round"/>
+<circle cx="137" cy="235" r="8" fill="#fff0bf"/><circle cx="283" cy="235" r="8" fill="#fff0bf"/>
+<path d="M307 52Q343 72 331 111" fill="none" stroke="#ffe6a1" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 10" opacity=".65"/>
+<circle cx="323" cy="43" r="24" fill="#f4c879" opacity=".2" filter="url(#hsGlow)"/>
+<circle cx="323" cy="43" r="12" fill="url(#hsOrb)" stroke="#fff4d1" stroke-width="2"/>
+<circle cx="319" cy="39" r="3" fill="#fff" opacity=".8"/>
+<path d="M210 8V25M210 275V292" stroke="#ffe0a0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+</svg>
+</div>
  <div class="panel"><div class="brand-mark">Crónica del abismo · Temporada I</div><h2>La mazmorra despierta</h2><p class="muted">Cada incursión atraviesa cinco mesas generadas con mutaciones distintas. Derrota a sus guardianes, elige reliquias aleatorias y crea una combinación única. Si pierdes todas tus bolas, la incursión termina. El oro y las mejoras permanentes sobreviven.</p><div class="menu-stats"><div class="menu-stat"><b id="menuBest">0</b><small>Récord</small></div><div class="menu-stat"><b id="menuGold">0</b><small>Oro</small></div><div class="menu-stat"><b id="menuRuns">0</b><small>Incursiones</small></div></div><div class="menu-actions"><button class="btn" id="playBtn">▶ Iniciar expedición</button><button class="btn secondary" id="continueBtn">↻ Continuar partida</button><button class="btn secondary" id="upgradeMenuBtn">✧ Forja de reliquias</button><button class="btn ghost" id="optionsBtn">⚙ Opciones</button></div><p class="menu-note" id="saveNote">Tu progreso se guarda en este dispositivo.</p></div>
 </section>
 <section id="game" class="screen">
