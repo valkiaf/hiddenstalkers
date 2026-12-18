@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='hidden-stalkers-shell-v8';
+const CACHE='hidden-stalkers-shell-v9';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
