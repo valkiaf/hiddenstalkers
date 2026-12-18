@@ -1,15 +1,18 @@
 {
-  "name": "Hidden Stalkers: Dungeon Pinball",
-  "short_name": "Hidden Stalkers",
-  "description": "Pinball roguelike RPG de fantasía oscura. Cinco salas, guardianes, mutaciones, reliquias y mejoras permanentes.",
+  "name": "The Unremembered: A D20 Story",
+  "short_name": "The Unremembered",
+  "description": "Aventura narrativa roguelike de fantasía donde cada decisión se juega con un D20.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#070b14",
-  "theme_color": "#101a2b",
-  "categories": ["games", "entertainment"],
+  "background_color": "#090d13",
+  "theme_color": "#0b1019",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "icons": [
     {
       "src": "./icon.svg",
