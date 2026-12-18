@@ -1,14 +1,15 @@
 {
-  "name": "Hidden Stalkers: Dungeon Pinball Roguelike",
+  "name": "Hidden Stalkers: Dungeon Pinball",
   "short_name": "Hidden Stalkers",
-  "description": "Un pinball roguelike RPG de fantasía oscura: cinco mesas, jefes, reliquias y expediciones únicas.",
+  "description": "Pinball roguelike RPG de fantasía oscura. Cinco salas, guardianes, mutaciones, reliquias y mejoras permanentes.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#090d16",
-  "theme_color": "#090d16",
+  "background_color": "#070b14",
+  "theme_color": "#101a2b",
+  "categories": ["games", "entertainment"],
   "icons": [
     {
       "src": "./icon.svg",
