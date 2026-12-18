@@ -62,7 +62,7 @@ function readSave(){try{return JSON.parse(localStorage.getItem(STORE))||{gold:0,
 function readOptions(){try{return Object.assign({sound:true,vibration:true,motion:false},JSON.parse(localStorage.getItem(OPT)||'{}'))}catch(e){return {sound:true,vibration:true,motion:false}}}
 function persist(){localStorage.setItem(STORE,JSON.stringify(saved))}
 function persistRun(){if(!game||game.over)return;saved.activeRun=JSON.parse(JSON.stringify({game:game,bumpers:bumpers.map(function(b){return b.hits}),targets:targets.map(function(t){return t.hit})}));persist()}
-function resumeRun(){var a=saved.activeRun;if(!a||!a.game)return;game=a.game;bumpers.forEach(function(b,i){b.hits=a.bumpers[i]||0});targets.forEach(function(t,i){t.hit=!!a.targets[i]});show('game');$('runNumber').textContent=game.run;updateHud();if(game.ball&&!game.ball.active)$('launchBtn').disabled=false;else $('launchBtn').disabled=true;draw();beginLoop();toast('Expedición recuperada.')}
+function resumeRun(){var a=saved.activeRun;if(!a||!a.game)return;game=a.game;game.paused=false;bumpers.forEach(function(b,i){b.hits=a.bumpers[i]||0});targets.forEach(function(t,i){t.hit=!!a.targets[i]});show('game');$('runNumber').textContent=game.run;updateHud();if(game.ball&&!game.ball.active)$('launchBtn').disabled=false;else $('launchBtn').disabled=true;draw();beginLoop();toast('Expedición recuperada.')}
 function persistOptions(){localStorage.setItem(OPT,JSON.stringify(opts))}
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('active',s.id===id)});if(id==='upgrades')renderUpgrades()}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(function(){$('toast').classList.remove('show')},1700)}
@@ -136,7 +136,7 @@ bindHold('leftFlipper','left');bindHold('rightFlipper','right');
 window.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a'){pressed.left=true;e.preventDefault()}if(e.key==='ArrowRight'||e.key.toLowerCase()==='d'){pressed.right=true;e.preventDefault()}if(e.code==='Space'){launch();e.preventDefault()}});
 window.addEventListener('keyup',function(e){if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')pressed.left=false;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')pressed.right=false});
 $('modal').addEventListener('click',function(e){if(e.target===$('modal')&&game&&game.paused){closeModal();game.paused=false;beginLoop()}});
-refreshMenu();draw();
+refreshMenu();draw();window.addEventListener('pagehide',function(){persistRun()});
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 })();
 </script>
