@@ -58,7 +58,8 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
 @media(min-width:600px){.scene{height:170px}.question-banner{height:130px}#quizScreen .frame{padding:24px}.tabs{border-left:1px solid #62758a;border-right:1px solid #62758a;border-radius:8px 8px 0 0}}
 @media(max-height:740px){.scene{height:112px}.game-layout .story-panel{padding:12px;margin:8px 0}.story-panel .story{font-size:11px;line-height:1.65}.game-layout .frame:not(.story-panel){padding:10px;margin:8px 0}.game-layout{gap:6px}.game-layout .divider{margin:8px 0}.dice-row{min-height:76px;padding-top:6px}.dice-wrap{width:70px;height:70px;flex-basis:70px}}
 
-.scene canvas{animation:sceneBreath 7s ease-in-out infinite alternate;filter:saturate(1.16) contrast(1.04)}.scene:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff0a 50%,transparent 78%);animation:sceneSheen 8s linear infinite}.scene:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#07101812 6px)}.scene-tag{z-index:2;background:#080e16dd;border:1px solid #d5b57766;color:#ffe5a9;text-shadow:0 0 8px #ffca6b66}@keyframes sceneBreath{from{filter:saturate(1.05) brightness(.94)}to{filter:saturate(1.25) brightness(1.12)}}@keyframes sceneSheen{0%{transform:translateX(-30%)}100%{transform:translateX(30%)}}</style>
+.scene canvas{animation:sceneBreath 7s ease-in-out infinite alternate;filter:saturate(1.16) contrast(1.04)}.scene:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff0a 50%,transparent 78%);animation:sceneSheen 8s linear infinite}.scene:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#07101812 6px)}.scene-tag{z-index:2;background:#080e16dd;border:1px solid #d5b57766;color:#ffe5a9;text-shadow:0 0 8px #ffca6b66}@keyframes sceneBreath{from{filter:saturate(1.05) brightness(.94)}to{filter:saturate(1.25) brightness(1.12)}}@keyframes sceneSheen{0%{transform:translateX(-30%)}100%{transform:translateX(30%)}}.enemy-status{margin:12px 0 14px;padding:10px 11px;border:1px solid #895e65;background:linear-gradient(110deg,#3b252f,#1c202d);box-shadow:inset 0 0 18px #e16d7412}.enemy-status[hidden]{display:none}.enemy-top{display:flex;justify-content:space-between;gap:8px;font:8px var(--pixel);color:#ffc2a4}.enemy-top b{color:#ffe6c4}.enemy-track{height:8px;background:#130f18;border:1px solid #6f4a52;margin-top:8px;overflow:hidden}.enemy-track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#b93e57,#ff9a72);box-shadow:0 0 12px #ff6d7777;transition:width .35s ease}
+</style>
 </head>
 <body>
 <div class="app">
@@ -108,6 +109,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
         <div class="frame story-panel">
           <div class="event-kicker" id="eventKicker">PRÓLOGO · DESPERTAR</div>
           <h2 class="section-title" id="eventTitle">Donde despierta el olvido</h2>
+          <div class="enemy-status" id="enemyStatus" hidden><div class="enemy-top"><span id="enemyName">GUARDIÁN</span><b id="enemyHpLabel">0 / 0</b></div><div class="enemy-track"><i id="enemyHpBar"></i></div></div>
           <p class="story" id="storyText"></p>
           <div class="divider"></div>
           <div class="dice-row">
@@ -206,7 +208,7 @@ function probability(dc,key){const mod=modifier(key),need=dc-mod;return Math.max
 function updateHud(){
  $('stageLabel').textContent=String(state.stage).padStart(2,'0');$('regionLabel').textContent=state.region;$('levelLabel').textContent=state.level;$('coinLabel').textContent=state.coins+' ◈';$('hpLabel').textContent=state.hp+' / '+state.maxHp;$('xpLabel').textContent=state.xp+' / '+(30+(state.level-1)*18);
  $('hpBar').style.width=Math.max(0,state.hp/state.maxHp*100)+'%';$('xpBar').style.width=(state.xp/(30+(state.level-1)*18)*100)+'%';$('timeLabel').textContent=String(Math.floor(state.time/60)%24).padStart(2,'0')+':'+String(state.time%60).padStart(2,'0');
- $('statsGrid').innerHTML=ATTRS.map(([k,n])=>'<div class="stat"><b>'+state.stats[k]+'</b><small>'+k+'</small></div>').join('');
+ $('statsGrid').innerHTML=ATTRS.map(([k,n])=>'<div class="stat"><b>'+state.stats[k]+'</b><small>'+k+'</small></div>').join('');renderEnemyHud();
 }
 function renderQuestion(){
  const q=activeQuestions[state.question];$('questionCount').textContent='PREGUNTA '+String(state.question+1).padStart(2,'0')+' / 03';$('questionText').textContent=q.q;
@@ -287,17 +289,71 @@ function showSpecial(type){
  state.region='CAMINO DEL MERCADER';drawScene('merchant');$('eventKicker').textContent='COMERCIO · VIAJERO';$('eventTitle').textContent='La carreta bajo el olmo';$('storyText').textContent='Una carreta descansa bajo un olmo retorcido. Su dueño, una mujer de ojos claros, ordena frascos y herramientas sobre una manta. «No acepto promesas», dice. «Solo monedas».';$('diceHeading').textContent='MERCADER';$('diceSub').textContent='Tus monedas pueden abrir otras puertas.';$('rollResult').textContent='◈';
  renderChoices([{label:'Comprar una venda','desc':'Recupera vida al usarla. Cuesta 4 monedas.',action:'buy',item:'Venda sencilla',price:4},{label:'Comprar una poción menor','desc':'Recupera 12 puntos de vida. Cuesta 8 monedas.',action:'buy',item:'Poción menor',price:8},{label:'Intentar negociar','desc':'Carisma contra CD 13. Si funciona, ganas 3 monedas.',key:'CAR',dc:13,reward:3},{label:'Despedirte y continuar','desc':'El camino te espera.',action:'advance'}]);log('Encontraste una mercader.');updateHud();
 }
+function renderEnemyHud(){
+ const box=$('enemyStatus');if(!box)return;
+ if(!state.enemy){box.hidden=true;return;}
+ box.hidden=false;$('enemyName').textContent=state.enemy.name.toUpperCase();
+ $('enemyHpLabel').textContent=Math.max(0,state.enemy.hp)+' / '+state.enemy.max;
+ $('enemyHpBar').style.width=Math.max(0,state.enemy.hp/state.enemy.max*100)+'%';
+}
+function enemyTurn(damageScale=1){
+ if(!state.enemy)return 0;
+ const base=state.enemy.damage||5;
+ const armor=state.equipment&&state.equipment.armor==='Armadura de guardia'?2:0;
+ const damage=Math.max(1,Math.ceil(base*damageScale)-armor);
+ state.hp=Math.max(0,state.hp-damage);
+ $('storyText').textContent+='\n\nEl '+state.enemy.name+' responde con un golpe que te causa '+damage+' de daño.';
+ log(state.enemy.name+' te infligió '+damage+' de daño.');
+ return damage;
+}
 async function battleAction(type){
  if(!state.enemy||state.busy)return;
- if(type==='defend'){state.enemy.defending=true;await animateRoll(10,'POSTURA DEFENSIVA','Te preparas para recibir el siguiente golpe.');$('storyText').textContent='Afirmas los pies y levantas el brazo. El Vigía golpea contra tu guardia; el impacto te hace retroceder, pero resistes.';state.hp=Math.max(1,state.hp-2);renderChoices([{label:'Contraatacar','desc':'Aprovechar el momento.',action:'attack'},{label:'Intentar escapar','desc':'Buscar una salida.',action:'flee'}]);updateHud();return;}
- if(type==='flee'){const raw=1+Math.floor(Math.random()*20);await animateRoll(raw,'HUIDA','Destreza contra CD 12.');if(raw+modifier('DES')>=12){state.enemy=null;$('storyText').textContent='Te deslizas entre las rocas y dejas atrás al guardián. Su voz te sigue durante varios pasos.';log('Escapaste del guardián.');renderChoices([{label:'Continuar el viaje','desc':'No mirar atrás.',action:'advance'}]);}else{state.hp-=5;$('storyText').textContent='El guardián te corta el paso. Su golpe te alcanza antes de que encuentres una salida.';renderChoices([{label:'Atacar','desc':'No queda más remedio.',action:'attack'}]);}updateHud();return;}
- const raw=1+Math.floor(Math.random()*20),mod=modifier('FUE')+1,dc=12;
- await animateRoll(raw,'ATAQUE','Fuerza + arma contra defensa 12.');
- const total=raw+mod;if(raw===20||raw!==1&&total>=dc){const dmg=raw===20?12:6+mod;state.enemy.hp-=dmg;$('storyText').textContent='Tu cuchillo encuentra una grieta entre las placas. El golpe arranca '+dmg+' puntos de vida al guardián.';log('Golpeaste al Vigía por '+dmg+'.');}else{$('storyText').textContent='El filo rebota contra el metal. El Vigía responde con un golpe pesado.';state.hp-=state.enemy.defending?1:state.enemy.damage;log('El guardián te ha herido.');}
- state.enemy.defending=false;
- if(state.enemy.hp<=0){const name=state.enemy.name;state.enemy=null;state.coins+=12;gainXp(24);state.inventory.push('Fragmento del Vigía');$('storyText').textContent='El cuerpo del guardián se deshace en ceniza. Entre los restos queda un fragmento oscuro y algunas monedas. Por un instante, recuerdas una voz que pronuncia tu nombre. Pero el recuerdo se rompe.';log('Derrotaste al guardián.');renderChoices([{label:'Atravesar el umbral',desc:'La siguiente región aguarda.',action:'advance'}]);}
- else if(state.hp<=0){gameOver();return;}
- else{ $('storyText').textContent+='\\n\\nEl Vigía aún permanece en pie. Vida del guardián: '+state.enemy.hp+'/'+state.enemy.max+'.';renderChoices([{label:'Atacar de nuevo','desc':'Buscar otra abertura.',action:'attack'},{label:'Defender','desc':'Prepararte para su golpe.',action:'defend'},{label:'Escapar','desc':'Intentar abandonar el combate.',action:'flee'}]);}
+ const enemyName=state.enemy.name;
+ if(type==='defend'){
+  const raw=1+Math.floor(Math.random()*20),mod=modifier('DES'),total=raw+mod;
+  await animateRoll(raw,'DEFENSA','D20 + Destreza contra CD 12.');
+  const result=raw===20?'PARADA PERFECTA':raw===1?'GUARDIA ROTA':total>=12?'GOLPE BLOQUEADO':total>=9?'IMPACTO REDUCIDO':'DEFENSA FALLIDA';
+  $('diceHeading').textContent=result;$('diceSub').textContent='D20 '+raw+' + '+mod+' = '+total+' · CD 12';
+  if(raw===20){$('storyText').textContent='Lees el movimiento antes de que ocurra. Desvías el golpe y encuentras una abertura en la guardia del enemigo.';state.enemy.hp-=3;log('Parada perfecta: 3 de daño al guardián.');}
+  else if(raw===1){$('storyText').textContent='Tu pie resbala justo cuando el golpe cae. La guardia se rompe.';enemyTurn(1.25);}
+  else if(total>=12){$('storyText').textContent='Cruzas el brazo y desvías el ataque. El impacto no consigue alcanzarte.';log('Bloqueaste el ataque enemigo.');}
+  else if(total>=9){$('storyText').textContent='Consigues cubrirte, aunque el golpe atraviesa parcialmente tu defensa.';enemyTurn(.5);}
+  else{$('storyText').textContent='El guardián rompe tu postura y te alcanza de lleno.';enemyTurn(1);}
+ }else if(type==='flee'){
+  const raw=1+Math.floor(Math.random()*20),mod=modifier('DES'),total=raw+mod;
+  await animateRoll(raw,'HUIDA','D20 + Destreza contra CD 12.');
+  $('diceSub').textContent='D20 '+raw+' + '+mod+' = '+total+' · CD 12';
+  if(raw===20||raw!==1&&total>=12){
+   state.enemy=null;$('storyText').textContent='Encuentras una abertura entre las rocas y desapareces entre la niebla. La voz del guardián te sigue, cada vez más lejos.';log('Escapaste de '+enemyName+'.');renderChoices([{label:'Continuar el viaje',desc:'Dejar atrás el encuentro.',action:'advance'}]);
+  }else{
+   $('diceHeading').textContent=raw===1?'HUIDA DESASTROSA':'HUIDA FALLIDA';
+   $('storyText').textContent='Intentas escapar, pero el guardián anticipa tu movimiento y te corta el paso.';enemyTurn(raw===1?1.25:1);
+  }
+ }else{
+  const raw=1+Math.floor(Math.random()*20),mod=modifier('FUE')+1,dc=12,total=raw+mod;
+  await animateRoll(raw,'ATAQUE','D20 + Fuerza + arma contra defensa 12.');
+  $('diceSub').textContent='D20 '+raw+' + '+mod+' = '+total+' · DEF 12';
+  if(raw===20||raw!==1&&total>=dc){
+   const dmg=raw===20?12:Math.max(3,5+mod);
+   state.enemy.hp=Math.max(0,state.enemy.hp-dmg);
+   $('diceHeading').textContent=raw===20?'GOLPE CRÍTICO':'IMPACTO';
+   $('storyText').textContent=raw===20?'La moneda brilla. Tu cuchillo encuentra el centro exacto de la armadura y el impacto hace temblar al guardián. Le causas '+dmg+' de daño.':'Tu cuchillo encuentra una grieta entre las placas. El golpe arranca '+dmg+' puntos de vida al guardián.';
+   log((raw===20?'Crítico. ':'Golpeaste ')+enemyName+' por '+dmg+'.');
+  }else{
+   $('diceHeading').textContent=raw===1?'FALLO CRÍTICO':'ATAQUE FALLIDO';
+   $('storyText').textContent=raw===1?'El cuchillo se atasca entre las placas. Pierdes el equilibrio y el guardián aprovecha.':'El filo rebota contra el metal. El guardián no te concede un segundo intento.';
+  }
+  if(state.enemy.hp>0)enemyTurn(raw===1?1.2:1);
+ }
+ if(state.enemy&&state.enemy.hp<=0){
+  state.enemy=null;state.coins+=12;gainXp(24);state.inventory.push('Fragmento del Vigía');
+  $('diceHeading').textContent='GUARDIÁN DERROTADO';$('storyText').textContent+='\n\nEl cuerpo del guardián se deshace en ceniza. Entre los restos queda un fragmento oscuro y algunas monedas. Por un instante, recuerdas una voz que pronuncia tu nombre. Pero el recuerdo se rompe.';
+  log('Derrotaste al guardián.');renderChoices([{label:'Atravesar el umbral',desc:'La siguiente región aguarda.',action:'advance'}]);
+ }else if(state.hp<=0){gameOver();return;}
+ else if(state.enemy){
+  $('storyText').textContent+='\n\nEl guardián aún permanece en pie. Vida: '+state.enemy.hp+'/'+state.enemy.max+'.';
+  renderChoices([{label:'Atacar de nuevo','desc':'D20 + Fuerza. Un impacto puede cambiar el combate.','action':'attack'},{label:'Defender','desc':'D20 + Destreza. Bloquea o reduce el siguiente golpe.','action':'defend'},{label:'Escapar','desc':'D20 + Destreza contra CD 12.','action':'flee'}]);
+ }
  updateHud();saveGame();
 }
 function gainXp(n){state.xp+=n;const need=30+(state.level-1)*18;if(state.xp>=need){state.xp-=need;state.level++;state.maxHp+=4;state.hp=Math.min(state.maxHp,state.hp+8);const key=ATTRS[Math.floor(Math.random()*ATTRS.length)][0];state.stats[key]++;log('Subiste al nivel '+state.level+'. '+key+' +1.');}}
