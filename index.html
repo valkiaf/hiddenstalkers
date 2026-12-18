@@ -264,10 +264,12 @@ function segmentHit(ball,a,b,boost,key){
  if(d>=min)return false;
  if(d<.0001){var speed=Math.hypot(ball.vx,ball.vy);if(speed>.0001){nx=-ball.vy/speed;ny=ball.vx/speed}else{nx=0;ny=-1}}
  else{nx/=d;ny/=d}
+ // Keep a persistent overlap from reflecting the ball repeatedly on later substeps.
+ if(key&&locks[key]){ball.x=px+nx*(min+1);ball.y=py+ny*(min+1);return true}
  var dot=ball.vx*nx+ball.vy*ny;
  if(dot<0){ball.vx-=1.82*dot*nx;ball.vy-=1.82*dot*ny}
  // A held flipper delivers one deliberate kick per contact, not once per physics substep.
- if(boost&&key&&!locks[key]){ball.vx+=boost.x;ball.vy+=boost.y;locks[key]=true}
+ if(boost&&key){ball.vx+=boost.x;ball.vy+=boost.y;locks[key]=true}
  ball.x=px+nx*(min+1);ball.y=py+ny*(min+1);
  return true;
 }
