@@ -135,7 +135,7 @@ function diceSvg(){return $('rollDice');}
 function log(msg){state.log.unshift(msg);state.log=state.log.slice(0,12);$('storyLog').innerHTML=state.log.map(x=>'<p>› '+escapeHtml(x)+'</p>').join('');}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function modifier(key){return Math.floor((state.stats[key]||0)/2);}
-function probability(dc,key){const mod=modifier(key),need=dc-mod;return Math.max(0,Math.min(1,(21-Math.max(1,need))/20));}
+function probability(dc,key){const mod=modifier(key),need=dc-mod;return Math.max(1,21-Math.max(2,need))/20;}
 function updateHud(){
  $('stageLabel').textContent=String(state.stage).padStart(2,'0');$('regionLabel').textContent=state.region;$('levelLabel').textContent=state.level;$('coinLabel').textContent=state.coins+' ◈';$('hpLabel').textContent=state.hp+' / '+state.maxHp;$('xpLabel').textContent=state.xp+' / '+(30+(state.level-1)*18);
  $('hpBar').style.width=Math.max(0,state.hp/state.maxHp*100)+'%';$('xpBar').style.width=(state.xp/(30+(state.level-1)*18)*100)+'%';$('timeLabel').textContent=String(Math.floor(state.time/60)%24).padStart(2,'0')+':'+String(state.time%60).padStart(2,'0');
@@ -168,6 +168,7 @@ async function choose(o){
  if(o.action==='defend'){await battleAction('defend');return;}
  if(o.action==='flee'){await battleAction('flee');return;}
  if(o.action==='buy'){buyItem(o.item,o.price);return;}
+ if(o.action==='heal'){state.hp=Math.min(state.maxHp,state.hp+8);$('storyText').textContent='Encuentras un momento de calma. Las vendas limpias y el calor del refugio te permiten recuperar fuerzas.';log('Descansaste y recuperaste vida.');updateHud();renderChoices([{label:'Abandonar el refugio',desc:'Volver al camino.',action:'advance'}]);saveGame();return;}
  await actionRoll(o);
 }
 async function actionRoll(o){
@@ -251,7 +252,7 @@ function drawScene(kind){
  else{ctx.fillStyle='#111a20';ctx.fillRect(147,68,25,55);ctx.fillRect(140,63,39,8);ctx.fillStyle=p[3];ctx.fillRect(156,82,7,7);}
  for(let i=0;i<12;i++){ctx.fillStyle=i%2?p[3]:p[2];ctx.fillRect((i*29+9)%320,18+(i*23)%60,2,2);}
 }
-function saveGame(show=true){try{const data={...state,screen:'gameScreen',busy:false};localStorage.setItem('unremembered-save',JSON.stringify(data));if(show)$('actionHint').textContent='Partida guardada en este dispositivo.';}catch(e){if(show)$('actionHint').textContent='No se pudo guardar la partida.';}}
+function saveGame(show=true){try{const data={...state,screen:'gameScreen',busy:false};localStorage.setItem('unremembered-save',JSON.stringify(data));$('continueBtn').disabled=false;if(show)$('actionHint').textContent='Partida guardada en este dispositivo.';}catch(e){if(show)$('actionHint').textContent='No se pudo guardar la partida.';}}
 function loadGame(){try{const raw=localStorage.getItem('unremembered-save');if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.stats)return false;Object.assign(state,d);state.busy=false;state.screen='gameScreen';showScreen('gameScreen');updateHud();renderTab();drawScene(state.enemy?'boss':state.region.includes('VADO')?'city':'ruins');if(state.enemy){$('eventKicker').textContent='COMBATE';$('eventTitle').textContent=state.enemy.name;$('storyText').textContent='El guardián sigue frente a ti. No hay tiempo para dudar.';renderChoices([{label:'Atacar','desc':'Buscar una abertura.',action:'attack'},{label:'Defender','desc':'Prepararte.',action:'defend'},{label:'Escapar','desc':'Intentar huir.',action:'flee'}]);}else{ $('eventKicker').textContent='VIAJE EN CURSO';$('eventTitle').textContent='El camino continúa';$('storyText').textContent='El mundo sigue ahí, esperando tu siguiente decisión.';renderChoices([{label:'Avanzar','desc':'Descubrir qué hay más allá.',action:'advance'}]);}return true;}catch(e){return false;}}
 function newGame(){state.stage=0;state.region='EL UMBRAL';state.hp=24;state.maxHp=24;state.xp=0;state.level=1;state.coins=5;state.stats={FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0};state.question=0;state.inventory=['Venda sencilla'];state.equipment={weapon:'Cuchillo mellado',armor:'Ropa de viaje'};state.time=373;state.enemy=null;state.log=[];state.visited=[];state.busy=false;showScreen('quizScreen');renderQuestion();localStorage.removeItem('unremembered-save');}
 $('newGameBtn').addEventListener('click',newGame);
