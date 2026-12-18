@@ -124,6 +124,32 @@ body{background:radial-gradient(ellipse at 50% 0,#2a3e5b 0,#111a2a 42%,#050811 1
  #game.active .control{min-height:48px;height:48px}
 }
 
+
+/* GAME-FIRST HOME SCREEN */
+@media(max-width:700px){
+ body:has(#menu.active){min-height:100dvh;overflow:auto;background:radial-gradient(ellipse at 50% 8%,#304765 0,#111b2d 42%,#050811 100%)}
+ body:has(#menu.active) .shell{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}
+ body:has(#menu.active) .brand{padding:8px 0 10px}
+ body:has(#menu.active) .brand-mark{letter-spacing:4px;font-size:8px}
+ body:has(#menu.active) .brand h1{font-size:clamp(42px,12vw,58px);margin:8px 0}
+ body:has(#menu.active) .brand p{font-size:8px;letter-spacing:3px;margin-top:7px}
+ #menu .menu-art{height:min(31dvh,250px);min-height:190px;margin:4px 0 10px}
+ #menu .panel{margin:0;padding:13px 14px 12px;border-radius:10px;background:linear-gradient(150deg,#1c2c43f5,#0a1220fa 76%);box-shadow:0 22px 55px #000a,inset 0 1px #fff2}
+ #menu .panel h2{font-size:22px;margin:5px 0}
+ #menu .panel>.muted{font-size:11px;line-height:1.45;margin:6px 0 9px;color:#aebbd0}
+ #menu .menu-stats{margin:8px 0;gap:6px}
+ #menu .menu-stat{padding:7px 4px}
+ #menu .menu-stat b{font-size:18px}
+ #menu .menu-actions{gap:7px}
+ #menu .menu-actions .btn{min-height:47px;padding:10px;font-size:10px}
+ #menu .menu-note{margin:9px 0 0;font-size:8px}
+}
+@media(min-width:701px){
+ body:has(#menu.active) .shell{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+ #menu .menu-art{height:300px}
+ #menu .panel{padding:20px 24px}
+}
+
 </style>
 </head>
 <body>
@@ -162,7 +188,7 @@ body{background:radial-gradient(ellipse at 50% 0,#2a3e5b 0,#111a2a 42%,#050811 1
 <path d="M210 8V25M210 275V292" stroke="#ffe0a0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
 </svg>
 </div>
- <div class="panel"><div class="brand-mark">Crónica del abismo · Temporada I</div><h2>La mazmorra despierta</h2><p class="muted">Cada incursión atraviesa cinco mesas generadas con mutaciones distintas. Derrota a sus guardianes, elige reliquias aleatorias y crea una combinación única. Si pierdes todas tus bolas, la incursión termina. El oro y las mejoras permanentes sobreviven.</p><div class="menu-stats"><div class="menu-stat"><b id="menuBest">0</b><small>Récord</small></div><div class="menu-stat"><b id="menuGold">0</b><small>Oro</small></div><div class="menu-stat"><b id="menuRuns">0</b><small>Incursiones</small></div></div><div class="menu-actions"><button class="btn" id="playBtn">▶ Iniciar expedición</button><button class="btn secondary" id="continueBtn">↻ Continuar partida</button><button class="btn secondary" id="upgradeMenuBtn">✧ Forja de reliquias</button><button class="btn ghost" id="optionsBtn">⚙ Opciones</button></div><p class="menu-note" id="saveNote">Tu progreso se guarda en este dispositivo.</p></div>
+ <div class="panel"><div class="brand-mark">Crónica del abismo · Temporada I</div><h2>La mazmorra despierta</h2><p class="muted">Cinco cámaras. Cinco guardianes. Una bola de acero contra la oscuridad. Rompe los sellos, conquista cada mesa y forja una build de reliquias que cambie tu destino. La mazmorra no perdona.</p><div class="menu-stats"><div class="menu-stat"><b id="menuBest">0</b><small>Récord</small></div><div class="menu-stat"><b id="menuGold">0</b><small>Oro</small></div><div class="menu-stat"><b id="menuRuns">0</b><small>Incursiones</small></div></div><div class="menu-actions"><button class="btn" id="playBtn">▶ Iniciar expedición</button><button class="btn secondary" id="continueBtn">↻ Continuar partida</button><button class="btn secondary" id="upgradeMenuBtn">✧ Forja de reliquias</button><button class="btn ghost" id="optionsBtn">⚙ Opciones</button></div><p class="menu-note" id="saveNote">Tu progreso se guarda en este dispositivo.</p></div>
 </section>
 <section id="game" class="screen">
  <div class="row"><button class="btn ghost" id="backBtn" style="padding:8px 12px;min-height:38px">← Menú</button><span class="brand-mark">Expedición <b id="runNumber">1</b></span><button class="btn ghost" id="pauseBtn" style="padding:8px 12px;min-height:38px">Ⅱ Pausa</button></div>
@@ -229,7 +255,19 @@ function modal(k,t,d,actions){$('modalKicker').textContent=k;$('modalTitle').tex
 function closeModal(){$('modal').classList.remove('show')}
 function pause(){if(!game||game.over)return;if(!game.paused){game.paused=true;persistRun();if(raf)cancelAnimationFrame(raf);raf=0;modal('PAUSA','La bola espera.','Tu expedición está pausada.',[['Continuar',function(){closeModal();game.paused=false;beginLoop()}],['Abandonar expedición',function(){closeModal();game.over=true;delete saved.activeRun;persist();show('menu');refreshMenu()}]])}}
 function circleHit(ball,b){var dx=ball.x-b.x,dy=ball.y-b.y,d=Math.hypot(dx,dy),min=ball.r+b.r;if(d<min){var nx=dx/(d||1),ny=dy/(d||1),dot=ball.vx*nx+ball.vy*ny;if(dot<0){ball.vx-=2*dot*nx;ball.vy-=2*dot*ny}ball.x=b.x+nx*(min+1);ball.y=b.y+ny*(min+1);hitBumper(b)}}
-function segmentHit(ball,a,b,boost){var dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy,t=Math.max(0,Math.min(1,((ball.x-a.x)*dx+(ball.y-a.y)*dy)/(l2||1))),px=a.x+t*dx,py=a.y+t*dy,nx=ball.x-px,ny=ball.y-py,d=Math.hypot(nx,ny),min=ball.r+2;if(d<min){nx/=d||1;ny/=d||1;var dot=ball.vx*nx+ball.vy*ny;if(dot<0){ball.vx-=2*dot*nx;ball.vy-=2*dot*ny}ball.vx+=boost*nx;ball.vy+=boost*ny;ball.x=px+nx*(min+1);ball.y=py+ny*(min+1);return true}return false}
+function segmentHit(ball,a,b,boost){
+ var dx=b.x-a.x,dy=b.y-a.y,l2=dx*dx+dy*dy;
+ var t=Math.max(0,Math.min(1,((ball.x-a.x)*dx+(ball.y-a.y)*dy)/(l2||1)));
+ var px=a.x+t*dx,py=a.y+t*dy,nx=ball.x-px,ny=ball.y-py,d=Math.hypot(nx,ny),min=ball.r+2;
+ if(d>=min)return false;
+ if(d<.0001){var speed=Math.hypot(ball.vx,ball.vy);if(speed>.0001){nx=-ball.vy/speed;ny=ball.vx/speed}else{nx=0;ny=-1}}
+ else{nx/=d;ny/=d}
+ var dot=ball.vx*nx+ball.vy*ny;
+ if(dot<0){ball.vx-=1.82*dot*nx;ball.vy-=1.82*dot*ny}
+ ball.vx+=boost*nx;ball.vy+=boost*ny;
+ ball.x=px+nx*(min+1);ball.y=py+ny*(min+1);
+ return true;
+}
 function flippers(){var wide=(saved.upgrades.wide||0)+(game&&game.relics?game.relics.wide||0:0);var L={a:{x:88,y:626},b:{x:190+wide*9,y:655}},R={a:{x:332,y:626},b:{x:230-wide*9,y:655}};if(pressed.left)L.b={x:175+wide*8,y:602};if(pressed.right)R.b={x:245-wide*8,y:602};return [L,R]}
 function physics(dt){
  if(!game||!game.ball||!game.ball.active||game.paused||game.over)return;
@@ -242,6 +280,10 @@ function physics(dt){
    if(b.y<108){b.launching=false;b.laneExit=true;b.x=348;b.vx=-9.5;b.vy=2.8;b.trail.length=0;beep(520,.12,'triangle')}
    b.trail.push({x:b.x,y:b.y});if(b.trail.length>18)b.trail.shift();
    continue;
+  }
+  if(!Number.isFinite(b.x)||!Number.isFinite(b.y)||!Number.isFinite(b.vx)||!Number.isFinite(b.vy)){
+   b.x=210;b.y=590;b.vx=(Math.random()-.5)*3;b.vy=-5;b.launching=false;b.laneExit=false;b.trail=[];
+   game.particles.push({x:210,y:590,text:'BOLA RECUPERADA',life:.8,vy:-.4});
   }
   b.bumperLockTimer=Math.max(0,(b.bumperLockTimer||0)-step);
   if(!b.bumperLockTimer)b.bumperLock=-1;
