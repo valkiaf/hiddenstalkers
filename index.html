@@ -130,6 +130,107 @@ body{background:radial-gradient(ellipse at 15% 0%,#283e61 0,transparent 35%),rad
 #diceBoxHost.dice-engine-fallback{display:grid;place-items:center}
 #diceBoxHost.dice-engine-fallback:before{content:"D20";display:grid;place-items:center;width:78%;height:78%;clip-path:polygon(50% 0,93% 25%,82% 78%,50% 100%,18% 78%,7% 25%);background:linear-gradient(145deg,#f1d39a,#8a6032 60%,#352719);color:#fff0c7;font:18px var(--pixel);text-shadow:0 2px 5px #3b2814;filter:drop-shadow(0 0 18px #ffcb6b88)}
 .dice-stage.rolling #diceBoxHost{filter:drop-shadow(0 0 22px #f6c97899)}
+
+/* Panel de personaje e inventario: presentación unificada */
+#tabPanel{max-height:calc(100dvh - 155px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#806b4b transparent}
+.character-sheet,.inventory-screen{display:block;min-width:0}
+.character-banner,.inventory-hero{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #77684e;border-radius:12px;background:radial-gradient(ellipse at 12% 0%,#8d74412b,transparent 48%),linear-gradient(130deg,#293a4d,#172332 70%,#29283a);box-shadow:inset 0 1px #fff2,0 8px 20px #0004}
+.character-sigil{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid #c5a56e;border-radius:12px;background:linear-gradient(145deg,#57452e,#1c2935);color:#ffe3a6;font-size:27px;box-shadow:0 0 22px #d5a85b22}
+.character-identity{min-width:0;flex:1}
+.character-eyebrow,.inventory-eyebrow{display:block;color:#91d8c6;font:7px var(--pixel);letter-spacing:.6px;margin-bottom:8px}
+.character-identity h2,.inventory-hero h2{margin:0;color:#ffe2a3;font:10px/1.8 var(--pixel);overflow-wrap:anywhere}
+.character-identity p,.inventory-hero p{margin:5px 0 0;color:#aebdca;font-size:9px;line-height:1.6}
+.character-level{width:52px;flex:0 0 52px;text-align:center;padding:7px 4px;border:1px solid #8b7652;border-radius:8px;background:#0e1925aa}
+.character-level small{display:block;color:#a9b8c3;font:6px var(--pixel)}
+.character-level b{display:block;margin-top:7px;color:#ffe2a0;font:18px var(--pixel)}
+.character-xp{margin:12px 0;padding:12px;border:1px solid #40576a;border-radius:10px;background:linear-gradient(110deg,#142232,#101a27)}
+.character-xp-label,.character-xp-foot{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#91a6b6;font:7px var(--pixel)}
+.character-xp-label b{color:#ffe0a0;font:8px var(--mono)}
+.character-xp-track,.character-vital-track{height:8px;margin:9px 0 7px;overflow:hidden;border:1px solid #415468;border-radius:8px;background:#080f18}
+.character-xp-track i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#51b7ac,#d7d28c);box-shadow:0 0 12px #6dd7bd66}
+.character-xp-foot{font:6px var(--mono);color:#8599a9}
+.character-vitals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.character-vital{padding:11px;border:1px solid #485a6d;border-radius:10px;background:#101b28}
+.character-vital>div:first-child{display:flex;justify-content:space-between;gap:5px;align-items:center}
+.character-vital span{color:#9aabba;font:7px var(--pixel)}
+.character-vital b{color:#ffe2a0;font:11px var(--mono);white-space:nowrap}
+.character-vital b small{color:#93a2ad;font-size:8px}
+.character-vital-track{height:7px;margin:9px 0 0}
+.character-vital.hp .character-vital-track i{display:block;height:100%;background:linear-gradient(90deg,#c65363,#f59b78);box-shadow:0 0 10px #ed687766}
+.character-vital.stamina .character-vital-track i{display:block;height:100%;background:linear-gradient(90deg,#3e9bb8,#8bded4);box-shadow:0 0 10px #5dc9ce66}
+.character-condition{display:flex;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;border:1px solid #405668;border-radius:8px;background:#0f1a26;color:#91a5b3;font:7px var(--pixel)}
+.character-condition b{margin-left:auto;color:#a5e2ce}
+.condition-orb{width:7px;height:7px;border-radius:50%;background:#8bd7b8;box-shadow:0 0 10px #8bd7b8}
+.character-statuses{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.character-status{padding:6px 8px;border:1px solid #8b6067;border-radius:6px;background:#35232c;color:#ffc0ae;font:7px var(--pixel)}
+.character-status.buff{border-color:#507c73;background:#172d2c;color:#a9e8d3}
+.character-section-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 9px}
+.character-section-heading h3{margin:0;color:#ffdda0;font:8px var(--pixel)}
+.character-section-heading>span{color:#8498a9;font:6px var(--pixel);text-align:right}
+.character-attributes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.attribute-card{min-width:0;padding:10px;border:1px solid #465b70;border-radius:10px;background:linear-gradient(145deg,#203247,#111d2b);box-shadow:inset 0 1px #fff1,0 4px 10px #0003}
+.attribute-top{display:flex;justify-content:space-between;align-items:center}
+.attribute-top span{color:#91dfce;font:8px var(--pixel)}
+.attribute-top>b{color:#fff0c5;font:17px var(--pixel)}
+.attribute-name{margin-top:7px;color:#e5d8b8;font:8px var(--pixel)}
+.attribute-description{margin-top:5px;color:#8fa1af;font-size:9px;line-height:1.5}
+.attribute-footer{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:9px;padding-top:8px;border-top:1px solid #ffffff13}
+.attribute-footer>span{color:#8799a8;font:6px var(--pixel)}
+.attribute-footer b{margin-left:3px;color:#9ce1ca;font:10px var(--mono)}
+.attribute-footer b.negative-mod{color:#ff9a91}
+.attribute-raise{min-width:34px;min-height:32px;border:1px solid #a68b5b;border-radius:7px;background:linear-gradient(145deg,#685034,#342b24);color:#ffe5aa;font:12px var(--pixel)}
+.character-gear{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.character-gear article{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid #4e6275;border-radius:9px;background:linear-gradient(130deg,#1e3040,#111c29)}
+.gear-icon{width:34px;height:38px;flex:0 0 34px;display:grid;place-items:center;border:1px solid #8b7655;border-radius:7px;background:#57452b44;color:#ffdda0;font-size:19px}
+.character-gear article>div{display:grid;gap:4px;min-width:0}
+.character-gear small{color:#8fa3b1;font:6px var(--pixel)}
+.character-gear b{color:#f2dfb8;font-size:9px;line-height:1.4;overflow-wrap:anywhere}
+.character-gear article>div>span{color:#8bd9c3;font-size:8px}
+.character-footnote{margin:12px 2px 2px;color:#8193a2;font-size:9px;line-height:1.7}
+.inventory-hero{justify-content:space-between;border-color:#627b7d;background:radial-gradient(ellipse at 5% 0%,#66c7ae24,transparent 50%),linear-gradient(125deg,#1b3b42,#1a2b3b 60%,#302b40)}
+.inventory-hero h2{font-size:13px}
+.inventory-total{width:62px;height:62px;flex:0 0 62px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #83cdbd;border-radius:12px;background:#102a2c99}
+.inventory-total b{color:#c6f2dc;font:18px var(--pixel)}
+.inventory-total span{margin-top:5px;color:#91cabb;font:6px var(--pixel)}
+.inventory-summary{display:flex;justify-content:space-between;gap:5px;margin:10px 0;padding:10px 8px;border:1px solid #3f5669;border-radius:8px;background:#111d2a;color:#8fa4b2;font:6px var(--pixel)}
+.inventory-summary span{white-space:nowrap}
+.inventory-summary b{color:#ffe0a0;font:9px var(--mono)}
+.inventory-filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}
+.inventory-filter button{min-width:0;min-height:39px;padding:6px 3px;border:1px solid #40566a;border-radius:7px;background:#111d2a;color:#93a5b1;font:6px var(--pixel);line-height:1.5}
+.inventory-filter button span{display:block;margin-top:3px;color:#d6c092;font:8px var(--mono)}
+.inventory-filter button.active{border-color:#b99861;background:linear-gradient(145deg,#59452d,#253344);color:#ffe5a8;box-shadow:inset 0 1px #fff2,0 0 12px #d5aa5a1c}
+.inventory-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.item-card{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;min-width:0;padding:10px;border:1px solid #465b70;border-radius:10px;background:linear-gradient(135deg,#203044,#121e2b);box-shadow:0 5px 13px #0003,inset 0 1px #fff1}
+.item-card.fragment{border-color:#8a7656;background:linear-gradient(135deg,#3b3041,#1b2636)}
+.item-card.consumable{border-color:#4d8279}
+.item-art{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:70px;border:1px solid #63788a;border-radius:8px;background:radial-gradient(circle,#f5cf8230,transparent 70%),#111c29}
+.item-card.fragment .item-art{border-color:#a58b65;background:radial-gradient(circle,#d6a9ef30,transparent 70%),#171d2b}
+.item-card.consumable .item-art{border-color:#6da99b;background:radial-gradient(circle,#6bd8c330,transparent 70%),#11242a}
+.item-art>span{color:#ffe2a0;font-size:25px;text-shadow:0 0 14px #eac47755}
+.item-card.fragment .item-art>span{color:#e5c6ff}
+.item-card.consumable .item-art>span{color:#a9edda}
+.item-art small{color:#9baeb8;font:6px var(--pixel)}
+.item-info{min-width:0}
+.item-type{color:#8edac8;font:6px var(--pixel);letter-spacing:.3px}
+.item-card.fragment .item-type{color:#d6b5f1}
+.item-info h3{margin:6px 0 4px;color:#f6e4c0;font:8px/1.6 var(--pixel);overflow-wrap:anywhere}
+.item-info p{margin:0;color:#9eafba;font-size:9px;line-height:1.6}
+.item-card-footer{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.item-count{color:#8499a8;font:8px var(--mono)}
+.item-actions{display:flex;gap:5px;min-width:0}
+.item-action{min-height:34px;padding:6px 8px;border:1px solid #688276;border-radius:6px;background:#1b3935;color:#c5f0dc;font:6px var(--pixel)}
+.item-action.trade{border-color:#8d7959;background:#3c3125;color:#ffe1a5}
+.item-action.listen{flex:1}
+.item-action.use{justify-self:start;border-color:#6b9c91;background:#1b3935;color:#c5f0dc}
+.item-passive{color:#8194a2;font:6px var(--pixel);text-align:right}
+.inventory-empty{display:grid;justify-items:center;gap:9px;padding:30px 15px;border:1px dashed #52677a;border-radius:10px;background:#111c28;text-align:center}
+.inventory-empty>span{color:#d7b77a;font-size:30px}
+.inventory-empty>b{color:#f1d9a8;font:8px var(--pixel);line-height:1.7}
+.inventory-empty p{max-width:260px;margin:0;color:#91a2ae;font-size:10px;line-height:1.7}
+@media(min-width:430px){.inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.item-card{grid-template-columns:50px minmax(0,1fr);gap:8px}.item-card-footer{grid-column:1/-1}.item-art{grid-row:span 1;min-height:66px}.inventory-summary{padding:11px}}
+@media(max-width:350px){.character-banner,.inventory-hero{padding:11px;gap:8px}.character-sigil{width:44px;height:44px;flex-basis:44px}.character-identity h2{font-size:8px}.character-attributes{gap:6px}.attribute-card{padding:8px}.inventory-summary{font-size:5px;padding:8px 5px}.inventory-filter button{font-size:5px}.item-card{grid-template-columns:48px minmax(0,1fr);gap:7px;padding:8px}.item-actions{flex-wrap:wrap}.item-action{font-size:5px;padding:6px}}
+@media(prefers-reduced-motion:reduce){.attribute-raise,.item-action,.inventory-filter button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -282,7 +383,7 @@ const EVENTS={
 };
 const state={screen:'menuScreen',stage:0,region:'EL UMBRAL',hp:24,maxHp:24,stamina:10,maxStamina:10,xp:0,level:1,skillPoints:0,coins:5,stats:{FUE:0,DES:0,VIT:0,INT:0,SAB:0,CAR:0},question:0,inventory:['Venda sencilla'],equipment:{weapon:'Cuchillo mellado',armor:'Ropa de viaje'},statusEffects:[],memories:[],time:6*60+13,enemy:null,mode:'intro',event:null,log:[],busy:false,visited:[],lastRoll:null};
 const MEMORY_FRAGMENTS={'Fragmento del Vigía':{id:'vigia-eco',type:'personal',title:'Una voz detrás de la niebla',text:'Una voz pronuncia algo que podría ser tu nombre.\n\nNo ves un rostro. Solo una mano extendida al otro lado de una niebla espesa. Los dedos tiemblan, como si llevaran mucho tiempo esperando.\n\nSientes que deberías reconocerla. El pecho se te cierra con una tristeza que no parece nueva.\n\nLa imagen se rompe antes de que puedas alcanzarla.'}};
-let options={speed:1,reduceMotion:false},currentTab='story',pendingImport=null;
+let options={speed:1,reduceMotion:false},currentTab='story',pendingImport=null,inventoryFilter='all';
 let activeQuestions=[];
 let pendingDiceAction=null;
 let diceEngine=null,diceEngineReady=false,diceEngineFailed=false,diceEnginePromise=null;
@@ -530,13 +631,49 @@ async function battleAction(type){
 function gainXp(n){state.xp+=n;let need=30+(state.level-1)*18;while(state.xp>=need){state.xp-=need;state.level++;state.skillPoints++;state.maxHp+=4;state.hp=Math.min(state.maxHp,state.hp+8);state.maxStamina=Math.min(16,state.maxStamina+1);state.stamina=Math.min(state.maxStamina,state.stamina+1);log('Nivel '+state.level+': +1 punto de atributo, +4 vida máxima y +1 aguante máximo.');need=30+(state.level-1)*18;}updateHud();}
 function buyItem(item,price){if(state.coins<price){$('actionHint').textContent='No tienes suficientes monedas.';return;}state.coins-=price;state.inventory.push(item);log('Compraste: '+item+'.');$('actionHint').textContent='Guardaste '+item+' en tu mochila.';updateHud();renderTab();saveGame();}
 function setTab(tab){currentTab=tab;const story=tab==='story';$('storyView').style.display=story?'block':'none';$('tabPanel').style.display=story?'none':'block';document.querySelectorAll('.tab').forEach(t=>{const active=t.dataset.tab===tab;t.classList.toggle('active',active);t.setAttribute('aria-current',active?'page':'false');});if(!story)renderTab();else drawExpeditionDice();window.scrollTo({top:0,behavior:'smooth'});}
+function characterProgress(){return 30+(state.level-1)*18;}
+function renderCharacterPanel(){
+ const xpNeed=characterProgress(),xpPercent=Math.max(0,Math.min(100,state.xp/xpNeed*100));
+ const condition=state.hp<=state.maxHp*.25?'CRÍTICO':state.hp<=state.maxHp*.5?'HERIDO':state.stamina<=2?'AGOTADO':state.statusEffects?.some(x=>!x.buff)?'AFECTADO':'ESTABLE';
+ const descriptions={FUE:'Potencia los ataques',DES:'Agilidad y precisión',VIT:'Resistencia y defensa',INT:'Análisis y conocimiento',SAB:'Percepción e intuición',CAR:'Influencia y trato'};
+ const attributes=ATTRS.map(([key,name])=>'<article class="attribute-card"><div class="attribute-top"><span>'+key+'</span><b>'+state.stats[key]+'</b></div><div class="attribute-name">'+name+'</div><div class="attribute-description">'+descriptions[key]+'</div><div class="attribute-footer"><span>MOD. TOTAL <b class="'+(modifier(key)>=0?'positive-mod':'negative-mod')+'">'+(modifier(key)>=0?'+':'')+modifier(key)+'</b></span>'+(state.skillPoints?'<button class="attribute-raise" data-raise="'+key+'" aria-label="Aumentar '+name+' en uno">+1</button>':'')+'</div></article>').join('');
+ const statuses=(state.statusEffects||[]).map(x=>'<span class="character-status '+(x.buff?'buff':'')+'">'+escapeHtml(x.label)+' · '+x.turns+'</span>').join('');
+ const weapon=escapeHtml(state.equipment.weapon),armor=escapeHtml(state.equipment.armor);
+ $('tabContent').innerHTML='<section class="character-sheet"><header class="character-banner"><div class="character-sigil">♙</div><div class="character-identity"><span class="character-eyebrow">REGISTRO DEL VIAJERO</span><h2>VIAJERO SIN NOMBRE</h2><p>'+escapeHtml(state.region)+' · ETAPA '+state.stage+'</p></div><div class="character-level"><small>NIVEL</small><b>'+state.level+'</b></div></header><section class="character-xp"><div class="character-xp-label"><span>EXPERIENCIA</span><b>'+state.xp+' / '+xpNeed+' XP</b></div><div class="character-xp-track"><i style="width:'+xpPercent+'%"></i></div><div class="character-xp-foot"><span>'+state.skillPoints+' PUNTO'+(state.skillPoints===1?'':'S')+' DISPONIBLE'+(state.skillPoints===1?'':'S')+'</span><span>'+Math.max(0,xpNeed-state.xp)+' XP PARA SUBIR</span></div></section><div class="character-vitals"><article class="character-vital hp"><div><span>VIDA</span><b>'+state.hp+' <small>/ '+state.maxHp+'</small></b></div><div class="character-vital-track"><i style="width:'+Math.max(0,Math.min(100,state.hp/state.maxHp*100))+'%"></i></div></article><article class="character-vital stamina"><div><span>AGUANTE</span><b>'+state.stamina+' <small>/ '+state.maxStamina+'</small></b></div><div class="character-vital-track"><i style="width:'+Math.max(0,Math.min(100,state.stamina/state.maxStamina*100))+'%"></i></div></article></div><div class="character-condition"><span class="condition-orb"></span><span>ESTADO ACTUAL</span><b>'+condition+'</b></div>'+(statuses?'<div class="character-statuses">'+statuses+'</div>':'')+'<div class="character-section-heading"><h3>ATRIBUTOS</h3><span>VALOR · MODIFICADOR TOTAL</span></div><div class="character-attributes">'+attributes+'</div><div class="character-section-heading"><h3>EQUIPAMIENTO ACTIVO</h3><span>EFECTO INCLUIDO EN MOD.</span></div><div class="character-gear"><article><span class="gear-icon">⚔</span><div><small>ARMA</small><b>'+weapon+'</b><span>FUE +'+weaponBonus()+'</span></div></article><article><span class="gear-icon">⬡</span><div><small>ARMADURA</small><b>'+armor+'</b><span>DEF +'+armorBonus()+'</span></div></article></div><p class="character-footnote">Los modificadores mostrados incluyen la bonificación del equipo cuando corresponde. Los puntos disponibles pueden invertirse en cualquiera de los seis atributos.</p></section>';
+ $('tabContent').querySelectorAll('[data-raise]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.raise;if(state.skillPoints<1||!state.stats.hasOwnProperty(key))return;state.stats[key]++;state.skillPoints--;if(key==='VIT'){state.maxHp+=2;state.hp=Math.min(state.maxHp,state.hp+2);}updateHud();renderCharacterPanel();saveGame();}));
+}
+function inventoryCategory(item){if(MEMORY_FRAGMENTS[item])return 'fragment';if(item==='Venda sencilla'||item==='Poción menor')return 'consumable';return 'other';}
+function inventoryDescription(item,category){
+ if(category==='fragment')return 'Guarda un recuerdo que todavía no has escuchado.';
+ if(item==='Venda sencilla')return 'Recupera 6 puntos de vida y elimina la hemorragia.';
+ if(item==='Poción menor')return 'Recupera 12 puntos de vida.';
+ if(item==='Amuleto de cobre')return 'Un objeto hallado durante la expedición. Su efecto no está definido.';
+ return 'Objeto recogido durante el viaje.';
+}
+function renderInventoryPanel(){
+ const items=state.inventory.map((item,index)=>({item,index,category:inventoryCategory(item)}));
+ const counts={all:items.length,consumable:items.filter(x=>x.category==='consumable').length,fragment:items.filter(x=>x.category==='fragment').length,other:items.filter(x=>x.category==='other').length};
+ const filtered=inventoryFilter==='all'?items:items.filter(x=>x.category===inventoryFilter);
+ const filters=[['all','TODOS'],['consumable','CONSUMIBLES'],['fragment','FRAGMENTOS'],['other','OTROS']];
+ const cards=filtered.map(({item,index,category})=>{
+  const fragment=category==='fragment',consumable=category==='consumable';
+  const icon=fragment?'✧':item==='Poción menor'?'⚗':item==='Venda sencilla'?'✚':item==='Amuleto de cobre'?'◈':'◇';
+  const action=fragment?'<div class="item-actions"><button data-listen="'+index+'" class="item-action listen">ESCUCHAR</button><button data-trade="'+index+'" class="item-action trade">INTERCAMBIAR</button></div>':consumable?'<button data-use="'+index+'" class="item-action use">USAR OBJETO</button>':'<span class="item-passive">SIN ACCIÓN DISPONIBLE</span>';
+  return '<article class="item-card '+category+'"><div class="item-art"><span>'+icon+'</span><small>'+(fragment?'ECO':consumable?'USO':'OBJETO')+'</small></div><div class="item-info"><div class="item-type">'+(fragment?'FRAGMENTO DE MEMORIA':consumable?'CONSUMIBLE':'OTRO OBJETO')+'</div><h3>'+escapeHtml(item)+'</h3><p>'+inventoryDescription(item,category)+'</p></div><div class="item-card-footer"><span class="item-count">×1</span>'+action+'</div></article>';
+ }).join('');
+ $('tabContent').innerHTML='<section class="inventory-screen"><header class="inventory-hero"><div><span class="inventory-eyebrow">PERTENENCIAS DEL VIAJERO</span><h2>MOCHILA</h2><p>Lo que conservas también cuenta una historia.</p></div><div class="inventory-total"><b>'+items.length+'</b><span>OBJETOS</span></div></header><div class="inventory-summary"><span><b>'+counts.consumable+'</b> CONSUMIBLES</span><span><b>'+counts.fragment+'</b> FRAGMENTOS</span><span><b>'+counts.other+'</b> OTROS</span></div><div class="inventory-filter" role="group" aria-label="Filtrar objetos">'+filters.map(([key,label])=>'<button type="button" data-inventory-filter="'+key+'" class="'+(inventoryFilter===key?'active':'')+'" aria-pressed="'+(inventoryFilter===key?'true':'false')+'">'+label+' <span>'+counts[key]+'</span></button>').join('')+'</div>'+(cards?'<div class="inventory-grid">'+cards+'</div>':'<div class="inventory-empty"><span>◇</span><b>'+(items.length?'NO HAY OBJETOS EN ESTA CATEGORÍA':'LA MOCHILA ESTÁ VACÍA')+'</b><p>'+(items.length?'Prueba otra categoría para ver tus pertenencias.':'Los objetos que encuentres durante el viaje aparecerán aquí.')+'</p></div>')+'</section>';
+ $('tabContent').querySelectorAll('[data-inventory-filter]').forEach(button=>button.addEventListener('click',()=>{inventoryFilter=button.dataset.inventoryFilter;renderInventoryPanel();}));
+ $('tabContent').querySelectorAll('[data-use]').forEach(button=>button.addEventListener('click',()=>useItem(Number(button.dataset.use))));
+ $('tabContent').querySelectorAll('[data-listen]').forEach(button=>button.addEventListener('click',()=>listenFragment(Number(button.dataset.listen))));
+ $('tabContent').querySelectorAll('[data-trade]').forEach(button=>button.addEventListener('click',()=>tradeFragment(Number(button.dataset.trade))));
+}
 function renderTab(){
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===currentTab));
+ if(currentTab==='character'){renderCharacterPanel();return;}
+ if(currentTab==='inventory'){renderInventoryPanel();return;}
  const panel=$('tabContent');
- if(currentTab==='character'){panel.innerHTML='<h2 class="section-title">HOJA DEL VIAJERO</h2><div class="inventory-row"><span>Nivel '+state.level+' · EXP</span><b>'+state.xp+' / '+(30+(state.level-1)*18)+'</b></div><div class="inventory-row"><span>Puntos disponibles</span><b>'+state.skillPoints+'</b></div><div class="stats-grid character-stats">'+ATTRS.map(([k,n])=>'<div class="stat"><b>'+state.stats[k]+'</b><small>'+k+'</small></div>').join('')+'</div>'+ATTRS.map(([k,n])=>'<div class="inventory-row"><span>'+n+' <small>(mod. '+(modifier(k)>=0?'+':'')+modifier(k)+')</small></span><span class="skill-actions"><b>'+state.stats[k]+'</b>'+(state.skillPoints?'<button data-raise="'+k+'">+1</button>':'')+'</span></div>').join('')+'<p class="note" style="text-align:left">Fuerza mejora el daño. Vitalidad aumenta la defensa. Invierte los puntos al subir de nivel.</p>';panel.querySelectorAll('[data-raise]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.raise;if(state.skillPoints<1)return;state.stats[k]++;state.skillPoints--;if(k==='VIT'){state.maxHp+=2;state.hp=Math.min(state.maxHp,state.hp+2);}updateHud();renderTab();saveGame();}));}
- if(currentTab==='inventory'){panel.innerHTML='<h2 class="section-title">MOCHILA · '+state.inventory.length+' OBJETOS</h2>'+(state.inventory.length?state.inventory.map((it,i)=>{const fragment=!!MEMORY_FRAGMENTS[it];return '<div class="inventory-row"><span><b>'+escapeHtml(it)+'</b><br><small>'+(fragment?'Contiene un eco aún no escuchado':'Objeto de aventura')+'</small></span>'+(fragment?'<span class="skill-actions"><button data-listen="'+i+'">ESCUCHAR</button><button data-trade="'+i+'">INTERCAMBIAR</button></span>':'<button class="smallbtn" data-use="'+i+'">USAR</button>')+'</div>';}).join(''):'<p class="story">Tu mochila está vacía.</p>');panel.querySelectorAll('[data-use]').forEach(b=>b.addEventListener('click',()=>useItem(Number(b.dataset.use))));panel.querySelectorAll('[data-listen]').forEach(b=>b.addEventListener('click',()=>listenFragment(Number(b.dataset.listen))));panel.querySelectorAll('[data-trade]').forEach(b=>b.addEventListener('click',()=>tradeFragment(Number(b.dataset.trade))));}
- if(currentTab==='equipment'){panel.innerHTML='<h2 class="section-title">EQUIPAMIENTO</h2><div class="inventory-row"><span>Arma</span><b>'+state.equipment.weapon+' <small>(FUE +'+weaponBonus()+')</small></b></div><div class="inventory-row"><span>Armadura</span><b>'+state.equipment.armor+' <small>(DEF +'+armorBonus()+')</small></b></div><p class="note" style="text-align:left">Las armas aumentan el daño y las armaduras reducen el daño recibido. Los guardianes pueden dejar piezas mejores.</p>'; }
- if(currentTab==='map'){const memories=Array.isArray(state.memories)?state.memories:[];panel.innerHTML='<h2 class="section-title">CRÓNICA DEL CAMINO</h2><div class="inventory-row"><span>Región actual</span><b>'+escapeHtml(state.region)+'</b></div><div class="inventory-row"><span>Etapa actual</span><b>'+state.stage+'</b></div><div class="inventory-row"><span>Descubrimientos</span><b>'+state.visited.length+'</b></div>'+(state.visited.length?state.visited.slice().reverse().map((v,i)=>'<div class="route-node"><span class="route-marker">'+(state.visited.length-i)+'</span><span><b>'+escapeHtml(v.title)+'</b><small>ETAPA '+v.stage+' · '+escapeHtml(v.region)+'</small></span></div>').join(''):'<p class="story">Todavía no has descubierto lugares. Cada encuentro dejará una marca en esta ruta.</p>')+'<div class="divider"></div><h2 class="section-title">RECUERDOS RECUPERADOS · '+memories.length+'</h2>'+(memories.length?memories.slice().reverse().map(m=>'<div class="route-node"><span class="route-marker">✧</span><span><b>'+escapeHtml(m.title)+'</b><small>'+(m.type==='personal'?'RECUERDO PERSONAL':'ECO DEL MUNDO')+' · ETAPA '+m.stage+' · '+escapeHtml(m.region)+'</small><small>'+escapeHtml(m.text).replace(/\n/g,'<br>')+'</small></span></div>').join(''):'<p class="story">Todavía no has recuperado ningún recuerdo. Algunos objetos guardan ecos que esperan ser escuchados.</p>');}
+ if(currentTab==='equipment'){panel.innerHTML='<h2 class="section-title">EQUIPAMIENTO</h2><div class="inventory-row"><span>Arma</span><b>'+escapeHtml(state.equipment.weapon)+' <small>(FUE +'+weaponBonus()+')</small></b></div><div class="inventory-row"><span>Armadura</span><b>'+escapeHtml(state.equipment.armor)+' <small>(DEF +'+armorBonus()+')</small></b></div><p class="note" style="text-align:left">Las armas aumentan el daño y las armaduras reducen el daño recibido. Los guardianes pueden dejar piezas mejores.</p>'; }
+ if(currentTab==='map'){const memories=Array.isArray(state.memories)?state.memories:[];panel.innerHTML='<h2 class="section-title">CRÓNICA DEL CAMINO</h2><div class="inventory-row"><span>Región actual</span><b>'+escapeHtml(state.region)+'</b></div><div class="inventory-row"><span>Etapa actual</span><b>'+state.stage+'</b></div><div class="inventory-row"><span>Descubrimientos</span><b>'+state.visited.length+'</b></div>'+(state.visited.length?state.visited.slice().reverse().map((v,i)=>'<div class="route-node"><span class="route-marker">'+(state.visited.length-i)+'</span><span><b>'+escapeHtml(v.title)+'</b><small>ETAPA '+v.stage+' · '+escapeHtml(v.region)+'</small></span></div>').join(''):'<p class="story">Todavía no has descubierto lugares. Cada encuentro dejará una marca en esta ruta.</p>')+'<div class="divider"></div><h2 class="section-title">RECUERDOS RECUPERADOS · '+memories.length+'</h2>'+(memories.length?memories.slice().reverse().map(m=>'<div class="route-node"><span class="route-marker">✧</span><span><b>'+escapeHtml(m.title)+'</b><small>'+(m.type==='personal'?'RECUERDO PERSONAL':'ECO DEL MUNDO')+' · ETAPA '+m.stage+' · '+escapeHtml(m.region)+'</small><small>'+escapeHtml(m.text).replace(/\\n/g,'<br>')+'</small></span></div>').join(''):'<p class="story">Todavía no has recuperado ningún recuerdo. Algunos objetos guardan ecos que esperan ser escuchados.</p>');}
 }
 function listenFragment(i){const item=state.inventory[i],fragment=MEMORY_FRAGMENTS[item];if(!fragment)return;state.inventory.splice(i,1);state.memories=Array.isArray(state.memories)?state.memories:[];const memory={id:fragment.id+'-'+state.stage,type:fragment.type,title:fragment.title,text:fragment.text,source:item,stage:state.stage,region:state.region};state.memories.push(memory);log('Escuchaste un recuerdo: '+memory.title+'.','positive');$('modalTitle').textContent=memory.title.toUpperCase();$('modalBody').textContent=memory.text;$('modalActions').innerHTML='<button class="btn primary" id="memoryClose">GUARDAR EN LA CRÓNICA</button>';$('modalBack').classList.add('show');$('memoryClose').onclick=()=>{$('modalBack').classList.remove('show');};renderTab();saveGame();}\nfunction tradeFragment(i){const item=state.inventory[i];if(!MEMORY_FRAGMENTS[item])return;state.inventory.splice(i,1);state.coins+=8;gainXp(5);log('Cambiaste el fragmento por 8 monedas y 5 de experiencia.');updateHud();renderTab();saveGame();}\nfunction useItem(i){const item=state.inventory[i];if(item==='Venda sencilla'||item==='Poción menor'){const heal=item==='Venda sencilla'?6:12;state.hp=Math.min(state.maxHp,state.hp+heal);state.stamina=Math.min(state.maxStamina,state.stamina+2);if(item==='Venda sencilla')state.statusEffects=state.statusEffects.filter(x=>x.id!=='bleeding');state.inventory.splice(i,1);log('Usaste '+item+' y recuperaste '+heal+' de vida.');updateHud();renderTab();saveGame();}else{$('actionHint').textContent='No puedes usar este objeto ahora.';}}
 function gameOver(){state.hp=0;updateHud();$('modalTitle').textContent='EL VIAJE TERMINA';$('modalBody').textContent='La oscuridad vuelve a cerrarse sobre ti. No recuerdas quién eras. Quizá esta vez el mundo tampoco te recuerde.\\n\\nLlegaste a la etapa '+state.stage+' y alcanzaste el nivel '+state.level+'.';$('modalActions').innerHTML='<button class="btn primary" id="restartBtn">COMENZAR OTRA VIDA</button><button class="btn ghost" id="closeModal">CERRAR</button>';$('modalBack').classList.add('show');$('restartBtn').onclick=()=>{$('modalBack').classList.remove('show');newGame();};$('closeModal').onclick=()=>$('modalBack').classList.remove('show');removeStorage('unremembered-save');}
