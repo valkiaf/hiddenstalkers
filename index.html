@@ -431,7 +431,7 @@ function probability(dc,key){const mod=modifier(key),need=dc-mod;return Math.max
 function updateHud(){
  $('stageLabel').textContent=String(state.stage).padStart(2,'0');$('regionLabel').textContent=state.region;$('levelLabel').textContent=state.level;$('coinLabel').textContent=state.coins+' ◈';$('hpLabel').textContent=state.hp+' / '+state.maxHp;$('staminaLabel').textContent=state.stamina+' / '+state.maxStamina;$('xpLabel').textContent=state.xp+' / '+(30+(state.level-1)*18);
  $('hpBar').style.width=Math.max(0,state.hp/state.maxHp*100)+'%';$('staminaBar').style.width=Math.max(0,state.stamina/state.maxStamina*100)+'%';$('xpBar').style.width=(state.xp/(30+(state.level-1)*18)*100)+'%';$('conditionLabel').textContent=state.hp<=state.maxHp*.25?'CRÍTICO':state.hp<=state.maxHp*.5?'HERIDO':state.stamina<=2?'AGOTADO':state.statusEffects?.some(x=>!x.buff)?'AFECTADO':'ESTABLE';$('timeLabel').textContent=String(Math.floor(state.time/60)%24).padStart(2,'0')+':'+String(state.time%60).padStart(2,'0');$('statusEffects').innerHTML=(state.statusEffects||[]).map(x=>'<span class="status-chip '+(x.buff?'buff':'')+'">'+escapeHtml(x.label)+' · '+x.turns+'</span>').join('');
- $('statsGrid').innerHTML=ATTRS.map(([k,n])=>'<div class="stat"><b>'+state.stats[k]+'</b><small>'+k+'</small></div>').join('');renderEnemyHud();
+ renderEnemyHud();
 }
 function renderQuestion(){
  const q=activeQuestions[state.question];$('questionCount').textContent='PREGUNTA '+String(state.question+1).padStart(2,'0')+' / 03';$('questionText').textContent=q.q;
