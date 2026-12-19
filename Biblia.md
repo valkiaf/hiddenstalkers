@@ -178,6 +178,14 @@ La interfaz actual combina:
 
 La estética debe servir a la lectura y al juego. Mantener coherencia entre menú, creación del personaje, expedición, inventario, equipo, estados y ventanas.
 
+### Presentación de personaje e inventario (implementada)
+- La pestaña `character` presenta una ficha con nivel, experiencia, vida, aguante, condición, estados, seis atributos, modificadores totales y equipo activo.
+- Los modificadores mostrados reutilizan `modifier(key)`, por lo que incluyen las bonificaciones actuales del arma en FUE y de la armadura en VIT. No se cambian las fórmulas ni el coste de subir atributos.
+- La pestaña `inventory` presenta tarjetas visuales y filtros derivados del inventario existente: Todos, Consumibles, Fragmentos y Otros.
+- Las categorías se calculan sin cambiar el formato de `state.inventory` (sigue siendo un array de nombres). Los consumibles reconocidos siguen siendo Venda sencilla y Poción menor; los fragmentos usan `MEMORY_FRAGMENTS`; los demás objetos se muestran como Otros.
+- Las acciones existentes se conservan: usar consumibles, escuchar o intercambiar fragmentos. Los objetos sin acción implementada se identifican sin ofrecer botones ficticios.
+- Los filtros de mochila son estado de interfaz y no forman parte del guardado de la partida.
+
 ## 7. Principios técnicos y de trabajo
 
 Orden obligatorio:
