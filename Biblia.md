@@ -344,3 +344,9 @@ Cuando una de estas áreas se defina, documentar la decisión aquí y reflejarla
 ---
 
 **Regla final para cualquier IA:** si no has leído esta Biblia y comprobado el estado actual del repositorio, todavía no tienes contexto suficiente para realizar cambios importantes en The Unremembered.
+
+### Corrección de inicialización de interfaz (2026-12-19)
+- Se eliminó de `updateHud()` una actualización residual de `statsGrid`, un elemento que ya no existe en la interfaz actual.
+- Esa referencia provocaba una excepción durante la inicialización y detenía la ejecución antes de registrar los eventos de los botones. Se conserva `renderEnemyHud()` y el resto de las actualizaciones del HUD.
+- Se incrementó la caché del shell en `sw.js` a `unremembered-shell-v26` para solicitar los recursos actualizados de la PWA.
+- Comprobación estática: la referencia obsoleta ya no está presente y los IDs usados mediante `$()` tienen correspondencia en el HTML, salvo elementos creados dinámicamente que se gestionan después de renderizar. Pendiente: prueba real en navegador/dispositivo.
